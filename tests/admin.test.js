@@ -1,0 +1,49 @@
+import { describe, expect, it } from 'vitest'
+import { emptyDraft, emptyVariant, fromDraft, slugify, toDraft, validateDraft } from '../src/lib/adminProduct.js'
+import { canMove, nextStatus, previousStatus } from '../src/lib/orderStatus.js'
+import { buildDemoOrders } from '../src/data/demoOrders.js'
+import { products } from '../src/data/products.js'
+
+const filled = () => ({ ...emptyDraft(), name: 'Rose Box', slug: 'rose-box', sku: 'R-1', category: 'birthday', description: 'A box full of roses.', variants: [{ ...emptyVariant(), name: 'Standard', price: '999', stock: '4' }] })
+
+describe('order steps', () => {
+  it('moves one step at a time and cancels only before shipping', () => {
+    expect(nextStatus('pending')).toBe('confirmed')
+    expect(nextStatus('delivered')).toBe(null)
+    expect(previousStatus('pending')).toBe(null)
+    expect(canMove('pending', 'shipped')).toBe(false)
+    expect(canMove('packed', 'cancelled')).toBe(true)
+    expect(canMove('shipped', 'cancelled')).toBe(false)
+    expect(canMove('cancelled', 'pending')).toBe(false)
+  })
+})
+
+describe('product form', () => {
+  it('accepts a complete product and explains what is missing', () => {
+    expect(validateDraft(filled())).toEqual({})
+    expect(Object.keys(validateDraft(emptyDraft()))).toEqual(expect.arrayContaining(['name', 'slug', 'sku', 'category', 'description', 'variants.0.price']))
+  })
+  it('rejects a sale price that is not lower, repeated codes and showing without a photo', () => {
+    const d = filled()
+    d.active = true
+    d.variants = [{ ...d.variants[0], sku: 'A', salePrice: '999' }, { ...d.variants[0], sku: 'a' }]
+    expect(Object.keys(validateDraft(d)).sort()).toEqual(['images', 'variants.0.salePrice', 'variants.1.sku'])
+  })
+  it('sends stock as a change from what was loaded', () => {
+    const d = toDraft({ ...products[1], images: [] })
+    d.variants[0].stock = String(products[1].variants[0].stock + 3)
+    expect(fromDraft(d).variants.map((v) => v.stockChange)).toEqual([3, 0])
+  })
+  it('fills in empty option codes without clashes', () => {
+    const d = filled()
+    d.variants = [{ ...emptyVariant(), sku: 'R-1-2' }, emptyVariant(), emptyVariant()]
+    expect(fromDraft(d).variants.map((v) => v.sku)).toEqual(['R-1-2', 'R-1-1', 'R-1-3'])
+  })
+  it('makes web addresses from names', () => expect(slugify('  Petite Pâtisserie & Co. ')).toBe('petite-patisserie-co'))
+})
+
+describe('demo orders', () => {
+  it('match the sample catalogue and add up', () => {
+    for (const o of buildDemoOrders(products)) expect(o.total).toBe(o.items.reduce((n, i) => n + i.unitPrice * i.quantity, 0))
+  })
+})

@@ -1,0 +1,61 @@
+import { Link } from 'react-router'
+import { useCart } from '../../context/CartContext.jsx'
+import { useToast } from '../../context/ToastContext.jsx'
+import { lineLimit } from '../../lib/cart.js'
+import { inStock, unitPrice } from '../../lib/money.js'
+import Picture from '../ui/Picture.jsx'
+import Price from '../ui/Price.jsx'
+import WishlistButton from './WishlistButton.jsx'
+
+export default function ProductCard({ product, as: Heading = 'h3' }) {
+  const { items, add } = useCart()
+  const notify = useToast()
+  const cheapest = product.variants.reduce((best, v) => (unitPrice(v) < unitPrice(best) ? v : best))
+  const prices = product.variants.map(unitPrice)
+  const varies = Math.max(...prices) > Math.min(...prices)
+  const available = inStock(product)
+  const badge = !available ? 'Sold out' : cheapest.salePrice != null ? 'Sale' : product.isNew ? 'New' : null
+  const primary = product.images[0]
+  const secondary = product.images[1]
+
+  const choose = product.variants.length > 1
+  const inCart = items.find((i) => i.variantId === cheapest.id)?.qty ?? 0
+  const canAdd = available && !choose && inCart < lineLimit(cheapest)
+  const photo = { sizes: '(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw' }
+
+  const quickAdd = () => {
+    add(product, cheapest, 1)
+    notify(`${product.name} added to your cart`, { to: '/cart', label: 'View cart' })
+  }
+
+  return (
+    <article className="group relative flex h-full flex-col">
+      <div className="relative overflow-hidden rounded-xl bg-line">
+        <Picture {...photo} name={primary?.name} alt={primary?.alt ?? product.name} className={`aspect-4/5 w-full ${available ? '' : 'opacity-60'}`} />
+        {secondary?.name && available && (
+          <Picture {...photo} name={secondary.name} alt="" className="pointer-events-none absolute inset-0 aspect-4/5 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        )}
+        {badge && <span className={`pointer-events-none absolute top-3 left-3 rounded-md px-2.5 py-1 text-sm leading-tight font-medium ${badge === 'Sale' ? 'bg-pink text-white' : 'bg-paper text-charcoal'}`}>{badge}</span>}
+        <WishlistButton product={product} className="absolute top-2 right-2 z-10 rounded-full bg-paper text-charcoal hover:bg-blush" />
+      </div>
+
+      <Heading className="mt-4 text-lg leading-snug sm:text-xl">
+        <Link to={`/product/${product.slug}`} className="decoration-pink decoration-1 underline-offset-4 after:absolute after:inset-0 group-hover:underline">
+          {product.name}
+        </Link>
+      </Heading>
+      <Price variant={cheapest} prefix={varies ? 'From' : undefined} className="mt-1" />
+      <div className="relative z-10 mt-auto pt-3">
+        {canAdd ? (
+          <button type="button" onClick={quickAdd} aria-label={`Add ${product.name} to cart`} className="min-h-11 w-full rounded-xl border border-[#c5c7d6] px-4 text-[0.9375rem] font-semibold text-blue transition-colors hover:border-blue hover:bg-blue hover:text-white">
+            Add to cart
+          </button>
+        ) : (
+          <Link to={`/product/${product.slug}`} aria-label={`${choose && available ? 'Choose an option for' : 'View'} ${product.name}`} className="flex items-center justify-center text-center min-h-11 w-full rounded-xl border border-[#c5c7d6] px-4 text-[0.9375rem] font-semibold text-blue transition-colors hover:border-blue hover:bg-blue hover:text-white">
+            {choose && available ? 'Choose option' : 'View gift'}
+          </Link>
+        )}
+      </div>
+    </article>
+  )
+}

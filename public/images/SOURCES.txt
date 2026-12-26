@@ -1,0 +1,2 @@
+Sample photography from Unsplash (unsplash.com/license).
+Photo ids are listed in scripts/image-sources.json. Replace with your own product photos before launch.
