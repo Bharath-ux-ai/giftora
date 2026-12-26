@@ -30,3 +30,6 @@ enable_confirmations = true
 [storage]
 enabled = true
 file_size_limit = "5MiB"
+
+[functions.create-order]
+verify_jwt = false

@@ -76,6 +76,7 @@ export function CartProvider({ children }) {
       setQty: (variantId, qty) => dispatch({ type: 'setQty', variantId, qty }),
       remove: (variantId) => dispatch({ type: 'remove', variantId }),
       setNote: (note) => dispatch({ type: 'note', note }),
+      clear: () => dispatch({ type: 'replace', cart: emptyCart }),
     }),
     [cart],
   )

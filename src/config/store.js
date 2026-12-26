@@ -22,9 +22,10 @@ export const store = {
   legal: { businessName: null, gstin: null },
   social: { instagram: null, facebook: null },
 
-  // Turn each on only when its backend phase is finished.
+  // Accounts and COD checkout activate automatically once Supabase credentials are set.
   features: {
     accounts: isSupabaseConfigured, // Phase 3
-    checkout: false, // Phases 4 and 5
+    checkout: isSupabaseConfigured, // Phase 4 (COD)
+    onlinePayments: false, // Phase 5 (Razorpay)
   },
 }

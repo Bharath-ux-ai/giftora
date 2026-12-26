@@ -9,6 +9,9 @@ const paths = {
   minus: <path d="M6 12h12" />,
   plus: <path d="M6 12h12M12 6v12" />,
   filter: <path d="M3 7h18M6.500 12h11M10 17h4" />,
+  package: <><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5Z" /><path d="M3 7.5 12 12l9-4.5M12 12v9" /></>,
+  eye: <><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></>,
+  eyeOff: <><path d="m3 3 18 18" /><path d="M10.6 10.6a2.5 2.5 0 0 0 3.5 3.5" /><path d="M9.4 5.3A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.3" /><path d="M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a10.4 10.4 0 0 0 4.6-1" /></>,
 }
 
 export default function Icon({ name, size = 22, filled = false, className = '' }) {

@@ -56,12 +56,12 @@ Phase 4 must store `orders.shipping_address` with the keys `recipient_name, phon
 | 1 | Setup and responsive storefront UI | Done |
 | 2 | Catalogue, product details, search, filters, cart | Done |
 | 3 | Supabase schema, RLS, authentication, account pages, cart/wishlist sync | Done |
-| 4 | Order creation, saved addresses at checkout, delivery rules | Next |
-| 5 | Razorpay and cash on delivery | |
+| 4 | COD order creation, saved addresses at checkout, delivery rules, Brevo email | Done |
+| 5 | Razorpay online payments | Next |
 | 6 | Admin dashboard and inventory | Done |
-| 7 | Tracking, email, contact form, newsletter, settings | |
+| 7 | Contact form, newsletter, remaining polish | |
 | 8 | Security review, SEO, accessibility, deployment | |
 
-## Pages waiting for Phases 4–7
+## Pages waiting for Phases 5 & 7
 
-Checkout (validates locally, sends nothing), order tracking, contact form, and newsletter.
+Online payments (UPI, card, net banking on Checkout), contact form, and newsletter.

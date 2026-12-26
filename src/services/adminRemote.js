@@ -139,3 +139,16 @@ export async function saveContact(c) {
   const saved = check(await supabase.from('delivery_settings').update(row).eq('id', 1).select('id'))
   if (!saved.length) throw new Error('The settings row is missing, or your account does not have admin access')
 }
+
+export async function saveDeliverySettings(s) {
+  const row = {
+    allowed_pin_prefixes: s.allowedPinPrefixes,
+    cod_enabled: s.codEnabled,
+    cod_fee_paise: Math.round((s.codFee ?? 0) * 100),
+    cod_allowed_pin_prefixes: s.codAllowedPinPrefixes,
+    standard_shipping_paise: Math.round((s.standardShipping ?? 0) * 100),
+    free_shipping_threshold_paise: s.freeShippingThreshold == null ? null : Math.round(s.freeShippingThreshold * 100),
+  }
+  const saved = check(await supabase.from('delivery_settings').update(row).eq('id', 1).select('id'))
+  if (!saved.length) throw new Error('The settings row is missing, or your account does not have admin access')
+}

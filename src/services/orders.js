@@ -37,3 +37,72 @@ export async function listMyOrders(userId) {
     })),
   }))
 }
+
+async function extractFunctionError(error) {
+  const ctx = error?.context
+  if (ctx && typeof ctx.json === 'function') {
+    const body = await ctx.json().catch(() => null)
+    if (body?.error) return body.error
+  }
+  if (/Failed to send a request/i.test(error?.message ?? '')) {
+    return 'Order service (create-order Edge Function) is not deployed in Supabase yet.'
+  }
+  return error?.message || 'Could not place your order'
+}
+
+export async function createCodOrder(payload) {
+  if (!isSupabaseConfigured || !supabase) {
+    throw new Error('Checkout requires Supabase to be configured.')
+  }
+  const { data, error } = await supabase.functions.invoke('create-order', {
+    body: { ...payload, paymentMethod: 'cod' },
+  })
+  if (error) {
+    throw new Error(await extractFunctionError(error))
+  }
+  if (data?.error) {
+    throw new Error(data.error)
+  }
+  const o = data.order
+  return {
+    id: o.id,
+    orderNumber: o.orderNumber,
+    status: o.status,
+    paymentMethod: o.paymentMethod,
+    paymentStatus: o.paymentStatus,
+    subtotal: toRupees(o.subtotalPaise),
+    deliveryFee: toRupees(o.deliveryFeePaise),
+    codFee: toRupees(o.codFeePaise),
+    total: toRupees(o.totalPaise),
+    emailSent: Boolean(data.emailSent),
+    emailError: data.emailError ?? null,
+    createdAt: o.createdAt,
+  }
+}
+
+export async function trackOrderStatus({ orderNumber, mobile }) {
+  if (!isSupabaseConfigured || !supabase) return null
+  const { data, error } = await supabase.rpc('track_order', {
+    p_order_number: orderNumber,
+    p_mobile: mobile,
+  })
+  if (error) throw new Error(error.message)
+  if (!data) return null
+  return {
+    orderNumber: data.orderNumber,
+    status: data.status,
+    paymentMethod: data.paymentMethod,
+    paymentStatus: data.paymentStatus,
+    total: toRupees(data.totalPaise),
+    trackingCarrier: data.trackingCarrier,
+    trackingNumber: data.trackingNumber,
+    trackingUrl: data.trackingUrl,
+    createdAt: data.createdAt,
+    items: (data.items ?? []).map((i) => ({
+      productName: i.productName,
+      variantName: i.variantName,
+      quantity: i.quantity,
+      lineTotal: toRupees(i.lineTotalPaise),
+    })),
+  }
+}

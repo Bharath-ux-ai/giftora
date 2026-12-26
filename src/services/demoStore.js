@@ -7,7 +7,7 @@ import { readStored } from '../lib/storage.js'
 const KEY = 'gift-store:demo-admin'
 const SESSION_KEY = 'gift-store:demo-admin-session'
 
-export const readDemo = () => ({ products: {}, orders: {}, contact: null, adminAuth: null, ...readStored(KEY, {}) })
+export const readDemo = () => ({ products: {}, orders: {}, contact: null, deliverySettings: null, adminAuth: null, ...readStored(KEY, {}) })
 
 export function writeDemo(change) {
   try {

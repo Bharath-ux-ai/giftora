@@ -86,3 +86,4 @@ export async function adjustStock(variantId, change) {
 }
 
 export const saveContact = async (contact) => writeDemo({ contact })
+export const saveDeliverySettings = async (deliverySettings) => writeDemo({ deliverySettings })

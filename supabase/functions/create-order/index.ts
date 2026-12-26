@@ -1,0 +1,203 @@
+import { createClient } from 'npm:@supabase/supabase-js@2'
+
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+}
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  })
+
+const escapeHtml = (value: unknown) =>
+  String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;')
+
+const formatInr = (paise: number) =>
+  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Math.round(paise / 100))
+
+async function sendBrevoEmail({
+  apiKey,
+  fromEmail,
+  toEmail,
+  toName,
+  subject,
+  htmlContent,
+}: {
+  apiKey: string
+  fromEmail: string
+  toEmail: string
+  toName?: string
+  subject: string
+  htmlContent: string
+}) {
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: {
+      accept: 'application/json',
+      'content-type': 'application/json',
+      'api-key': apiKey,
+    },
+    body: JSON.stringify({
+      sender: { name: 'GIFTORA', email: fromEmail },
+      to: [{ email: toEmail, name: toName || toEmail }],
+      subject,
+      htmlContent,
+    }),
+  })
+  if (!res.ok) {
+    const errText = await res.text()
+    throw new Error(`Brevo error (${res.status}): ${errText}`)
+  }
+}
+
+function buildOrderEmailHtml(
+  order: {
+    orderNumber: string
+    subtotalPaise: number
+    deliveryFeePaise: number
+    codFeePaise: number
+    totalPaise: number
+    items?: Array<{ product_name: string; variant_name: string; quantity: number; line_total_paise: number }>
+  },
+  payload: {
+    customer: { name: string; mobile: string; email: string }
+    shippingAddress: { line1: string; line2?: string; city: string; state: string; pinCode: string }
+    giftNote?: { to?: string; from?: string; message?: string }
+  },
+  isAdmin = false,
+) {
+  const itemsHtml = (order.items ?? [])
+    .map(
+      (i) =>
+        `<tr>
+          <td style="padding:8px 0;border-bottom:1px solid #e6e1ef;">${escapeHtml(i.product_name)}${i.variant_name !== 'Standard' ? ` (${escapeHtml(i.variant_name)})` : ''} &times; ${i.quantity}</td>
+          <td style="padding:8px 0;border-bottom:1px solid #e6e1ef;text-align:right;">${escapeHtml(formatInr(i.line_total_paise))}</td>
+        </tr>`,
+    )
+    .join('')
+
+  const a = payload.shippingAddress
+  const note = payload.giftNote
+  const hasNote = Boolean(note?.to || note?.from || note?.message)
+
+  return `<!doctype html>
+<html>
+  <body style="margin:0;padding:24px;background:#f7f4fb;font-family:Georgia,serif;color:#121936;">
+    <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e3daee;padding:28px;">
+      <p style="margin:0;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#2b56c9;">GIFTORA · COIMBATORE</p>
+      <h1 style="margin:10px 0 6px;font-size:24px;font-weight:normal;">${isAdmin ? `New COD order ${escapeHtml(order.orderNumber)}` : `Thank you, ${escapeHtml(payload.customer.name)}`}</h1>
+      <p style="margin:0 0 20px;color:#535c7d;font-family:system-ui,sans-serif;font-size:14px;">
+        ${isAdmin ? 'A new Cash on Delivery order has been placed.' : `Your order <strong>${escapeHtml(order.orderNumber)}</strong> is confirmed for Cash on Delivery.`}
+      </p>
+      <table style="width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:14px;">
+        ${itemsHtml}
+        <tr><td style="padding:8px 0;color:#535c7d;">Subtotal</td><td style="padding:8px 0;text-align:right;">${escapeHtml(formatInr(order.subtotalPaise))}</td></tr>
+        <tr><td style="padding:8px 0;color:#535c7d;">Delivery</td><td style="padding:8px 0;text-align:right;">${order.deliveryFeePaise ? escapeHtml(formatInr(order.deliveryFeePaise)) : 'Free'}</td></tr>
+        ${order.codFeePaise ? `<tr><td style="padding:8px 0;color:#535c7d;">Cash on delivery fee</td><td style="padding:8px 0;text-align:right;">${escapeHtml(formatInr(order.codFeePaise))}</td></tr>` : ''}
+        <tr><td style="padding:12px 0 0;border-top:1px solid #121936;font-weight:600;">Amount payable on delivery</td><td style="padding:12px 0 0;border-top:1px solid #121936;text-align:right;font-weight:600;">${escapeHtml(formatInr(order.totalPaise))}</td></tr>
+      </table>
+      <div style="margin-top:24px;padding-top:16px;border-top:1px solid #e3daee;font-family:system-ui,sans-serif;font-size:14px;">
+        <p style="margin:0 0 6px;font-weight:600;">Delivery address</p>
+        <p style="margin:0;color:#535c7d;">
+          ${escapeHtml(payload.customer.name)}<br/>
+          ${escapeHtml(a.line1)}${a.line2 ? `<br/>${escapeHtml(a.line2)}` : ''}<br/>
+          ${escapeHtml(a.city)}, ${escapeHtml(a.state)} — ${escapeHtml(a.pinCode)}<br/>
+          Mobile: ${escapeHtml(payload.customer.mobile)}
+        </p>
+        ${hasNote ? `<p style="margin:14px 0 4px;font-weight:600;">Gift note</p><p style="margin:0;color:#535c7d;">${note?.to ? `To: ${escapeHtml(note.to)}<br/>` : ''}${escapeHtml(note?.message ?? '')}${note?.from ? `<br/>From: ${escapeHtml(note.from)}` : ''}</p>` : ''}
+      </div>
+    </div>
+  </body>
+</html>`
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
+  if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405)
+
+  const supabaseUrl = Deno.env.get('SUPABASE_URL')
+  const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
+  if (!supabaseUrl || !serviceRoleKey) {
+    return json({ error: 'Supabase server environment variables are missing' }, 500)
+  }
+
+  let body: Record<string, unknown>
+  try {
+    body = await req.json()
+  } catch {
+    return json({ error: 'Invalid request JSON' }, 400)
+  }
+
+  if (body.paymentMethod !== 'cod') {
+    return json({ error: 'Online payments open in Phase 5. Choose Cash on delivery for now.' }, 400)
+  }
+
+  const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey)
+
+  let userId: string | null = null
+  const authHeader = req.headers.get('Authorization') ?? ''
+  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : ''
+  if (token && token.split('.').length === 3) {
+    const { data } = await supabaseAdmin.auth.getUser(token)
+    if (data?.user?.id && data.user.role === 'authenticated') {
+      userId = data.user.id
+    }
+  }
+
+  const { data: order, error } = await supabaseAdmin.rpc('create_cod_order', {
+    p_user_id: userId,
+    p_payload: body,
+  })
+
+  if (error) {
+    return json({ error: error.message || 'Could not place order' }, 400)
+  }
+
+  let emailSent = false
+  let emailError: string | null = null
+  const emailApiKey = Deno.env.get('EMAIL_API_KEY')?.trim()
+  const emailFrom = Deno.env.get('EMAIL_FROM')?.trim()
+  const adminEmail = Deno.env.get('ADMIN_NOTIFY_EMAIL')?.trim()
+
+  if (order?.created && emailApiKey && emailFrom) {
+    try {
+      const payload = body as {
+        customer: { name: string; mobile: string; email: string }
+        shippingAddress: { line1: string; line2?: string; city: string; state: string; pinCode: string }
+        giftNote?: { to?: string; from?: string; message?: string }
+      }
+      await sendBrevoEmail({
+        apiKey: emailApiKey,
+        fromEmail: emailFrom,
+        toEmail: payload.customer.email,
+        toName: payload.customer.name,
+        subject: `Order ${order.orderNumber} confirmed (Cash on Delivery) — GIFTORA`,
+        htmlContent: buildOrderEmailHtml(order, payload, false),
+      })
+      if (adminEmail && adminEmail.toLowerCase() !== payload.customer.email.toLowerCase()) {
+        await sendBrevoEmail({
+          apiKey: emailApiKey,
+          fromEmail: emailFrom,
+          toEmail: adminEmail,
+          toName: 'GIFTORA Admin',
+          subject: `New COD Order ${order.orderNumber} — ${formatInr(order.totalPaise)}`,
+          htmlContent: buildOrderEmailHtml(order, payload, true),
+        })
+      }
+      emailSent = true
+    } catch (err) {
+      emailError = err instanceof Error ? err.message : 'Email notification failed'
+      console.error('Brevo email error:', emailError)
+    }
+  }
+
+  return json({ order, emailSent, emailError })
+})

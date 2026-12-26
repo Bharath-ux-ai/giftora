@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import AdminCredentialsCard from '../../components/admin/AdminCredentialsCard.jsx'
+import DeliverySettingsCard from '../../components/admin/DeliverySettingsCard.jsx'
 import { AdminHeading, AsyncView } from '../../components/admin/AdminUi.jsx'
 import Button from '../../components/ui/Button.jsx'
 import Field from '../../components/ui/Field.jsx'
@@ -8,7 +9,7 @@ import { useToast } from '../../context/ToastContext.jsx'
 import { useAsync } from '../../hooks/useAsync.js'
 import { rules } from '../../lib/validation.js'
 import { saveContact } from '../../services/admin.js'
-import { getContact } from '../../services/settings.js'
+import { getContact, getDeliverySettings } from '../../services/settings.js'
 
 const keys = ['phone', 'whatsapp', 'email', 'address', 'hours']
 
@@ -57,14 +58,26 @@ function ContactForm({ initial }) {
   )
 }
 
+const loadAllSettings = async () => {
+  const [contact, delivery] = await Promise.all([getContact(), getDeliverySettings()])
+  return { contact, delivery }
+}
+
 export default function AdminSettings() {
-  const state = useAsync(getContact, 'admin-contact')
+  const state = useAsync(loadAllSettings, 'admin-settings')
   return (
     <>
       <AdminHeading title="Settings" />
       <div className="space-y-8">
         <AdminCredentialsCard />
-        <AsyncView state={state}>{(contact) => <ContactForm initial={contact} />}</AsyncView>
+        <AsyncView state={state}>
+          {({ contact, delivery }) => (
+            <div className="space-y-8">
+              <DeliverySettingsCard initial={delivery} />
+              <ContactForm initial={contact} />
+            </div>
+          )}
+        </AsyncView>
       </div>
     </>
   )
