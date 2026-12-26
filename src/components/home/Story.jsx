@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { useScrollProgress } from '../../hooks/useScrollProgress.js'
 import Picture from '../ui/Picture.jsx'
+import Reveal from '../ui/Reveal.jsx'
 
 export default function Story() {
   const ref = useScrollProgress(1, -0.8)
@@ -17,7 +18,7 @@ export default function Story() {
             className="drift size-full"
           />
         </div>
-        <div className="flex flex-col justify-center px-5 py-16 sm:px-8 lg:px-20">
+        <Reveal delay={80} className="flex flex-col justify-center px-5 py-16 sm:px-8 lg:px-20">
           <h2 id="story-title" className="max-w-lg text-title">A good gift says you were paying attention</h2>
           <div className="mt-6 max-w-lg space-y-4 text-lg text-white/90">
             <p>The tea she always orders. The date nobody else remembers. The colour he pretends not to have a favourite of.</p>
@@ -26,7 +27,7 @@ export default function Story() {
           <Link to="/category/personalized" className="mt-8 self-start py-1 font-semibold underline decoration-satin decoration-1 underline-offset-[6px] hover:text-satin">
             See personalized gifts
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

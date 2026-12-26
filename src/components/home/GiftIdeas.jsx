@@ -4,6 +4,7 @@ import { giftIdeas } from '../../data/content.js'
 import { useAsync } from '../../hooks/useAsync.js'
 import { getProduct } from '../../services/catalog.js'
 import Picture from '../ui/Picture.jsx'
+import Reveal from '../ui/Reveal.jsx'
 
 const loadIdeas = async () => {
   const products = await Promise.all(giftIdeas.map((idea) => getProduct(idea.slug)))
@@ -53,7 +54,7 @@ export default function GiftIdeas() {
   return (
     <section aria-labelledby="ideas-title" className="border-t border-line py-16 lg:py-24">
       <div className="page">
-        <h2 id="ideas-title" className="mb-10 text-title lg:mb-12">Start with who it is for</h2>
+        <Reveal as="h2" kind="fade" id="ideas-title" className="mb-10 text-title lg:mb-12">Start with who it is for</Reveal>
         {data ? <Showcase ideas={data} /> : <div aria-hidden="true" className="h-[70vh]" />}
       </div>
     </section>

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Outlet, ScrollRestoration, useNavigation } from 'react-router'
+import { Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router'
 import { ToastProvider } from '../../context/ToastContext.jsx'
 import { prefetchPrimaryRoutes, prefetchRoute } from '../../routes.jsx'
 import WhatsAppButton from '../ui/WhatsAppButton.jsx'
@@ -15,6 +15,7 @@ const warmLink = (e) => {
 }
 
 export default function Layout() {
+  const { pathname } = useLocation()
   const busy = useNavigation().state !== 'idle'
 
   useEffect(() => {
@@ -32,7 +33,7 @@ export default function Layout() {
       <div onPointerOverCapture={warmLink} onTouchStartCapture={warmLink} onFocusCapture={warmLink}>
         <a href="#main" className="sr-only z-50 bg-charcoal px-4 py-3 text-ivory focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Skip to content</a>
         <Header />
-        <main id="main" tabIndex={-1} aria-busy={busy} className="min-h-[70vh] focus:outline-none"><Outlet /></main>
+        <main key={pathname} id="main" tabIndex={-1} aria-busy={busy} className="page-enter min-h-[70vh] focus:outline-none"><Outlet /></main>
         <Footer />
         <WhatsAppButton />
       </div>

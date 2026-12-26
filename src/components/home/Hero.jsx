@@ -35,7 +35,12 @@ export default function Hero() {
               href="#gift-finder"
               onClick={(e) => {
                 e.preventDefault()
-                document.getElementById('gift-finder')?.scrollIntoView({ behavior: 'smooth' })
+                const el = document.getElementById('gift-finder')
+                if (!el) return
+                el.scrollIntoView({ behavior: 'smooth' })
+                el.classList.remove('section-flash')
+                void el.offsetWidth
+                el.classList.add('section-flash')
               }}
               className="py-2 font-medium underline decoration-satin decoration-1 underline-offset-[6px] hover:text-satin"
             >

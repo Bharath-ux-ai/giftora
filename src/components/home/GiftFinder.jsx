@@ -7,6 +7,7 @@ import { listProducts, peekProducts } from '../../services/catalog.js'
 import Button from '../ui/Button.jsx'
 import Picture from '../ui/Picture.jsx'
 import Price from '../ui/Price.jsx'
+import Reveal from '../ui/Reveal.jsx'
 
 function InlineSelect({ label, value, onChange, options }) {
   return (
@@ -34,7 +35,7 @@ export default function GiftFinder() {
   return (
     <section id="gift-finder" aria-labelledby="finder-title" className="scroll-mt-20 bg-blush">
       <div className="page grid items-center gap-10 py-14 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:py-24">
-        <div>
+        <Reveal>
           <h2 id="finder-title" className="sr-only">Find a gift by occasion and budget</h2>
           <div className="font-display text-title tracking-[-0.01em]">
             <p className="leading-[1.5]">I need a gift for <InlineSelect label="Occasion" value={occasion} onChange={setOccasion} options={occasions} /></p>
@@ -46,21 +47,23 @@ export default function GiftFinder() {
               : <Button to={link}>{total > 0 ? `See ${total} matching ${total === 1 ? 'gift' : 'gifts'}` : 'See matching gifts'}</Button>}
           </div>
           <p role="status" className="sr-only">{status === 'ready' && `${total} matching gifts`}</p>
-        </div>
+        </Reveal>
         {status === 'ready' && total === 0 ? (
           <p className="text-lg text-muted">Nothing fits that budget yet. Try a higher one.</p>
         ) : (
-          <ul className="grid min-h-48 grid-cols-3 gap-3 sm:gap-5">
-            {data?.items.map((p) => (
-              <li key={p.id} className="photo-in">
-                <Link to={`/product/${p.slug}`} className="group block">
-                  <Picture name={p.images[0]?.name} alt="" sizes="(min-width: 1024px) 18vw, 33vw" className="aspect-3/4 w-full rounded-xl" />
-                  <span className="mt-3 block leading-snug font-medium decoration-pink decoration-1 underline-offset-4 group-hover:underline max-sm:text-sm">{p.name}</span>
-                  <Price variant={cheapest(p)} prefix={p.variants.length > 1 ? 'From' : undefined} className="text-[0.9375rem] max-sm:hidden" />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <Reveal delay={80} className="min-w-0">
+            <ul className="grid min-h-48 grid-cols-3 gap-3 sm:gap-5">
+              {data?.items.map((p) => (
+                <li key={p.id} className="photo-in">
+                  <Link to={`/product/${p.slug}`} className="group block">
+                    <Picture name={p.images[0]?.name} alt="" sizes="(min-width: 1024px) 18vw, 33vw" className="aspect-3/4 w-full rounded-xl" />
+                    <span className="mt-3 block leading-snug font-medium decoration-pink decoration-1 underline-offset-4 group-hover:underline max-sm:text-sm">{p.name}</span>
+                    <Price variant={cheapest(p)} prefix={p.variants.length > 1 ? 'From' : undefined} className="text-[0.9375rem] max-sm:hidden" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         )}
       </div>
     </section>

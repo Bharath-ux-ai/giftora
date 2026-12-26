@@ -13,8 +13,10 @@ export default function Corporate() {
   return (
     <section aria-labelledby="corporate-title" className="page grid items-center gap-10 py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:py-24">
       <div>
-        <h2 id="corporate-title" className="text-title">Gifts for clients, new joiners and teams</h2>
-        <p className="mt-4 max-w-lg text-lg text-muted">For the client who stayed, the person starting on Monday, and the team that got it finished.</p>
+        <Reveal kind="fade">
+          <h2 id="corporate-title" className="text-title">Gifts for clients, new joiners and teams</h2>
+          <p className="mt-4 max-w-lg text-lg text-muted">For the client who stayed, the person starting on Monday, and the team that got it finished.</p>
+        </Reveal>
         <ul className="mt-8 divide-y divide-line border-y border-line">
           {gifts.map(([to, name, text], i) => (
             <Reveal as="li" key={to} delay={i * 90}>

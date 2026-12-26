@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
  * `rise` lifts the element into place, `unwrap` uncovers its first child from the bottom up.
  * Anything already above the screen, for example after going back, is shown at once.
  */
-export default function Reveal({ as: Tag = 'div', kind = 'rise', delay = 0, className = '', ...props }) {
+export default function Reveal({ as: Tag = 'div', kind = 'rise', delay = 0, className = '', style, ...props }) {
   const ref = useRef(null)
   const [shown, setShown] = useState(false)
   useEffect(() => {
@@ -17,5 +17,5 @@ export default function Reveal({ as: Tag = 'div', kind = 'rise', delay = 0, clas
     observer.observe(ref.current)
     return () => observer.disconnect()
   }, [])
-  return <Tag ref={ref} data-reveal={kind} data-shown={shown || undefined} style={{ '--reveal-delay': `${delay}ms` }} className={className} {...props} />
+  return <Tag ref={ref} data-reveal={kind} data-shown={shown || undefined} style={{ '--reveal-delay': `${delay}ms`, ...style }} className={className} {...props} />
 }
