@@ -23,22 +23,51 @@ const resolveStorageUrl = (path) => {
   return supabase.storage.from('product-images').getPublicUrl(path).data.publicUrl
 }
 
+const CATALOG_TTL_MS = 30_000
+let catalogCache = null
+let catalogInFlight = null
+let demoInFlight = null
+
+export function invalidateCatalogCache() {
+  catalogCache = null
+  catalogInFlight = null
+  demoInFlight = null
+}
+
 async function loadAll() {
   if (!isSupabaseConfigured || !supabase) {
-    return loadDemoProducts()
+    if (!demoInFlight) {
+      demoInFlight = loadDemoProducts().finally(() => {
+        demoInFlight = null
+      })
+    }
+    return demoInFlight
   }
 
-  const { data, error } = await supabase
-    .from('products')
-    .select(CATALOG_SELECT)
-    .eq('active', true)
-    .order('featured', { ascending: false })
-    .order('name', { ascending: true })
+  if (catalogCache && Date.now() - catalogCache.at < CATALOG_TTL_MS) {
+    return catalogCache.data
+  }
+  if (catalogInFlight) return catalogInFlight
 
-  if (error) throw new Error(error.message || 'Could not load catalogue')
-  return (data ?? [])
-    .map((row) => mapSupabaseProduct(row, resolveStorageUrl))
-    .filter((p) => p.variants.length > 0)
+  catalogInFlight = (async () => {
+    const { data, error } = await supabase
+      .from('products')
+      .select(CATALOG_SELECT)
+      .eq('active', true)
+      .order('featured', { ascending: false })
+      .order('name', { ascending: true })
+
+    if (error) throw new Error(error.message || 'Could not load catalogue')
+    const mapped = (data ?? [])
+      .map((row) => mapSupabaseProduct(row, resolveStorageUrl))
+      .filter((p) => p.variants.length > 0)
+    catalogCache = { at: Date.now(), data: mapped }
+    return mapped
+  })().finally(() => {
+    catalogInFlight = null
+  })
+
+  return catalogInFlight
 }
 
 export async function listProducts({ limit, ...filters } = {}) {

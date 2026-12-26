@@ -1,5 +1,6 @@
 /** Admin access is enforced by Row Level Security in the database, not by this code. */
 import { supabase } from '../lib/supabase.js'
+import { invalidateCatalogCache } from './catalog.js'
 import { resolveImageName } from './catalogMapper.js'
 
 const toRupees = (paise) => (paise == null ? null : Math.round(paise / 100))
@@ -117,6 +118,7 @@ export async function saveProduct(input) {
     const kept = new Set(images.map((i) => i.path))
     // Leftover files do no harm, so a failed clean-up does not fail the save.
     await removeFiles((before?.images ?? []).map((i) => i.path).filter((p) => p.startsWith('uploads/') && !kept.has(p)))
+    invalidateCatalogCache()
     return id
   } catch (error) {
     await removeFiles(uploaded)
@@ -128,10 +130,13 @@ export async function setProductActive(id, active) {
   if (active && !(await getProduct(id))?.images.length) throw new Error('Add a photo before showing this in the shop')
   const saved = check(await supabase.from('products').update({ active }).eq('id', id).select('id'))
   if (!saved.length) throw new Error('Your account does not have admin access for this')
+  invalidateCatalogCache()
 }
 
 export async function adjustStock(variantId, change) {
-  return check(await supabase.rpc('admin_adjust_stock', { p_variant_id: variantId, p_change: change }))
+  const result = check(await supabase.rpc('admin_adjust_stock', { p_variant_id: variantId, p_change: change }))
+  invalidateCatalogCache()
+  return result
 }
 
 export async function saveContact(c) {

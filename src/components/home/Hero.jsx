@@ -48,7 +48,8 @@ export default function Hero() {
 
         <div className="relative min-h-[24rem] overflow-hidden sm:min-h-[32rem] lg:min-h-0">
           <Picture
-            name="/images/site/hero-luxury.jpg"
+            name="site/hero-luxury"
+            widths={[640, 1024]}
             ratio={[1, 1]}
             priority
             sizes="(min-width: 1024px) 55vw, 100vw"

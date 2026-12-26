@@ -27,7 +27,9 @@ function Showcase({ ideas }) {
       <div aria-hidden="true" className="max-lg:hidden">
         <div className="sticky top-28 h-[calc(100vh-9rem)] max-h-[44rem] overflow-hidden rounded-xl">
           {ideas.map(({ slug, product }, i) => (
-            <Picture key={slug} name={product.images[0]?.name} alt="" sizes="45vw" className={`idea-photo absolute inset-0 size-full ${i <= active ? '' : 'idea-waiting'}`} />
+            i <= active + 1 ? (
+              <Picture key={slug} name={product.images[0]?.name} alt="" sizes="45vw" placeholder={false} className={`idea-photo absolute inset-0 size-full ${i <= active ? '' : 'idea-waiting'}`} />
+            ) : null
           ))}
         </div>
       </div>

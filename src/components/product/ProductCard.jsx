@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { useCart } from '../../context/CartContext.jsx'
 import { useToast } from '../../context/ToastContext.jsx'
@@ -10,6 +11,7 @@ import WishlistButton from './WishlistButton.jsx'
 export default function ProductCard({ product, as: Heading = 'h3' }) {
   const { items, add } = useCart()
   const notify = useToast()
+  const [showSecondary, setShowSecondary] = useState(false)
   const cheapest = product.variants.reduce((best, v) => (unitPrice(v) < unitPrice(best) ? v : best))
   const prices = product.variants.map(unitPrice)
   const varies = Math.max(...prices) > Math.min(...prices)
@@ -29,11 +31,15 @@ export default function ProductCard({ product, as: Heading = 'h3' }) {
   }
 
   return (
-    <article className="group relative flex h-full flex-col">
+    <article
+      className="group relative flex h-full flex-col"
+      onMouseEnter={() => setShowSecondary(true)}
+      onFocus={() => setShowSecondary(true)}
+    >
       <div className="relative overflow-hidden rounded-xl bg-line">
         <Picture {...photo} name={primary?.name} alt={primary?.alt ?? product.name} className={`aspect-4/5 w-full ${available ? '' : 'opacity-60'}`} />
-        {secondary?.name && available && (
-          <Picture {...photo} name={secondary.name} alt="" className="pointer-events-none absolute inset-0 aspect-4/5 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        {showSecondary && secondary?.name && available && (
+          <Picture {...photo} name={secondary.name} alt="" placeholder={false} className="pointer-events-none absolute inset-0 aspect-4/5 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         )}
         {badge && <span className={`pointer-events-none absolute top-3 left-3 rounded-md px-2.5 py-1 text-sm leading-tight font-medium ${badge === 'Sale' ? 'bg-pink text-white' : 'bg-paper text-charcoal'}`}>{badge}</span>}
         <WishlistButton product={product} className="absolute top-2 right-2 z-10 rounded-full bg-paper text-charcoal hover:bg-blush" />

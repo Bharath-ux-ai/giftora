@@ -5,7 +5,7 @@ import { imageUrl, isDirectUrl } from '../../lib/image.js'
  * Local `name` is a path in /public/images without width or extension.
  * Pass `priority` for the one image that is visible first; all others load lazily.
  */
-export default function Picture({ name, alt, sizes, widths = [480, 960], ratio = [4, 5], priority = false, className = '' }) {
+export default function Picture({ name, alt, sizes, widths = [480, 960], ratio = [4, 5], priority = false, placeholder = true, className = '' }) {
   if (!name) return <div aria-hidden="true" className={`bg-line ${className}`} />
   const src = (w) => imageUrl(name, w)
   const largest = widths.at(-1)
@@ -20,7 +20,7 @@ export default function Picture({ name, alt, sizes, widths = [480, 960], ratio =
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : undefined}
       decoding="async"
-      className={`bg-line object-cover ${className}`}
+      className={`${placeholder ? 'bg-line ' : ''}object-cover ${className}`}
     />
   )
 }

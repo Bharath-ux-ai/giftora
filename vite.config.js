@@ -6,7 +6,7 @@ import { categories } from './src/data/categories.js'
 import { products } from './src/data/products.js'
 
 /** Writes brand values into index.html, so there is no flash of unbranded colour. */
-function brandHtml(siteUrl) {
+function brandHtml(siteUrl, supabaseUrl) {
   const vars = Object.entries(brand.colors).map(([k, v]) => `--brand-${k}:${v}`).join(';')
   const values = {
     BRAND_NAME: brand.name,
@@ -15,11 +15,24 @@ function brandHtml(siteUrl) {
     BRAND_THEME: brand.colors.ivory,
     SITE_URL: siteUrl,
   }
+  let supabaseOrigin = ''
+  try {
+    supabaseOrigin = supabaseUrl ? new URL(supabaseUrl).origin : ''
+  } catch {
+    supabaseOrigin = ''
+  }
+  const tags = [{ tag: 'style', children: `:root{${vars}}`, injectTo: 'head-prepend' }]
+  if (supabaseOrigin) {
+    tags.push(
+      { tag: 'link', attrs: { rel: 'preconnect', href: supabaseOrigin, crossorigin: '' }, injectTo: 'head' },
+      { tag: 'link', attrs: { rel: 'dns-prefetch', href: supabaseOrigin }, injectTo: 'head' },
+    )
+  }
   return {
     name: 'brand-html',
     transformIndexHtml: (html) => ({
       html: html.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key] ?? ''),
-      tags: [{ tag: 'style', children: `:root{${vars}}`, injectTo: 'head-prepend' }],
+      tags,
     }),
   }
 }
@@ -57,7 +70,24 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
   const siteUrl = (env.VITE_SITE_URL || '').replace(/\/$/, '')
   return {
-    plugins: [react(), tailwindcss(), brandHtml(siteUrl), seoFiles(siteUrl, env.VITE_ALLOW_INDEXING === 'true')],
+    plugins: [
+      react(),
+      tailwindcss(),
+      brandHtml(siteUrl, (env.VITE_SUPABASE_URL || '').trim()),
+      seoFiles(siteUrl, env.VITE_ALLOW_INDEXING === 'true'),
+    ],
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              { name: 'react', test: /node_modules[\\/](react|react-dom|react-router)/, priority: 2 },
+              { name: 'supabase', test: /node_modules[\\/]@supabase/, priority: 2 },
+            ],
+          },
+        },
+      },
+    },
     test: { include: ['tests/**/*.test.js'] },
   }
 })
