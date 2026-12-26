@@ -40,6 +40,10 @@ describe('product form', () => {
     expect(fromDraft(d).variants.map((v) => v.sku)).toEqual(['R-1-2', 'R-1-1', 'R-1-3'])
   })
   it('makes web addresses from names', () => expect(slugify('  Petite Pâtisserie & Co. ')).toBe('petite-patisserie-co'))
+  it('validates personalization max length when a label is set', () => {
+    const d = { ...filled(), personalizationLabel: 'Name on the glass', personalizationMaxLength: '120' }
+    expect(Object.keys(validateDraft(d))).toContain('personalizationMaxLength')
+  })
 })
 
 describe('demo orders', () => {

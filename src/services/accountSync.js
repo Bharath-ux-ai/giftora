@@ -14,13 +14,18 @@ export async function loadRemoteCart(userId) {
 
   const { data: itemRows, error: itemsError } = await supabase
     .from('cart_items')
-    .select('product_id, variant_id, quantity')
+    .select('product_id, variant_id, quantity, personalization')
     .eq('cart_id', cartRow.id)
 
   if (itemsError) throw new Error(itemsError.message)
 
   return sanitizeCart({
-    items: (itemRows ?? []).map((r) => ({ productId: r.product_id, variantId: r.variant_id, qty: r.quantity })),
+    items: (itemRows ?? []).map((r) => ({
+      productId: r.product_id,
+      variantId: r.variant_id,
+      qty: r.quantity,
+      personalization: r.personalization ?? '',
+    })),
     note: { to: cartRow.note_to, from: cartRow.note_from, message: cartRow.note_message },
   })
 }
@@ -46,38 +51,25 @@ export async function saveRemoteCart(userId, cart) {
 
   if (cartError) throw new Error(cartError.message)
 
-  const { data: existingRows, error: fetchError } = await supabase
+  const { error: delError } = await supabase
     .from('cart_items')
-    .select('variant_id')
+    .delete()
     .eq('cart_id', cartRow.id)
-
-  if (fetchError) throw new Error(fetchError.message)
-
-  const desiredIds = new Set(validItems.map((i) => i.variantId))
-  const toDelete = (existingRows ?? []).map((r) => r.variant_id).filter((id) => !desiredIds.has(id))
-
-  if (toDelete.length > 0) {
-    const { error: delError } = await supabase
-      .from('cart_items')
-      .delete()
-      .eq('cart_id', cartRow.id)
-      .in('variant_id', toDelete)
-    if (delError) throw new Error(delError.message)
-  }
+  if (delError) throw new Error(delError.message)
 
   if (validItems.length > 0) {
-    const { error: upsertError } = await supabase
+    const { error: insertError } = await supabase
       .from('cart_items')
-      .upsert(
+      .insert(
         validItems.map((i) => ({
           cart_id: cartRow.id,
           product_id: i.productId,
           variant_id: i.variantId,
+          personalization: i.personalization ?? '',
           quantity: i.qty,
         })),
-        { onConflict: 'cart_id,variant_id' },
       )
-    if (upsertError) throw new Error(upsertError.message)
+    if (insertError) throw new Error(insertError.message)
   }
 }
 

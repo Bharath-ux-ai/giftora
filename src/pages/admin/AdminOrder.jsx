@@ -74,7 +74,11 @@ function OrderView({ order, onChanged }) {
             <ul className="divide-y divide-line">
               {order.items.map((i) => (
                 <li key={i.id} className="flex justify-between gap-4 py-3">
-                  <span><span className="font-medium">{i.quantity} × {i.productName}</span>{i.variantName !== 'Standard' && `, ${i.variantName}`}<span className="block text-sm text-muted">{i.sku}</span></span>
+                  <span>
+                    <span className="font-medium">{i.quantity} × {i.productName}</span>{i.variantName !== 'Standard' && `, ${i.variantName}`}
+                    {i.personalization && <span className="block text-sm text-charcoal">Personalization: “{i.personalization}”</span>}
+                    <span className="block text-sm text-muted">{i.sku}</span>
+                  </span>
                   <span className="tabular-nums">{formatMoney(i.lineTotal)}</span>
                 </li>
               ))}

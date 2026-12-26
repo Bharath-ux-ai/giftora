@@ -8,18 +8,18 @@ export const testimonials = [
   { sample: true, name: 'Sample customer, corporate order', quote: 'A third review from a business that ordered for its team will go here.' },
 ]
 
-/** Answers describe only what is built or decided. `pending` marks answers the owner still has to confirm. */
+/** Customer FAQ answers matching live delivery, personalization and payment behaviour. */
 export const faqs = [
-  { q: 'Where do you deliver?', a: 'We are setting up delivery in Coimbatore and across Tamil Nadu. At checkout, enter the PIN code to check whether the address is in our delivery area.' },
-  { q: 'How long does delivery take?', a: 'Delivery times and charges are being finalised and will be listed here before orders open.', pending: true },
-  { q: 'Can I add a gift note?', a: 'Yes. Write it on the home page or in your cart, and see how the card will read before you order.' },
-  { q: 'How can I pay?', a: 'The store will accept UPI, debit and credit cards, net banking and, for eligible PIN codes, cash on delivery. Payments open at launch.', pending: true },
-  { q: 'Can I change what is inside a hamper?', a: 'Some hampers have options, such as size or scent, on the product page. For anything else, contact us before ordering.' },
-  { q: 'Are the chocolates vegetarian? What about allergens?', a: 'Ingredient, allergen and vegetarian information will be shown on each food product before launch. If you have an allergy, do not order until you have checked it.', pending: true },
-  { q: 'Can I return a gift?', a: 'See the shipping and returns policy. Food, flowers and personalized items are usually treated differently from other gifts.' },
+  { q: 'Where do you deliver?', a: 'We deliver in Coimbatore and across Tamil Nadu (PIN codes starting with 60–64). Enter your PIN code on any product page or at checkout to confirm delivery availability.' },
+  { q: 'How long does delivery take?', a: 'Orders within Coimbatore typically arrive in 1–2 working days, and other Tamil Nadu destinations in 2–5 working days after confirmation. Delivery fees are shown at checkout before you order.' },
+  { q: 'Can I add a gift note or personalize a hamper?', a: 'Yes. Add your handwritten message card on the home page, cart or checkout, and enter custom names or initials directly on personalized products before adding them to your cart.' },
+  { q: 'How can I pay?', a: 'Cash on Delivery is available right now for eligible Tamil Nadu PIN codes. UPI, debit/credit cards and net banking via Razorpay are coming soon.' },
+  { q: 'Can I change what is inside a hamper?', a: 'Several hampers offer size or scent options on the product page. For bespoke corporate or bulk requests, reach us on WhatsApp or the Contact page before ordering.' },
+  { q: 'Are the chocolates vegetarian? What about allergens?', a: 'Our chocolate hampers feature vegetarian chocolates and confections prepared in facilities that may handle nuts and dairy. Reach us on WhatsApp at +91 93453 64017 for full ingredient details on any box.' },
+  { q: 'Can I return a gift?', a: 'See our shipping and returns policy. Food, fresh flowers and personalized items cannot normally be returned unless they arrive damaged or incorrect.' },
 ]
 
-/** The three things a customer does, in order. Each one describes a feature that exists on the site. */
+/** The three things a customer does, in order. */
 export const steps = [
   { title: 'Choose the hamper', text: 'Browse by occasion or category, or tell the gift finder your budget and pick from what fits.' },
   { title: 'Write the note', text: 'Add a name and up to 220 characters. The card shows on screen just as it will read.' },

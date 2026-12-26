@@ -26,7 +26,7 @@ export default function Cart() {
       <PageHeader title="Your cart" />
       <div className="page grid gap-14 pt-10 pb-24 lg:grid-cols-[1fr_23rem] lg:gap-16 xl:gap-20">
         <div>
-          <ul className="divide-y divide-line border-b border-line">{lines.map((line) => <CartLine key={line.variantId} line={line} />)}</ul>
+          <ul className="divide-y divide-line border-b border-line">{lines.map((line) => <CartLine key={line.lineKey} line={line} />)}</ul>
           <section aria-labelledby="cart-note" className="mt-14">
             <h2 id="cart-note" className="text-heading">Gift note</h2>
             <p className="mt-2 mb-7 text-muted">One handwritten card goes with the order.</p>

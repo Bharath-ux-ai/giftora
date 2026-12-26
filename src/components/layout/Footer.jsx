@@ -40,7 +40,7 @@ export default function Footer() {
       </div>
       <div className="page flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-white/20 py-6 text-sm text-white/80">
         <p>© {new Date().getFullYear()} {store.legal.businessName ?? brand.name}, Coimbatore, Tamil Nadu</p>
-        <Link to="/admin" className="inline-block py-1 transition-colors hover:text-white hover:underline hover:decoration-satin hover:underline-offset-4">Admin portal</Link>
+        <p>WhatsApp: <a href={`https://wa.me/91${store.contact.whatsapp}`} target="_blank" rel="noreferrer" className="underline decoration-satin/60 underline-offset-4 hover:text-white">+91 93453 64017</a></p>
       </div>
     </footer>
   )

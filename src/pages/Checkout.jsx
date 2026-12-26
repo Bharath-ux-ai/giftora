@@ -95,6 +95,9 @@ function CheckoutForm({ initial, savedAddresses, settings, lines, subtotal, note
     setSubmitError('')
   }
 
+  const pinEntered = /^\d{6}$/.test(values.pin.trim())
+  const outOfDeliveryArea = pinEntered && !totals.deliveryEligible
+
   const submit = handleSubmit(async (formValues) => {
     setSubmitError('')
     if (!store.features.checkout) {
@@ -102,7 +105,7 @@ function CheckoutForm({ initial, savedAddresses, settings, lines, subtotal, note
       return
     }
     if (!totals.deliveryEligible) {
-      setSubmitError(`Delivery is currently available for PIN codes starting with ${settings.allowedPinPrefixes.join(', ')}.`)
+      setSubmitError('We deliver only in Tamil Nadu for now.')
       return
     }
     if (payment !== 'cod') {
@@ -141,6 +144,7 @@ function CheckoutForm({ initial, savedAddresses, settings, lines, subtotal, note
           productId: l.product.id,
           variantId: l.variant.id,
           qty: l.qty,
+          ...(l.personalization ? { personalization: l.personalization } : {}),
         })),
       })
       idempotencyRef.current = crypto.randomUUID()
@@ -218,9 +222,14 @@ function CheckoutForm({ initial, savedAddresses, settings, lines, subtotal, note
             codPrefixes={settings.codAllowedPinPrefixes}
             onlineEnabled={store.features.onlinePayments}
           />
-          {settings.codEnabled && !totals.codEligible && (
+          {outOfDeliveryArea && (
+            <p role="alert" className="mt-3 text-sm text-danger">
+              We deliver only in Tamil Nadu for now.
+            </p>
+          )}
+          {!outOfDeliveryArea && settings.codEnabled && !totals.codEligible && (
             <p className="mt-3 text-sm text-danger">
-              Cash on delivery is available for PIN codes starting with {settings.codAllowedPinPrefixes.join(', ')}. (You can expand COD PIN prefixes in Admin → Settings.)
+              Cash on delivery is available for PIN codes starting with {settings.codAllowedPinPrefixes.join(', ')}.
             </p>
           )}
         </div>
@@ -230,8 +239,11 @@ function CheckoutForm({ initial, savedAddresses, settings, lines, subtotal, note
         <h2 className="mb-5 text-heading">Order summary</h2>
         <ul className="mb-6 space-y-3 border-b border-line pb-6">
           {lines.map((l) => (
-            <li key={l.variantId} className="flex justify-between gap-6">
-              <span>{l.product.name}{l.product.variants.length > 1 && `, ${l.variant.name}`} <span className="whitespace-nowrap text-muted">×&nbsp;{l.qty}</span></span>
+            <li key={l.lineKey} className="flex justify-between gap-6">
+              <span>
+                {l.product.name}{l.product.variants.length > 1 && `, ${l.variant.name}`} <span className="whitespace-nowrap text-muted">×&nbsp;{l.qty}</span>
+                {l.personalization && <span className="block text-sm text-muted">{l.product.personalizationLabel || 'Personalization'}: “{l.personalization}”</span>}
+              </span>
               <span className="tabular-nums">{formatMoney(l.total)}</span>
             </li>
           ))}
@@ -249,23 +261,25 @@ function CheckoutForm({ initial, savedAddresses, settings, lines, subtotal, note
         )}
         {!store.features.checkout && (
           <p className="mt-6 text-[0.9375rem] text-muted">
-            Connect Supabase in <code>.env.local</code> to place live Cash on Delivery orders.
+            Online checkout is temporarily offline. Please reach us on WhatsApp to place your order.
           </p>
         )}
         {submitError && (
           <Notice role="alert" title="Could not place order" className="mt-5">{submitError}</Notice>
         )}
-        <Button type="submit" disabled={busy} className="mt-6 w-full">
+        <Button type="submit" disabled={busy || outOfDeliveryArea} className="mt-6 w-full">
           {!store.features.checkout
             ? 'Check my details'
-            : payment !== 'cod' && !store.features.onlinePayments
-              ? 'Coming soon · Select COD'
-              : busy
-                ? 'Placing order...'
-                : `Place COD order · ${formatMoney(totals.total)}`}
+            : outOfDeliveryArea
+              ? 'Outside Tamil Nadu delivery area'
+              : payment !== 'cod' && !store.features.onlinePayments
+                ? 'Coming soon · Select COD'
+                : busy
+                  ? 'Placing order...'
+                  : `Place COD order · ${formatMoney(totals.total)}`}
         </Button>
         <div role="status" className="mt-4">
-          {checked && <Notice title="Your details look right">No order was placed because Supabase is not configured yet.</Notice>}
+          {checked && <Notice title="Your details look right">Checkout is temporarily unavailable. Reach us on WhatsApp to complete your order.</Notice>}
         </div>
         <Link to="/cart" className="link mt-5 inline-block text-[0.9375rem]">Back to cart</Link>
       </aside>

@@ -535,13 +535,15 @@ export const products = [
     description: 'A poured candle in a hinged box, with a name or a date on the glass.',
     inside: ['Poured soy candle', 'Hinged presentation box', 'Name or date on the glass'],
     occasions: ['birthday', 'wedding', 'housewarming', 'thank-you'],
+    personalizationLabel: 'Name on the glass',
+    personalizationMaxLength: 24,
     variants: [
       { id: 'signature-candle-1', name: 'Vanilla and amber', sku: 'GFT-PRS-001-1', price: 1699, salePrice: null, stock: 16 },
       { id: 'signature-candle-2', name: 'Jasmine', sku: 'GFT-PRS-001-2', price: 1699, salePrice: null, stock: 2 }
     ],
     images: [
-      { name: 'products/signature-candle-1', alt: 'White candle inside an open hinged gift box' },
-      { name: 'products/signature-candle-2', alt: 'Signature Name Candle, close view' }
+      { name: 'products/signature-candle-1', alt: 'Unbranded frosted candle inside an open cream and champagne hinged gift box' },
+      { name: 'products/signature-candle-2', alt: 'Signature Name Candle jar and presentation box, close view' }
     ],
     weightGrams: 700,
     dimensionsCm: [14, 14, 18],
@@ -559,6 +561,8 @@ export const products = [
     description: 'A large white box with an olive ribbon and their initials on the lid. Filled to suit them.',
     inside: ['Keepsake box with initials', 'Scented candle', 'Chocolates', 'Greeting card'],
     occasions: ['wedding', 'anniversary', 'birthday'],
+    personalizationLabel: 'Initials or name for the lid',
+    personalizationMaxLength: 18,
     variants: [
       { id: 'monogram-box-1', name: 'Standard', sku: 'GFT-PRS-002', price: 3199, salePrice: null, stock: 7 }
     ],

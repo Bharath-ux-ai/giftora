@@ -9,7 +9,8 @@ import { mapSupabaseProduct } from './catalogMapper.js'
 
 const CATALOG_SELECT = `
   id, legacy_id, slug, sku, name, description, inside, occasions,
-  weight_grams, dimensions_cm, featured, bestseller, is_new, active,
+  weight_grams, dimensions_cm, personalization_label, personalization_max_length,
+  featured, bestseller, is_new, active,
   category:categories!inner(slug),
   variants:product_variants(
     id, legacy_id, name, sku, price_paise, sale_price_paise, sort_order, active,

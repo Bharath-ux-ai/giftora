@@ -65,7 +65,7 @@ function buildOrderEmailHtml(
     deliveryFeePaise: number
     codFeePaise: number
     totalPaise: number
-    items?: Array<{ product_name: string; variant_name: string; quantity: number; line_total_paise: number }>
+    items?: Array<{ product_name: string; variant_name: string; personalization?: string; quantity: number; line_total_paise: number }>
   },
   payload: {
     customer: { name: string; mobile: string; email: string }
@@ -78,7 +78,7 @@ function buildOrderEmailHtml(
     .map(
       (i) =>
         `<tr>
-          <td style="padding:8px 0;border-bottom:1px solid #e6e1ef;">${escapeHtml(i.product_name)}${i.variant_name !== 'Standard' ? ` (${escapeHtml(i.variant_name)})` : ''} &times; ${i.quantity}</td>
+          <td style="padding:8px 0;border-bottom:1px solid #e6e1ef;">${escapeHtml(i.product_name)}${i.variant_name !== 'Standard' ? ` (${escapeHtml(i.variant_name)})` : ''}${i.personalization ? `<br/><span style="color:#535c7d;font-size:12px;">Personalization: &ldquo;${escapeHtml(i.personalization)}&rdquo;</span>` : ''} &times; ${i.quantity}</td>
           <td style="padding:8px 0;border-bottom:1px solid #e6e1ef;text-align:right;">${escapeHtml(formatInr(i.line_total_paise))}</td>
         </tr>`,
     )

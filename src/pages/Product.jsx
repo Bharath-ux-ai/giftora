@@ -62,7 +62,6 @@ function ProductDetails({ product }) {
   const category = categories.find((c) => c.slug === product.category)
   const lead = product.images[0]?.name
   const leadUrl = lead && !lead.startsWith('data:') ? imageUrl(lead) : undefined
-  const isSample = (product.legacyId ?? product.id).startsWith('demo-')
   const hasSpecs = product.weightGrams || product.dimensionsCm?.some(Boolean)
   useSeo({ title: product.name, description: product.description, image: leadUrl, jsonLd: structuredData(product) })
   return (
@@ -94,7 +93,7 @@ function ProductDetails({ product }) {
                 <h2 className="subhead mb-3">{hasSpecs ? 'Size and weight' : 'Product code'}</h2>
                 <Specs product={product} />
               </div>
-              {isSample && <p className="border-t border-line pt-4 text-sm text-muted">Sample product. Photos, contents and prices are placeholders.</p>}
+              <p className="border-t border-line pt-4 text-sm text-muted">Packed fresh to order in Coimbatore; seasonal blooms and ribbons may vary subtly.</p>
             </div>
           </div>
         </div>

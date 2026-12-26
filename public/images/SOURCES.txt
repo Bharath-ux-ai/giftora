@@ -1,2 +1,14 @@
-Sample photography from Unsplash (unsplash.com/license).
-Photo ids are listed in scripts/image-sources.json. Replace with your own product photos before launch.
+Giftora Storefront Image Sources & Licences
+===========================================
+
+1. Unbranded Stock Photography (Unsplash License — https://unsplash.com/license)
+   Product and site editorial photographs (excluding replaced items below) are sourced from Unsplash under the Unsplash License. Photo IDs are mapped in scripts/image-sources.json.
+
+2. Giftora Studio Unbranded Assets (Generated clean product & hero imagery, zero third-party branding)
+   - site/hero-luxury-*.webp, site/hero-luxury.jpg, site/share.jpg (1200x630 Open Graph preview)
+   - site/cat-self-care-*.webp (replaces branded bath bottle shot)
+   - products/signature-candle-*.webp (replaces third-party branded candle photo)
+   - products/home-fragrance-*.webp (replaces third-party branded diffuser/bottle photo)
+   - products/patisserie-tray-*.webp (replaces third-party branded patisserie box photo)
+   - products/tea-for-one-*.webp (replaces third-party branded chocolate/stationery photo)
+   - products/linen-evening-*.webp (replaces third-party branded notebook/candle photo)

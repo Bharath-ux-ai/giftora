@@ -9,7 +9,7 @@ export async function listMyOrders(userId) {
     .select(`
       id, order_number, status, payment_method, payment_status,
       total_paise, tracking_carrier, tracking_number, tracking_url, created_at,
-      items:order_items(id, product_name, variant_name, sku, unit_price_paise, quantity, line_total_paise)
+      items:order_items(id, product_name, variant_name, sku, personalization, unit_price_paise, quantity, line_total_paise)
     `)
     .eq('user_id', userId)
     .order('created_at', { ascending: false })
@@ -31,6 +31,7 @@ export async function listMyOrders(userId) {
       productName: i.product_name,
       variantName: i.variant_name,
       sku: i.sku,
+      personalization: i.personalization ?? '',
       unitPrice: toRupees(i.unit_price_paise),
       quantity: i.quantity,
       lineTotal: toRupees(i.line_total_paise),
@@ -101,6 +102,7 @@ export async function trackOrderStatus({ orderNumber, mobile }) {
     items: (data.items ?? []).map((i) => ({
       productName: i.productName,
       variantName: i.variantName,
+      personalization: i.personalization ?? '',
       quantity: i.quantity,
       lineTotal: toRupees(i.lineTotalPaise),
     })),

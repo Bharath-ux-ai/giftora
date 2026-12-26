@@ -56,6 +56,8 @@ export function mapSupabaseProduct(row, resolveStorageUrl) {
     images,
     weightGrams: row.weight_grams ?? null,
     dimensionsCm: Array.isArray(row.dimensions_cm) ? row.dimensions_cm : [0, 0, 0],
+    personalizationLabel: row.personalization_label ?? null,
+    personalizationMaxLength: row.personalization_max_length ?? null,
     featured: Boolean(row.featured),
     bestseller: Boolean(row.bestseller),
     isNew: Boolean(row.is_new),

@@ -9,7 +9,7 @@ import Icon from '../ui/Icon.jsx'
 import SearchForm from './SearchForm.jsx'
 import Wordmark from './Wordmark.jsx'
 
-const iconButton = 'relative grid size-10 sm:size-11 place-items-center rounded-full transition-colors hover:bg-blush'
+const iconButton = 'relative grid size-9 sm:size-11 place-items-center rounded-full transition-colors hover:bg-blush'
 const shortName = (name) => name.replace(/ (Hampers|Gifts)$/, '')
 const navLink = ({ isActive }) =>
   `border-b-2 py-2 text-sm xl:text-[0.9375rem] font-medium whitespace-nowrap transition-colors hover:border-pink ${isActive ? 'border-pink text-charcoal' : 'border-transparent text-charcoal/85 hover:text-charcoal'}`
@@ -29,9 +29,19 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur-md">
-      <div className="page flex h-16 items-center justify-between gap-3 lg:h-20">
-        <div className="flex items-center gap-1">
-          <button type="button" className={`${iconButton} -ml-2 lg:hidden`} onClick={() => setMenuOpen(true)} aria-label="Open menu"><Icon name="menu" /></button>
+      <div className="on-dark bg-charcoal text-xs text-white sm:text-sm">
+        <div className="page flex flex-wrap items-center justify-center gap-x-6 gap-y-1 py-2 md:justify-between">
+          <p className="text-center">Gift hampers for Coimbatore &amp; Tamil Nadu · Cash on Delivery available</p>
+          <div className="hidden items-center gap-5 text-white/85 md:flex">
+            <Link to="/track-order" className="transition-colors hover:text-white hover:underline hover:decoration-satin hover:underline-offset-4">Track order</Link>
+            <Link to="/account/orders" className="transition-colors hover:text-white hover:underline hover:decoration-satin hover:underline-offset-4">My orders</Link>
+            <Link to="/contact" className="transition-colors hover:text-white hover:underline hover:decoration-satin hover:underline-offset-4">Need help?</Link>
+          </div>
+        </div>
+      </div>
+      <div className="page flex h-16 items-center justify-between gap-2 sm:gap-3 lg:h-20">
+        <div className="flex min-w-0 items-center gap-0.5 sm:gap-1">
+          <button type="button" className={`${iconButton} -ml-1.5 lg:hidden`} onClick={() => setMenuOpen(true)} aria-label="Open menu"><Icon name="menu" /></button>
           <Wordmark />
         </div>
 
@@ -40,18 +50,18 @@ export default function Header() {
           {categories.map((c) => <NavLink key={c.slug} to={`/category/${c.slug}`} className={navLink}>{shortName(c.name)}</NavLink>)}
         </nav>
 
-        <div className="-mr-1.5 flex items-center justify-end gap-1 sm:gap-1.5">
+        <div className="-mr-1 flex shrink-0 items-center justify-end gap-0.5 sm:-mr-1.5 sm:gap-1.5">
           <NavLink
             to="/track-order"
             className={({ isActive }) =>
-              `inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors sm:px-3.5 sm:text-[0.8125rem] ${
+              `hidden min-[420px]:inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors sm:px-3.5 sm:text-[0.8125rem] ${
                 isActive ? 'border-blue bg-sky text-blue' : 'border-line bg-ivory text-charcoal hover:border-pink hover:bg-blush'
               }`
             }
           >
             <Icon name="package" size={16} />
-            <span className="sm:hidden">Track</span>
-            <span className="hidden sm:inline">Track order</span>
+            <span className="lg:hidden">Track</span>
+            <span className="hidden lg:inline">Track order</span>
           </NavLink>
           <button
             type="button"

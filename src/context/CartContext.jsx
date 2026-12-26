@@ -72,9 +72,10 @@ export function CartProvider({ children }) {
     () => ({
       ...cart,
       count: cart.items.reduce((n, i) => n + i.qty, 0),
-      add: (product, variant, qty = 1) => dispatch({ type: 'add', productId: product.id, variantId: variant.id, qty, limit: lineLimit(variant) }),
-      setQty: (variantId, qty) => dispatch({ type: 'setQty', variantId, qty }),
-      remove: (variantId) => dispatch({ type: 'remove', variantId }),
+      add: (product, variant, qty = 1, personalization = '') =>
+        dispatch({ type: 'add', productId: product.id, variantId: variant.id, qty, limit: lineLimit(variant), personalization }),
+      setQty: (lineKey, qty) => dispatch({ type: 'setQty', lineKey, qty }),
+      remove: (lineKey) => dispatch({ type: 'remove', lineKey }),
       setNote: (note) => dispatch({ type: 'note', note }),
       clear: () => dispatch({ type: 'replace', cart: emptyCart }),
     }),

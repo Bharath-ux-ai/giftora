@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { store } from '../../config/store.js'
 import { useCart } from '../../context/CartContext.jsx'
 import { useToast } from '../../context/ToastContext.jsx'
 import { lineLimit } from '../../lib/cart.js'
 import Button from '../ui/Button.jsx'
+import Field from '../ui/Field.jsx'
 import Price from '../ui/Price.jsx'
 import QuantityInput from '../ui/QuantityInput.jsx'
 import VariantPicker from './VariantPicker.jsx'
@@ -12,16 +13,35 @@ import WishlistButton from './WishlistButton.jsx'
 export default function BuyBox({ product }) {
   const [variantId, setVariantId] = useState((product.variants.find((v) => v.stock > 0) ?? product.variants[0]).id)
   const [qty, setQty] = useState(1)
+  const [customText, setCustomText] = useState('')
+  const [customError, setCustomError] = useState('')
+  const customRef = useRef(null)
   const { items, add } = useCart()
   const notify = useToast()
 
   const variant = product.variants.find((v) => v.id === variantId)
-  const inCart = items.find((i) => i.variantId === variantId)?.qty ?? 0
+  const inCart = items.filter((i) => i.variantId === variantId).reduce((sum, i) => sum + i.qty, 0)
   const room = lineLimit(variant) - inCart
   const soldOut = variant.stock === 0
   const amount = Math.min(qty, Math.max(room, 1))
+  const personalizationLabel = product.personalizationLabel?.trim() || ''
+  const maxCustomLength = product.personalizationMaxLength || 24
 
   const addToCart = () => {
+    if (personalizationLabel) {
+      const clean = customText.trim()
+      if (!clean) {
+        setCustomError(`Enter ${personalizationLabel.toLowerCase()}`)
+        customRef.current?.focus()
+        return
+      }
+      add(product, variant, amount, clean)
+      setCustomText('')
+      setCustomError('')
+      setQty(1)
+      notify(`${product.name} (“${clean}”) added to your cart`, { to: '/cart', label: 'View cart' })
+      return
+    }
     add(product, variant, amount)
     setQty(1)
     notify(`${product.name} added to your cart`, { to: '/cart', label: 'View cart' })
@@ -31,6 +51,21 @@ export default function BuyBox({ product }) {
     <div className="space-y-7">
       <Price variant={variant} className="text-2xl" />
       <VariantPicker variants={product.variants} value={variantId} onChange={(id) => { setVariantId(id); setQty(1) }} />
+      {personalizationLabel && (
+        <Field
+          ref={customRef}
+          label={personalizationLabel}
+          maxLength={maxCustomLength}
+          value={customText}
+          error={customError}
+          placeholder={`e.g. Priya`}
+          hint={`${maxCustomLength - customText.length} of ${maxCustomLength} characters left`}
+          onChange={(e) => {
+            setCustomText(e.target.value)
+            if (customError) setCustomError('')
+          }}
+        />
+      )}
       <div>
         <div className="flex flex-wrap gap-4">
           {!soldOut && room > 0 && <QuantityInput value={amount} max={room} onChange={setQty} label="Quantity" />}

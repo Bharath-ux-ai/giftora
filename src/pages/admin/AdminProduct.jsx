@@ -131,6 +131,14 @@ function ProductForm({ initial }) {
         </Section>
       </div>
 
+      <Section title="Personalization">
+        <p className="-mt-3 mb-5 text-muted">Optional text box on the product page for names, initials or dates.</p>
+        <div className="grid gap-5 sm:grid-cols-[1.6fr_1fr]">
+          <Field label="Label shown to customer" optional maxLength={80} hint="Leave empty if this gift is not personalized" placeholder="Name on the glass" {...field('personalizationLabel')} />
+          <Field label="Maximum characters" optional inputMode="numeric" hint="1 to 80 characters" {...field('personalizationMaxLength')} />
+        </div>
+      </Section>
+
       <Section title="Size and weight">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <Field label="Length cm" optional inputMode="numeric" {...field('length')} error={undefined} aria-invalid={errors.size ? true : undefined} />

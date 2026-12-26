@@ -63,7 +63,10 @@ export default function Orders() {
               <ul className="mt-4 space-y-2 text-[0.9375rem]">
                 {order.items.map((item) => (
                   <li key={item.id} className="flex justify-between gap-4">
-                    <span>{item.productName}{item.variantName !== 'Standard' && `, ${item.variantName}`} × {item.quantity}</span>
+                    <span>
+                      {item.productName}{item.variantName !== 'Standard' && `, ${item.variantName}`} × {item.quantity}
+                      {item.personalization && <span className="block text-sm text-muted">Personalization: “{item.personalization}”</span>}
+                    </span>
                     <span className="tabular-nums">{formatMoney(item.lineTotal)}</span>
                   </li>
                 ))}

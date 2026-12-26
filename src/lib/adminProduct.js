@@ -9,6 +9,7 @@ export const emptyVariant = () => ({ key: newKey(), id: null, name: '', sku: '',
 export const emptyDraft = () => ({
   id: null, name: '', slug: '', sku: '', category: '', description: '', inside: '', occasions: [],
   weightGrams: '', length: '', width: '', height: '',
+  personalizationLabel: '', personalizationMaxLength: '24',
   featured: false, bestseller: false, isNew: true, active: false,
   variants: [{ ...emptyVariant(), name: 'Standard' }], images: [],
 })
@@ -21,6 +22,8 @@ export function toDraft(p) {
     id: p.id, name: p.name, slug: p.slug, sku: p.sku, category: p.category, description: p.description,
     inside: p.inside.join('\n'), occasions: p.occasions, weightGrams: text(p.weightGrams),
     length: text(length), width: text(width), height: text(height),
+    personalizationLabel: text(p.personalizationLabel),
+    personalizationMaxLength: p.personalizationMaxLength != null ? String(p.personalizationMaxLength) : '24',
     featured: p.featured, bestseller: p.bestseller, isNew: p.isNew, active: p.active,
     variants: p.variants.map((v) => ({ key: v.id, id: v.id, name: v.name, sku: v.sku, price: text(v.price), salePrice: text(v.salePrice), stock: text(v.stock), loadedStock: v.stock })),
     images: p.images.map((i) => ({ key: newKey(), path: i.path, preview: i.name, alt: i.alt })),
@@ -38,6 +41,9 @@ export function validateDraft(d) {
   if (!d.category) e.category = 'Choose a category'
   if (d.description.trim().length < 10) e.description = 'Write at least a short sentence'
   if (d.weightGrams.trim() && !positive(d.weightGrams)) e.weightGrams = 'Enter the weight in whole grams'
+  if (d.personalizationLabel.trim() && (!whole(d.personalizationMaxLength) || Number(d.personalizationMaxLength) < 1 || Number(d.personalizationMaxLength) > 80)) {
+    e.personalizationMaxLength = 'Enter between 1 and 80 characters'
+  }
   const size = [d.length, d.width, d.height]
   if (size.some((v) => v.trim()) && !size.every(positive)) e.size = 'Enter all three sizes in whole centimetres, or leave all three empty'
   d.variants.forEach((v, i) => {
@@ -74,6 +80,8 @@ export function fromDraft(d) {
     inside: d.inside.split('\n').map((s) => s.trim()).filter(Boolean), occasions: d.occasions,
     weightGrams: d.weightGrams.trim() ? Number(d.weightGrams) : null,
     dimensionsCm: d.length.trim() ? [d.length, d.width, d.height].map(Number) : null,
+    personalizationLabel: d.personalizationLabel.trim() || null,
+    personalizationMaxLength: d.personalizationLabel.trim() ? Number(d.personalizationMaxLength || 24) : null,
     featured: d.featured, bestseller: d.bestseller, isNew: d.isNew, active: d.active,
     variants: d.variants.map((v, i) => ({
       id: v.id, name: v.name.trim(), sku: codes[i], price: Number(v.price),

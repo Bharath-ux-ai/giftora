@@ -1,8 +1,7 @@
 import { isSupabaseConfigured } from '../lib/supabase.js'
 
 /**
- * Store settings. In Phase 7 the delivery, COD and contact values move to the
- * database so they can be edited from the admin dashboard.
+ * Store settings. Admin → Settings overrides contact and delivery details in Supabase.
  */
 export const store = {
   currency: 'INR',
@@ -14,18 +13,22 @@ export const store = {
 
   deliveryStates: ['Tamil Nadu'],
   // First two digits of PIN codes in the Tamil Nadu postal circle.
-  // A first check only: the server will make the final decision in Phase 4.
+  // The server verifies the full delivery and COD rules at checkout.
   pinPrefixes: ['60', '61', '62', '63', '64'],
 
-  // Leave as null until confirmed. Pages say so instead of showing invented details.
-  contact: { email: null, phone: null, whatsapp: null, address: null, hours: null },
+  contact: {
+    email: null,
+    phone: '9345364017',
+    whatsapp: '9345364017',
+    address: 'Coimbatore, Tamil Nadu',
+    hours: 'Mon–Sat, 10:00 AM – 7:00 PM IST',
+  },
   legal: { businessName: null, gstin: null },
   social: { instagram: null, facebook: null },
 
-  // Accounts and COD checkout activate automatically once Supabase credentials are set.
   features: {
-    accounts: isSupabaseConfigured, // Phase 3
-    checkout: isSupabaseConfigured, // Phase 4 (COD)
-    onlinePayments: false, // Phase 5 (Razorpay)
+    accounts: isSupabaseConfigured,
+    checkout: isSupabaseConfigured,
+    onlinePayments: false, // Razorpay online checkout coming soon
   },
 }

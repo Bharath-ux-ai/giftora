@@ -20,8 +20,9 @@ export default function ProductCard({ product, as: Heading = 'h3' }) {
   const primary = product.images[0]
   const secondary = product.images[1]
 
-  const choose = product.variants.length > 1
-  const inCart = items.find((i) => i.variantId === cheapest.id)?.qty ?? 0
+  const hasPersonalization = Boolean(product.personalizationLabel)
+  const choose = product.variants.length > 1 || hasPersonalization
+  const inCart = items.filter((i) => i.variantId === cheapest.id).reduce((sum, i) => sum + i.qty, 0)
   const canAdd = available && !choose && inCart < lineLimit(cheapest)
   const photo = { sizes: '(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw' }
 
@@ -57,8 +58,8 @@ export default function ProductCard({ product, as: Heading = 'h3' }) {
             Add to cart
           </button>
         ) : (
-          <Link to={`/product/${product.slug}`} aria-label={`${choose && available ? 'Choose an option for' : 'View'} ${product.name}`} className="flex items-center justify-center text-center min-h-11 w-full rounded-xl border border-[#c5c7d6] px-4 text-[0.9375rem] font-semibold text-blue transition-colors hover:border-blue hover:bg-blue hover:text-white">
-            {choose && available ? 'Choose option' : 'View gift'}
+          <Link to={`/product/${product.slug}`} aria-label={`${choose && available ? (hasPersonalization && product.variants.length === 1 ? 'Personalize' : 'Choose an option for') : 'View'} ${product.name}`} className="flex items-center justify-center text-center min-h-11 w-full rounded-xl border border-[#c5c7d6] px-4 text-[0.9375rem] font-semibold text-blue transition-colors hover:border-blue hover:bg-blue hover:text-white">
+            {choose && available ? (hasPersonalization && product.variants.length === 1 ? 'Personalize' : 'Choose option') : 'View gift'}
           </Link>
         )}
       </div>

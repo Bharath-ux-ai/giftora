@@ -10,8 +10,8 @@ export default function AuthPanel({ title, intro, children, footer, onSubmit, fo
       <PageHeader title={title}>{intro}</PageHeader>
       <div className="page mx-auto max-w-xl pt-10">
         {!ready && (
-          <Notice title="Accounts need Supabase credentials" className="mb-8">
-            Add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> to <code>.env.local</code> to turn on customer accounts. You can still browse, save gifts and fill your cart.
+          <Notice title="Customer sign-in is temporarily unavailable" className="mb-8">
+            You can still browse gift hampers, save items to your wishlist, and message us on WhatsApp to place an order.
           </Notice>
         )}
         <form ref={formRef} noValidate onSubmit={onSubmit ?? ((e) => e.preventDefault())} className="panel p-6 sm:p-8">

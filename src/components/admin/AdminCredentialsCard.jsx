@@ -320,7 +320,7 @@ function DemoCredentials() {
       </div>
 
       <Notice title="Demo browser credentials">
-        Supabase is not configured yet, so these credentials are hashed and saved in this browser only. Add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> in <code>.env.local</code> for live server-verified admin access.
+        Server authentication is offline, so these demo credentials are saved in this browser only. Connect Supabase environment variables to enable live server-verified admin access.
       </Notice>
 
       {error && <Notice role="alert" title="Action failed">{error}</Notice>}

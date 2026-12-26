@@ -8,7 +8,7 @@ export default function Wordmark({ className = '' }) {
       {brand.logo ? (
         <img {...brand.logo} alt="" />
       ) : (
-        <span className="font-display text-2xl tracking-[0.12em] text-blue sm:text-[1.75rem]">{brand.name}</span>
+        <span className="font-display text-xl tracking-[0.12em] text-blue sm:text-[1.75rem]">{brand.name}</span>
       )}
     </Link>
   )

@@ -49,7 +49,7 @@ export default function TrackOrder() {
           <div role="status" className="space-y-4">
             {error && <Notice role="alert" title="Lookup failed">{error}</Notice>}
             {result === 'unconfigured' && (
-              <Notice title="Tracking requires Supabase">Add Supabase credentials in <code>.env.local</code> to look up live orders.</Notice>
+              <Notice title="Order tracking is temporarily unavailable">Please chat with us on WhatsApp with your order number for a live update.</Notice>
             )}
             {result === null && (
               <Notice title="No matching order found">Check the order number and the 10-digit mobile number used at checkout.</Notice>
@@ -71,7 +71,10 @@ export default function TrackOrder() {
                 <ul className="mt-4 space-y-1.5 border-t border-line pt-3 text-[0.9375rem]">
                   {result.items.map((item, idx) => (
                     <li key={`${item.productName}-${idx}`} className="flex justify-between gap-4">
-                      <span>{item.productName}{item.variantName !== 'Standard' && `, ${item.variantName}`} × {item.quantity}</span>
+                      <span>
+                        {item.productName}{item.variantName !== 'Standard' && `, ${item.variantName}`} × {item.quantity}
+                        {item.personalization && <span className="block text-sm text-muted">Personalization: “{item.personalization}”</span>}
+                      </span>
                       <span className="tabular-nums">{formatMoney(item.lineTotal)}</span>
                     </li>
                   ))}

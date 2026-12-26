@@ -29,6 +29,18 @@ describe('cart', () => {
     expect(cart.subtotal).toBe(1899 * 2)
     expect(cart.hasProblem).toBe(true)
   })
+  it('keeps different personalizations as separate cart lines and enforces combined variant stock', () => {
+    const candle = products.find((p) => p.slug === 'signature-candle')
+    const jasmine = candle.variants[1] // stock: 2
+    let state = cartReducer(emptyCart, { type: 'add', productId: candle.id, variantId: jasmine.id, qty: 1, limit: jasmine.stock, personalization: 'Priya' })
+    state = cartReducer(state, { type: 'add', productId: candle.id, variantId: jasmine.id, qty: 1, limit: jasmine.stock, personalization: 'Ananya' })
+    state = cartReducer(state, { type: 'add', productId: candle.id, variantId: jasmine.id, qty: 1, limit: jasmine.stock, personalization: 'Meera' })
+    expect(state.items).toHaveLength(2)
+    expect(state.items.map((i) => i.personalization)).toEqual(['Priya', 'Ananya'])
+    const resolved = resolveCart(state.items, products)
+    expect(resolved.lines.map((l) => l.lineKey)).toEqual([`${jasmine.id}::Priya`, `${jasmine.id}::Ananya`])
+    expect(resolved.hasProblem).toBe(false)
+  })
 })
 
 describe('checkout validation', () => {

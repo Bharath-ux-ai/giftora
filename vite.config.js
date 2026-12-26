@@ -1,9 +1,31 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { brand } from './src/config/brand.js'
 import { categories } from './src/data/categories.js'
 import { products } from './src/data/products.js'
+
+const escapeAttr = (value) =>
+  String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+
+const toAbs = (siteUrl, path) => {
+  if (/^https?:\/\//.test(path)) return path
+  const clean = path.startsWith('/') ? path : `/${path}`
+  return siteUrl ? `${siteUrl}${clean}` : clean
+}
+
+const imageFileUrl = (name, supabaseUrl, width = 960) => {
+  if (!name) return '/images/site/share.jpg'
+  if (/^(https?:|data:|blob:|\/)/.test(name)) return name
+  if (name.startsWith('products/') || name.startsWith('site/')) return `/images/${name}-${width}.webp`
+  return supabaseUrl ? `${supabaseUrl}/storage/v1/object/public/product-images/${name}` : '/images/site/share.jpg'
+}
 
 /** Writes brand values into index.html, so there is no flash of unbranded colour. */
 function brandHtml(siteUrl, supabaseUrl) {
@@ -37,44 +59,173 @@ function brandHtml(siteUrl, supabaseUrl) {
   }
 }
 
+async function loadBuildProducts(supabaseUrl, anonKey) {
+  const fallback = products.filter((p) => p.active).map((p) => ({
+    slug: p.slug,
+    name: p.name,
+    description: p.description,
+    image: p.images[0]?.name ? imageFileUrl(p.images[0].name, supabaseUrl, 960) : '/images/site/share.jpg',
+  }))
+  if (!supabaseUrl || !anonKey) return fallback
+  try {
+    const query = 'select=slug,name,description,images:product_images(storage_path,sort_order)&active=eq.true'
+    const res = await fetch(`${supabaseUrl}/rest/v1/products?${query}`, {
+      headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` },
+      signal: AbortSignal.timeout(4000),
+    })
+    if (!res.ok) return fallback
+    const rows = await res.json()
+    if (!Array.isArray(rows) || !rows.length) return fallback
+    return rows.map((row) => {
+      const sorted = (row.images ?? []).slice().sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+      return {
+        slug: row.slug,
+        name: row.name,
+        description: row.description || brand.description,
+        image: sorted[0]?.storage_path ? imageFileUrl(sorted[0].storage_path, supabaseUrl, 960) : '/images/site/share.jpg',
+      }
+    })
+  } catch {
+    return fallback
+  }
+}
+
 /**
- * Emits robots.txt and sitemap.xml. Search engines stay blocked until
- * VITE_ALLOW_INDEXING=true, so the demo catalogue cannot be indexed by accident.
+ * Emits robots.txt and sitemap.xml. Allows search engine indexing in production
+ * unless VITE_ALLOW_INDEXING is explicitly set to "false".
  */
-function seoFiles(siteUrl, allowIndexing) {
+function seoFiles(siteUrl, allowIndexing, supabaseUrl, anonKey) {
+  let cachedProducts = null
   return {
     name: 'seo-files',
-    generateBundle() {
+    async generateBundle() {
+      cachedProducts = await loadBuildProducts(supabaseUrl, anonKey)
       const live = allowIndexing && siteUrl
       const robots = live
-        ? `User-agent: *\nDisallow: /account\nDisallow: /cart\nDisallow: /checkout\nDisallow: /admin\n\nSitemap: ${siteUrl}/sitemap.xml\n`
+        ? `User-agent: *\nAllow: /\nDisallow: /account\nDisallow: /cart\nDisallow: /checkout\nDisallow: /admin\n\nSitemap: ${siteUrl}/sitemap.xml\n`
         : 'User-agent: *\nDisallow: /\n'
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots })
       if (!siteUrl) return
       const paths = [
         '/', '/shop', '/contact', '/faq', '/privacy', '/terms', '/shipping-returns',
         ...categories.map((c) => `/category/${c.slug}`),
-        ...products.filter((p) => p.active).map((p) => `/product/${p.slug}`),
+        ...cachedProducts.map((p) => `/product/${p.slug}`),
       ]
-      const urls = paths.map((p) => `  <url><loc>${siteUrl}${p}</loc></url>`).join('\n')
+      const urls = paths.map((p) => `  <url><loc>${escapeAttr(siteUrl + p)}</loc></url>`).join('\n')
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',
         source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
       })
     },
+    async writeBundle(options) {
+      const outDir = options.dir ? resolve(options.dir) : resolve('dist')
+      const template = await readFile(resolve(outDir, 'index.html'), 'utf8').catch(() => null)
+      if (!template) return
+      const activeProducts = cachedProducts ?? (await loadBuildProducts(supabaseUrl, anonKey))
+
+      const renderMetaHtml = ({ title, description, path, image = '/images/site/share.jpg', noindex = false }) => {
+        const fullTitle = title ? `${title} | ${brand.name}` : `${brand.name} | ${brand.tagline}`
+        const canonical = toAbs(siteUrl, path)
+        const absImage = toAbs(siteUrl, image)
+        const extraTags = [
+          `<link rel="canonical" href="${escapeAttr(canonical)}" />`,
+          `<meta property="og:url" content="${escapeAttr(canonical)}" />`,
+          ...(noindex ? ['<meta name="robots" content="noindex" />'] : []),
+        ].join('\n    ')
+
+        return template
+          .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(fullTitle)}</title>`)
+          .replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${escapeAttr(description)}" />`)
+          .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${escapeAttr(fullTitle)}" />`)
+          .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${escapeAttr(description)}" />`)
+          .replace(/<meta property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${escapeAttr(absImage)}" />`)
+          .replace('</head>', `    ${extraTags}\n  </head>`)
+      }
+
+      const pages = [
+        { path: '/shop', title: 'Shop all gift hampers', description: 'Browse birthday, anniversary, chocolate, self-care, corporate and personalized gift hampers for delivery in Tamil Nadu.' },
+        { path: '/contact', title: 'Contact us', description: 'Questions about a gift hamper, a corporate order or a delivery in Tamil Nadu.' },
+        { path: '/faq', title: 'FAQ', description: 'Answers about delivery in Tamil Nadu, gift notes, payment and returns.' },
+        { path: '/privacy', title: 'Privacy policy', description: 'How Giftora collects, uses and protects your personal information.' },
+        { path: '/terms', title: 'Terms and conditions', description: 'The terms that apply when you browse Giftora and place an order.' },
+        { path: '/shipping-returns', title: 'Shipping and returns policy', description: 'Tamil Nadu delivery coverage, timelines, Cash on Delivery, and return guidelines.' },
+        { path: '/track-order', title: 'Track an order', description: 'Check live delivery status for your Giftora gift hamper order.', noindex: true },
+        ...categories.map((c) => ({
+          path: `/category/${c.slug}`,
+          title: c.name,
+          description: `${c.intro} For customers in Coimbatore and across Tamil Nadu.`,
+          image: `/images/site/${c.image}-1280.webp`,
+        })),
+        ...activeProducts.map((p) => ({
+          path: `/product/${p.slug}`,
+          title: p.name,
+          description: p.description,
+          image: p.image,
+        })),
+      ]
+
+      await Promise.all(
+        pages.map(async (page) => {
+          const dir = resolve(outDir, page.path.slice(1))
+          await mkdir(dir, { recursive: true })
+          await writeFile(resolve(dir, 'index.html'), renderMetaHtml(page), 'utf8')
+        }),
+      )
+
+      const notFoundHtml = `<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found | ${escapeAttr(brand.name)}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      body{margin:0;background:#fff;color:#161D3F;font-family:system-ui,-apple-system,sans-serif;display:grid;min-height:100dvh;place-items:center;padding:24px}
+      main{max-width:34rem;width:100%;text-align:center}
+      .brand{letter-spacing:.14em;color:#1D2F7C;font-size:1.25rem;text-decoration:none;font-weight:600}
+      h1{font-family:Georgia,serif;font-weight:400;font-size:2.2rem;margin:20px 0 10px}
+      p{color:#5B617F;line-height:1.6;margin:0 0 24px}
+      form{display:flex;gap:8px;margin-bottom:20px}
+      input{flex:1;padding:12px 14px;border:1px solid #8f93ad;border-radius:8px;font-size:1rem}
+      button,.btn{background:#1D2F7C;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+      .btn-out{background:transparent;color:#1D2F7C;border:1px solid #c5c7d6}
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="/" class="brand">${escapeAttr(brand.name)}</a>
+      <h1>This page is not here</h1>
+      <p>The link may be old, or the hamper may no longer be available.</p>
+      <form action="/search" method="get">
+        <input type="search" name="q" placeholder="Search gift hampers..." aria-label="Search gift hampers" required />
+        <button type="submit">Search</button>
+      </form>
+      <a href="/shop" class="btn btn-out">Shop all gifts</a>
+    </main>
+  </body>
+</html>
+`
+      await writeFile(resolve(outDir, '404.html'), notFoundHtml, 'utf8')
+    },
   }
 }
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
-  const siteUrl = (env.VITE_SITE_URL || '').replace(/\/$/, '')
+  const rawSiteUrl = (env.VITE_SITE_URL || (mode === 'production' ? 'https://giftora-rouge.vercel.app' : '')).trim()
+  const siteUrl = rawSiteUrl.replace(/\/$/, '')
+  const supabaseUrl = (env.VITE_SUPABASE_URL || '').trim().replace(/\/$/, '')
+  const anonKey = (env.VITE_SUPABASE_ANON_KEY || '').trim()
+  const allowIndexing = mode === 'production' ? env.VITE_ALLOW_INDEXING !== 'false' : env.VITE_ALLOW_INDEXING === 'true'
+
   return {
     plugins: [
       react(),
       tailwindcss(),
-      brandHtml(siteUrl, (env.VITE_SUPABASE_URL || '').trim()),
-      seoFiles(siteUrl, env.VITE_ALLOW_INDEXING === 'true'),
+      brandHtml(siteUrl, supabaseUrl),
+      seoFiles(siteUrl, allowIndexing, supabaseUrl, anonKey),
     ],
     build: {
       rolldownOptions: {

@@ -53,7 +53,7 @@ export default function Account() {
   if (!configured) {
     return (
       <StateMessage as="h1" title="My account" action={<Button to="/login">Sign in</Button>}>
-        Accounts activate once Supabase credentials (<code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code>) are added to <code>.env.local</code>.
+        Customer accounts are temporarily unavailable. Please reach us on WhatsApp if you need help with an order.
       </StateMessage>
     )
   }

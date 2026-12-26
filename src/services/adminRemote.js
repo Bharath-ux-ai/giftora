@@ -14,7 +14,7 @@ function check({ data, error }) {
   throw new Error(error.message)
 }
 
-const ORDER_SELECT = `*, items:order_items(id, product_name, variant_name, sku, unit_price_paise, quantity, line_total_paise)`
+const ORDER_SELECT = `*, items:order_items(id, product_name, variant_name, sku, personalization, unit_price_paise, quantity, line_total_paise)`
 
 function mapOrder(o) {
   const a = o.shipping_address ?? {}
@@ -27,7 +27,7 @@ function mapOrder(o) {
     subtotal: toRupees(o.subtotal_paise), discount: toRupees(o.discount_paise), deliveryFee: toRupees(o.delivery_fee_paise), codFee: toRupees(o.cod_fee_paise), total: toRupees(o.total_paise),
     trackingCarrier: o.tracking_carrier ?? '', trackingNumber: o.tracking_number ?? '', trackingUrl: o.tracking_url ?? '',
     createdAt: o.created_at,
-    items: (o.items ?? []).map((i) => ({ id: i.id, productName: i.product_name, variantName: i.variant_name, sku: i.sku, unitPrice: toRupees(i.unit_price_paise), quantity: i.quantity, lineTotal: toRupees(i.line_total_paise) })),
+    items: (o.items ?? []).map((i) => ({ id: i.id, productName: i.product_name, variantName: i.variant_name, sku: i.sku, personalization: i.personalization ?? '', unitPrice: toRupees(i.unit_price_paise), quantity: i.quantity, lineTotal: toRupees(i.line_total_paise) })),
   }
 }
 
@@ -62,7 +62,8 @@ export async function updateOrder(order, change) {
 }
 
 const PRODUCT_SELECT = `
-  id, legacy_id, slug, sku, name, description, inside, occasions, weight_grams, dimensions_cm, featured, bestseller, is_new, active,
+  id, legacy_id, slug, sku, name, description, inside, occasions, weight_grams, dimensions_cm,
+  personalization_label, personalization_max_length, featured, bestseller, is_new, active,
   category:categories(slug),
   variants:product_variants(id, name, sku, price_paise, sale_price_paise, sort_order, inventory(quantity, reserved_quantity, low_stock_threshold)),
   images:product_images(storage_path, alt, sort_order)
@@ -73,6 +74,7 @@ function mapProduct(row) {
   return {
     id: row.id, slug: row.slug, sku: row.sku, name: row.name, category: row.category?.slug ?? '', description: row.description,
     inside: row.inside, occasions: row.occasions, weightGrams: row.weight_grams, dimensionsCm: row.dimensions_cm,
+    personalizationLabel: row.personalization_label ?? null, personalizationMaxLength: row.personalization_max_length ?? null,
     featured: row.featured, bestseller: row.bestseller, isNew: row.is_new, active: row.active,
     variants: row.variants.sort(bySort).map((v) => {
       const inv = Array.isArray(v.inventory) ? v.inventory[0] : v.inventory
@@ -110,6 +112,7 @@ export async function saveProduct(input) {
       p: {
         id: input.id, slug: input.slug, sku: input.sku, name: input.name, category: input.category, description: input.description,
         inside: input.inside, occasions: input.occasions, weight_grams: input.weightGrams, dimensions_cm: input.dimensionsCm,
+        personalization_label: input.personalizationLabel ?? null, personalization_max_length: input.personalizationMaxLength ?? null,
         featured: input.featured, bestseller: input.bestseller, is_new: input.isNew, active: input.active,
         variants: input.variants.map((v) => ({ id: v.id, name: v.name, sku: v.sku, price_paise: v.price * 100, sale_price_paise: v.salePrice == null ? null : v.salePrice * 100, stock_change: v.stockChange })),
         images,
