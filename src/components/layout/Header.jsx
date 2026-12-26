@@ -9,10 +9,10 @@ import Icon from '../ui/Icon.jsx'
 import SearchForm from './SearchForm.jsx'
 import Wordmark from './Wordmark.jsx'
 
-const iconButton = 'relative grid size-9 sm:size-11 place-items-center rounded-full transition-colors hover:bg-blush'
+const iconButton = 'relative grid size-9 sm:size-11 place-items-center rounded-full transition-all duration-150 hover:bg-blush active:scale-90 active:bg-blush'
+const iconNavClass = ({ isActive }) => `${iconButton} ${isActive ? 'bg-blush text-pink ring-1 ring-satin' : ''}`
 const shortName = (name) => name.replace(/ (Hampers|Gifts)$/, '')
-const navLink = ({ isActive }) =>
-  `border-b-2 py-2 text-sm xl:text-[0.9375rem] font-medium whitespace-nowrap transition-colors hover:border-pink ${isActive ? 'border-pink text-charcoal' : 'border-transparent text-charcoal/85 hover:text-charcoal'}`
+const navLink = 'nav-link'
 
 function Count({ value, accent = 'bg-charcoal' }) {
   if (!value) return null
@@ -54,7 +54,7 @@ export default function Header() {
           <NavLink
             to="/track-order"
             className={({ isActive }) =>
-              `hidden min-[420px]:inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors sm:px-3.5 sm:text-[0.8125rem] ${
+              `hidden min-[420px]:inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-150 active:scale-95 sm:px-3.5 sm:text-[0.8125rem] ${
                 isActive ? 'border-blue bg-sky text-blue' : 'border-line bg-ivory text-charcoal hover:border-pink hover:bg-blush'
               }`
             }
@@ -65,7 +65,7 @@ export default function Header() {
           </NavLink>
           <button
             type="button"
-            className={iconButton}
+            className={`${iconButton} ${searchOpen ? 'bg-blush text-pink rotate-90' : ''}`}
             onClick={() => setSearchOpen((v) => !v)}
             aria-expanded={searchOpen}
             aria-controls="site-search"
@@ -73,33 +73,33 @@ export default function Header() {
           >
             <Icon name={searchOpen ? 'close' : 'search'} size={20} />
           </button>
-          <Link to="/account" className={`${iconButton} max-sm:hidden`} aria-label={user ? `My account (${profile?.fullName || user.email})` : 'Account'}>
+          <NavLink to="/account" className={({ isActive }) => `${iconNavClass({ isActive })} max-sm:hidden`} aria-label={user ? `My account (${profile?.fullName || user.email})` : 'Account'}>
             <Icon name="user" size={20} />
             {user && <span aria-hidden="true" className="absolute top-2 right-2 size-2 rounded-full bg-pink" />}
-          </Link>
-          <Link to="/wishlist" className={iconButton} aria-label={`Wishlist, ${ids.length} saved`}><Icon name="heart" size={20} /><Count value={ids.length} accent="bg-pink" /></Link>
-          <Link to="/cart" className={iconButton} aria-label={`Cart, ${count} ${count === 1 ? 'item' : 'items'}`}><Icon name="bag" size={20} /><Count value={count} accent="bg-blue" /></Link>
+          </NavLink>
+          <NavLink to="/wishlist" className={iconNavClass} aria-label={`Wishlist, ${ids.length} saved`}><Icon name="heart" size={20} /><Count value={ids.length} accent="bg-pink" /></NavLink>
+          <NavLink to="/cart" className={iconNavClass} aria-label={`Cart, ${count} ${count === 1 ? 'item' : 'items'}`}><Icon name="bag" size={20} /><Count value={count} accent="bg-blue" /></NavLink>
         </div>
       </div>
 
       {searchOpen && (
-        <div id="site-search" className="absolute inset-x-0 top-full border-b border-line bg-paper py-6 shadow-sm">
+        <div id="site-search" className="search-drop absolute inset-x-0 top-full border-b border-line bg-paper py-6 shadow-sm">
           <div className="page"><SearchForm autoFocus onDone={() => setSearchOpen(false)} className="mx-auto max-w-3xl" /></div>
         </div>
       )}
 
       <Drawer open={menuOpen} onClose={closeMenu} title="Menu">
         <nav aria-label="Mobile" className="flex flex-col">
-          <Link to="/track-order" onClick={closeMenu} className="mb-3 flex items-center gap-2.5 rounded-xl border border-line bg-paper px-4 py-3 font-medium text-charcoal transition-colors hover:border-pink hover:bg-blush">
+          <Link to="/track-order" onClick={closeMenu} className="drawer-item mb-3 flex items-center gap-2.5 rounded-xl border border-line bg-paper px-4 py-3 font-medium text-charcoal transition-all duration-150 hover:border-pink hover:bg-blush active:scale-[0.98]">
             <Icon name="package" size={18} className="text-blue" />
             <span>Track an order</span>
           </Link>
-          {[{ slug: 'shop', name: 'Shop all', to: '/shop' }, ...categories].map((c) => (
-            <Link key={c.slug} to={c.to ?? `/category/${c.slug}`} onClick={closeMenu} className="border-b border-line/70 py-3.5 font-display text-xl transition-colors hover:text-blue">{c.name}</Link>
+          {[{ slug: 'shop', name: 'Shop all', to: '/shop' }, ...categories].map((c, idx) => (
+            <Link key={c.slug} to={c.to ?? `/category/${c.slug}`} onClick={closeMenu} style={{ animationDelay: `${(idx + 1) * 35}ms` }} className="drawer-item border-b border-line/70 py-3.5 font-display text-xl transition-all duration-150 hover:translate-x-1 hover:text-blue active:scale-[0.98]">{c.name}</Link>
           ))}
           <div className="mt-6 flex flex-col text-muted">
-            {[['/account', 'My account'], ['/account/orders', 'My orders'], ['/contact', 'Contact us'], ['/faq', 'FAQ']].map(([to, label]) => (
-              <Link key={to} to={to} onClick={closeMenu} className="py-2.5 transition-colors hover:text-pink">{label}</Link>
+            {[['/account', 'My account'], ['/account/orders', 'My orders'], ['/contact', 'Contact us'], ['/faq', 'FAQ']].map(([to, label], idx) => (
+              <Link key={to} to={to} onClick={closeMenu} style={{ animationDelay: `${(idx + 8) * 35}ms` }} className="drawer-item py-2.5 transition-all duration-150 hover:translate-x-1 hover:text-pink active:scale-[0.98]">{label}</Link>
             ))}
           </div>
         </nav>
