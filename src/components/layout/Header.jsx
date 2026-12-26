@@ -28,7 +28,7 @@ export default function Header() {
   const closeMenu = () => setMenuOpen(false)
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-line bg-paper lg:bg-paper/95 lg:backdrop-blur-md">
       <div className="on-dark bg-charcoal text-xs text-white sm:text-sm">
         <div className="page flex flex-wrap items-center justify-center gap-x-6 gap-y-1 py-2 md:justify-between">
           <p className="text-center">Gift hampers for Coimbatore &amp; Tamil Nadu · Cash on Delivery available</p>

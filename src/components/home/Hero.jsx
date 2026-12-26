@@ -31,7 +31,16 @@ export default function Hero() {
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Button to="/shop" variant="satin">Shop all gifts</Button>
-            <a href="#gift-finder" className="py-2 font-medium underline decoration-satin decoration-1 underline-offset-[6px] hover:text-satin">Help me choose</a>
+            <a
+              href="#gift-finder"
+              onClick={(e) => {
+                e.preventDefault()
+                document.getElementById('gift-finder')?.scrollIntoView({ behavior: 'smooth' })
+              }}
+              className="py-2 font-medium underline decoration-satin decoration-1 underline-offset-[6px] hover:text-satin"
+            >
+              Help me choose
+            </a>
           </div>
           <label className="mt-12 block max-w-md border-t border-white/20 pt-6">
             <span className="block text-[0.9375rem] text-white/85">Who is the gift for? We’ll start the card for you.</span>

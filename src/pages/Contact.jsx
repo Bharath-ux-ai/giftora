@@ -9,7 +9,7 @@ import { useAsync } from '../hooks/useAsync.js'
 import { useForm } from '../hooks/useForm.js'
 import { useSeo } from '../hooks/useSeo.js'
 import { submitContactMessage } from '../services/contact.js'
-import { getContact } from '../services/settings.js'
+import { getContact, peekContact } from '../services/settings.js'
 
 const labels = { email: 'Email', phone: 'Phone', whatsapp: 'WhatsApp', address: 'Address', hours: 'Hours' }
 
@@ -29,7 +29,7 @@ function ContactValue({ name, value }) {
 }
 
 function ContactDetails() {
-  const { status, data } = useAsync(getContact, 'contact')
+  const { status, data } = useAsync(getContact, 'contact', peekContact())
   if (status === 'loading') return <div aria-hidden="true" />
   const known = Object.entries(data ?? store.contact).filter(([, value]) => value)
   if (known.length === 0) return <Notice title="Need a quick answer?">Reach us on WhatsApp or use the contact form and our team will reply promptly.</Notice>

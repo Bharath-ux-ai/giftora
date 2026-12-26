@@ -1,18 +1,28 @@
 import { useEffect, useState } from 'react'
 
 /**
- * Runs `load` whenever `key` changes. Keeps the previous data while the next request
- * is in flight and ignores answers that arrive out of order.
+ * Runs `load` whenever `key` changes. Accepts synchronous `initialData` from in-memory cache
+ * so route switches and filter clicks render immediately without a skeleton flash.
  */
-export function useAsync(load, key) {
-  const [state, setState] = useState({ status: 'loading', data: null, key: null })
+export function useAsync(load, key, initialData) {
+  const [state, setState] = useState(() =>
+    initialData !== undefined ? { status: 'ready', data: initialData, key } : { status: 'loading', data: null, key: null },
+  )
   const [attempt, setAttempt] = useState(0)
+
+  const [prevKey, setPrevKey] = useState(key)
+  if (key !== prevKey) {
+    setPrevKey(key)
+    if (initialData !== undefined) {
+      setState({ status: 'ready', data: initialData, key })
+    }
+  }
 
   useEffect(() => {
     let current = true
     load().then(
       (data) => current && setState({ status: 'ready', data, key }),
-      () => current && setState({ status: 'error', data: null, key }),
+      () => current && setState((prev) => (prev.status === 'ready' && prev.key === key ? prev : { status: 'error', data: null, key })),
     )
     return () => {
       current = false

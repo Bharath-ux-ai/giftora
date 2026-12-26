@@ -12,7 +12,7 @@ import { useAsync } from '../hooks/useAsync.js'
 import { useSeo } from '../hooks/useSeo.js'
 import { imageUrl } from '../lib/image.js'
 import { inStock, unitPrice } from '../lib/money.js'
-import { getProduct, listRelated } from '../services/catalog.js'
+import { getProduct, listRelated, peekProduct, peekRelated } from '../services/catalog.js'
 import NotFound from './NotFound.jsx'
 
 function structuredData(product) {
@@ -98,14 +98,14 @@ function ProductDetails({ product }) {
           </div>
         </div>
       </div>
-      <ProductRow title="You may also like" load={() => listRelated(product)} cacheKey={`related-${product.id}`} />
+      <ProductRow title="You may also like" load={() => listRelated(product)} initial={() => peekRelated(product)} cacheKey={`related-${product.id}`} />
     </>
   )
 }
 
 export default function Product() {
   const { slug } = useParams()
-  const { status, data, stale, retry } = useAsync(() => getProduct(slug), slug)
+  const { status, data, stale, retry } = useAsync(() => getProduct(slug), slug, peekProduct(slug))
   if (status === 'loading' || stale) return <Skeleton />
   if (status === 'error') return <LoadError onRetry={retry} />
   return data ? <ProductDetails key={data.id} product={data} /> : <NotFound />

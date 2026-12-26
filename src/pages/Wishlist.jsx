@@ -6,12 +6,12 @@ import StateMessage from '../components/ui/StateMessage.jsx'
 import { useWishlist } from '../context/WishlistContext.jsx'
 import { useAsync } from '../hooks/useAsync.js'
 import { useSeo } from '../hooks/useSeo.js'
-import { getProductsByIds } from '../services/catalog.js'
+import { getProductsByIds, peekProductsByIds } from '../services/catalog.js'
 
 export default function Wishlist() {
   useSeo({ title: 'Wishlist', noindex: true })
   const { ids } = useWishlist()
-  const { status, data, retry } = useAsync(() => getProductsByIds(ids), ids.join())
+  const { status, data, retry } = useAsync(() => getProductsByIds(ids), ids.join(), peekProductsByIds(ids))
   const saved = data?.filter((p) => ids.includes(p.id)) ?? []
   return (
     <>

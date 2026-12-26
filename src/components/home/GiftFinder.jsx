@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { budgets, occasions } from '../../data/occasions.js'
 import { useAsync } from '../../hooks/useAsync.js'
 import { unitPrice } from '../../lib/money.js'
-import { listProducts } from '../../services/catalog.js'
+import { listProducts, peekProducts } from '../../services/catalog.js'
 import Button from '../ui/Button.jsx'
 import Picture from '../ui/Picture.jsx'
 import Price from '../ui/Price.jsx'
@@ -22,9 +22,11 @@ const cheapest = (product) => product.variants.reduce((best, v) => (unitPrice(v)
 export default function GiftFinder() {
   const [occasion, setOccasion] = useState(occasions[0].value)
   const [max, setMax] = useState(budgets[1].value)
+  const finderQuery = { occasion, max: max ? Number(max) : undefined, available: true, limit: 3 }
   const { status, data } = useAsync(
-    () => listProducts({ occasion, max: max ? Number(max) : undefined, available: true, limit: 3 }),
+    () => listProducts(finderQuery),
     `${occasion}-${max}`,
+    peekProducts(finderQuery),
   )
   const total = data?.total ?? 0
   const link = `/shop?${new URLSearchParams({ occasion, ...(max && { max }), available: '1' })}`

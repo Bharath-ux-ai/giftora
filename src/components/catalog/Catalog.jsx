@@ -5,7 +5,7 @@ import { occasionLabel } from '../../data/occasions.js'
 import { useAsync } from '../../hooks/useAsync.js'
 import { useCatalogParams } from '../../hooks/useCatalogParams.js'
 import { formatMoney } from '../../lib/money.js'
-import { listProducts } from '../../services/catalog.js'
+import { listProducts, peekProducts } from '../../services/catalog.js'
 import { sortOptions } from '../../services/catalogFilters.js'
 import ProductGrid from '../product/ProductGrid.jsx'
 import Button from '../ui/Button.jsx'
@@ -30,7 +30,7 @@ export default function Catalog({ category: lockedCategory }) {
   const { filters, page, update, clear } = useCatalogParams()
   const [drawerOpen, setDrawerOpen] = useState(false)
   const query = { ...filters, category: lockedCategory ?? filters.category, limit: page * store.pageSize }
-  const { status, data, stale, retry } = useAsync(() => listProducts(query), JSON.stringify(query))
+  const { status, data, stale, retry } = useAsync(() => listProducts(query), JSON.stringify(query), peekProducts(query))
   const chips = activeFilters(filters, lockedCategory)
   const panel = { filters, onChange: update, lockedCategory }
   // Remounts the price inputs when the price changes from elsewhere, such as a removed chip.

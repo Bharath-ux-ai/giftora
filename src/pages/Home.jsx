@@ -11,7 +11,7 @@ import ProductRow from '../components/home/ProductRow.jsx'
 import Story from '../components/home/Story.jsx'
 import Testimonials from '../components/home/Testimonials.jsx'
 import { useSeo } from '../hooks/useSeo.js'
-import { listBestsellers, listNewArrivals } from '../services/catalog.js'
+import { listBestsellers, listNewArrivals, peekBestsellers, peekNewArrivals } from '../services/catalog.js'
 
 export default function Home() {
   useSeo({})
@@ -19,10 +19,10 @@ export default function Home() {
     <>
       <Hero />
       <CategoryIndex />
-      <ProductRow title="Bestsellers" load={() => listBestsellers()} cacheKey="bestsellers" link={{ to: '/shop', label: 'Shop all gifts' }} />
+      <ProductRow title="Bestsellers" load={() => listBestsellers()} initial={() => peekBestsellers()} cacheKey="bestsellers" link={{ to: '/shop', label: 'Shop all gifts' }} />
       <HowItWorks />
       <GiftFinder />
-      <ProductRow title="New arrivals" load={() => listNewArrivals()} cacheKey="new" link={{ to: '/shop?sort=newest', label: 'See everything new' }} />
+      <ProductRow title="New arrivals" load={() => listNewArrivals()} initial={() => peekNewArrivals()} cacheKey="new" link={{ to: '/shop?sort=newest', label: 'See everything new' }} />
       <GiftIdeas />
       <NoteSection />
       <Story />

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import CartLine from '../components/cart/CartLine.jsx'
 import CartTotals from '../components/cart/CartTotals.jsx'
 import NoteCard from '../components/gift/NoteCard.jsx'
@@ -6,14 +7,23 @@ import Button from '../components/ui/Button.jsx'
 import LoadError from '../components/ui/LoadError.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
 import StateMessage from '../components/ui/StateMessage.jsx'
+import { useAuth } from '../context/AuthContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { useCartDetails } from '../hooks/useCartDetails.js'
 import { useSeo } from '../hooks/useSeo.js'
+import { listAddresses } from '../services/auth.js'
+import { getDeliverySettings } from '../services/settings.js'
 
 export default function Cart() {
   useSeo({ title: 'Your cart', noindex: true })
+  const { user } = useAuth()
   const { note, setNote } = useCart()
   const { status, retry, lines, subtotal, hasProblem } = useCartDetails()
+
+  useEffect(() => {
+    getDeliverySettings().catch(() => {})
+    if (user?.id) listAddresses(user.id).catch(() => {})
+  }, [user?.id])
 
   if (status === 'error') return <LoadError onRetry={retry} />
   if (status === 'loading') return <div role="status" className="page animate-pulse py-20"><span className="sr-only">Loading cart</span><div className="h-64 bg-line" /></div>

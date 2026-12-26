@@ -38,8 +38,16 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
     interpolate-size: allow-keywords;
+    touch-action: manipulation;
+  }
+  a,
+  button,
+  select,
+  input,
+  summary,
+  label {
+    touch-action: manipulation;
   }
   body {
     @apply bg-ivory font-sans text-base leading-relaxed text-charcoal antialiased;
@@ -111,15 +119,15 @@
   /* Scroll motion. See Reveal.jsx and useScrollProgress.js. */
   [data-reveal='rise'] {
     transition:
-      opacity 0.7s var(--reveal-delay) ease-out,
-      transform 0.8s var(--reveal-delay) cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.4s var(--reveal-delay) ease-out,
+      transform 0.45s var(--reveal-delay) cubic-bezier(0.22, 1, 0.36, 1);
   }
   [data-reveal='rise']:not([data-shown]) {
     opacity: 0;
-    transform: translateY(2rem);
+    transform: translateY(1.25rem);
   }
   [data-reveal='unwrap'] > * {
-    transition: clip-path 1s var(--reveal-delay) cubic-bezier(0.65, 0, 0.35, 1);
+    transition: clip-path 0.55s var(--reveal-delay) cubic-bezier(0.65, 0, 0.35, 1);
     clip-path: inset(-4px);
   }
   [data-reveal='unwrap']:not([data-shown]) > * {
@@ -162,10 +170,14 @@
     animation: count-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .photo-in {
-    animation: photo-in 0.3s ease-out;
+    animation: photo-in 0.16s ease-out;
   }
   .toast {
-    animation: toast-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: toast-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-progress {
+    transform-origin: left;
+    animation: nav-progress 0.7s ease-out forwards;
   }
   .prose-page h2 {
     @apply mt-12 mb-3 text-heading;
@@ -206,6 +218,14 @@
   from {
     transform: translateY(1rem);
     opacity: 0;
+  }
+}
+@keyframes nav-progress {
+  from {
+    transform: scaleX(0.15);
+  }
+  to {
+    transform: scaleX(0.9);
   }
 }
 

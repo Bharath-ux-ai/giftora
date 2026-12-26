@@ -13,7 +13,7 @@ export default function Reveal({ as: Tag = 'div', kind = 'rise', delay = 0, clas
       if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return
       setShown(true)
       observer.disconnect()
-    }, { rootMargin: '0px 0px -10% 0px' })
+    }, { rootMargin: '0px 0px 80px 0px' })
     observer.observe(ref.current)
     return () => observer.disconnect()
   }, [])

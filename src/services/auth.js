@@ -60,7 +60,18 @@ function mapAddress(row) {
   }
 }
 
+const ADDR_TTL_MS = 5 * 60_000
+const addressCache = new Map()
+
+export function peekAddresses(userId) {
+  const entry = userId ? addressCache.get(userId) : null
+  if (!entry || Date.now() - entry.at >= ADDR_TTL_MS) return undefined
+  return entry.data
+}
+
 export async function listAddresses(userId) {
+  const cached = peekAddresses(userId)
+  if (cached) return cached
   const client = requireClient()
   const { data, error } = await client
     .from('addresses')
@@ -70,7 +81,9 @@ export async function listAddresses(userId) {
     .order('created_at', { ascending: false })
 
   if (error) throw new Error(error.message)
-  return (data ?? []).map(mapAddress)
+  const list = (data ?? []).map(mapAddress)
+  if (userId) addressCache.set(userId, { at: Date.now(), data: list })
+  return list
 }
 
 export async function saveAddress(userId, address) {
@@ -113,6 +126,7 @@ export async function saveAddress(userId, address) {
     if (rpcError) throw new Error(rpcError.message)
     saved.is_default = true
   }
+  if (userId) addressCache.delete(userId)
 
   return mapAddress(saved)
 }
@@ -121,6 +135,7 @@ export async function setDefaultAddress(addressId) {
   const client = requireClient()
   const { error } = await client.rpc('set_default_address', { p_address_id: addressId })
   if (error) throw new Error(error.message)
+  addressCache.clear()
 }
 
 export async function deleteAddress(userId, addressId) {
@@ -132,4 +147,5 @@ export async function deleteAddress(userId, addressId) {
     .eq('user_id', userId)
 
   if (error) throw new Error(error.message)
+  if (userId) addressCache.delete(userId)
 }

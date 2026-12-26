@@ -2,6 +2,7 @@
 import { supabase } from '../lib/supabase.js'
 import { invalidateCatalogCache } from './catalog.js'
 import { resolveImageName } from './catalogMapper.js'
+import { invalidateSettingsCache } from './settings.js'
 
 const toRupees = (paise) => (paise == null ? null : Math.round(paise / 100))
 const BUCKET = 'product-images'
@@ -146,6 +147,7 @@ export async function saveContact(c) {
   const row = { contact_email: c.email, contact_phone: c.phone, contact_whatsapp: c.whatsapp, business_address: c.address, business_hours: c.hours }
   const saved = check(await supabase.from('delivery_settings').update(row).eq('id', 1).select('id'))
   if (!saved.length) throw new Error('The settings row is missing, or your account does not have admin access')
+  invalidateSettingsCache()
 }
 
 export async function saveDeliverySettings(s) {
@@ -159,4 +161,5 @@ export async function saveDeliverySettings(s) {
   }
   const saved = check(await supabase.from('delivery_settings').update(row).eq('id', 1).select('id'))
   if (!saved.length) throw new Error('The settings row is missing, or your account does not have admin access')
+  invalidateSettingsCache()
 }

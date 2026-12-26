@@ -4,9 +4,10 @@ import { useAsync } from '../../hooks/useAsync.js'
 import ProductGrid from '../product/ProductGrid.jsx'
 import LoadError from '../ui/LoadError.jsx'
 
-export default function ProductRow({ title, load, cacheKey, link }) {
+export default function ProductRow({ title, load, initial, cacheKey, link }) {
   const id = useId()
-  const { status, data, retry } = useAsync(load, cacheKey)
+  const initialData = typeof initial === 'function' ? initial() : initial
+  const { status, data, retry } = useAsync(load, cacheKey, initialData)
   if (status === 'ready' && data.length === 0) return null
   return (
     <section aria-labelledby={id} className="py-16 lg:py-20">

@@ -19,9 +19,9 @@ import { useForm } from '../hooks/useForm.js'
 import { useSeo } from '../hooks/useSeo.js'
 import { calculateCheckoutTotals, DEFAULT_DELIVERY_SETTINGS } from '../lib/checkoutPricing.js'
 import { formatMoney } from '../lib/money.js'
-import { listAddresses } from '../services/auth.js'
+import { listAddresses, peekAddresses } from '../services/auth.js'
 import { createCodOrder } from '../services/orders.js'
-import { getDeliverySettings } from '../services/settings.js'
+import { getDeliverySettings, peekDeliverySettings } from '../services/settings.js'
 
 const schema = { name: 'name', mobile: 'mobile', email: 'email', address: 'address', city: 'city', state: 'state', pin: 'pin' }
 
@@ -292,9 +292,10 @@ export default function Checkout() {
   const { user, profile } = useAuth()
   const { note, setNote, clear } = useCart()
   const { status, retry, lines, subtotal, hasProblem } = useCartDetails()
-  const settingsState = useAsync(getDeliverySettings, 'checkout-delivery-settings')
-  const [savedAddresses, setSavedAddresses] = useState([])
-  const [addrLoadedFor, setAddrLoadedFor] = useState(null)
+  const settingsState = useAsync(getDeliverySettings, 'checkout-delivery-settings', peekDeliverySettings())
+  const initialAddresses = user?.id ? peekAddresses(user.id) : undefined
+  const [savedAddresses, setSavedAddresses] = useState(() => initialAddresses ?? [])
+  const [addrLoadedFor, setAddrLoadedFor] = useState(() => (initialAddresses !== undefined ? user.id : null))
   const [confirmed, setConfirmed] = useState(null)
 
   useEffect(() => {
