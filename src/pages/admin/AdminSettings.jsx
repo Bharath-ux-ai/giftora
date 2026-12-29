@@ -86,20 +86,20 @@ function MaintenanceCard() {
         <h2 className="text-base font-semibold">Storage and database maintenance</h2>
         <p className="mt-1 text-sm text-muted">Remove contact messages, webhook logs, and empty guest carts older than 90 days to keep database usage light. Orders, customers, and products are never deleted.</p>
       </div>
-      {error && <Notice tone="error">{error}</Notice>}
+      {error && <Notice role="alert" title="Could not clean up">{error}</Notice>}
       {summary && (
-        <Notice tone="success">
+        <Notice title="Cleanup complete">
           Cleaned up {summary.contactsRemoved ?? 0} old contact messages, {summary.webhooksRemoved ?? 0} webhook logs, and {summary.emptyCartsRemoved ?? 0} empty carts.
         </Notice>
       )}
       {confirming ? (
-        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-line/80 bg-cream-soft/70 p-3.5 text-sm">
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-line/80 bg-ivory/80 p-3.5 text-sm">
           <span className="flex-1 text-charcoal">Remove records older than 90 days now?</span>
-          <Button type="button" variant="secondary" disabled={busy} onClick={() => setConfirming(false)}>Cancel</Button>
-          <Button type="button" loading={busy} onClick={runCleanup}>Confirm cleanup</Button>
+          <Button type="button" variant="outline" disabled={busy} onClick={() => setConfirming(false)} className="!min-h-10 !px-5 !py-2 !text-sm">Cancel</Button>
+          <Button type="button" disabled={busy} onClick={runCleanup} className="!min-h-10 !px-5 !py-2 !text-sm">{busy ? 'Cleaning...' : 'Confirm cleanup'}</Button>
         </div>
       ) : (
-        <Button type="button" variant="secondary" onClick={() => setConfirming(true)}>
+        <Button type="button" variant="outline" onClick={() => setConfirming(true)} className="!min-h-10 !px-5 !py-2 !text-sm">
           Clean up old logs (90+ days)
         </Button>
       )}

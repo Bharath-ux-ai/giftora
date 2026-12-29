@@ -2,7 +2,7 @@
 import { supabase } from '../lib/supabase.js'
 import { invalidateCatalogCache } from './catalog.js'
 import { resolveImageName } from './catalogMapper.js'
-import { invalidateSettingsCache } from './settings.js'
+import { invalidateSettingsCache, normalizePromoOffer } from './settings.js'
 
 const toRupees = (paise) => (paise == null ? null : Math.round(paise / 100))
 const BUCKET = 'product-images'
@@ -164,21 +164,45 @@ export async function saveDeliverySettings(s) {
   invalidateSettingsCache()
 }
 
+const extractOfferUploadPath = (url) => {
+  const match = typeof url === 'string' ? url.match(/\/storage\/v1\/object\/public\/product-images\/(uploads\/offer-[^?#]+)/) : null
+  return match ? match[1] : null
+}
+
 export async function savePromoOffer(offer) {
-  const clean = {
-    enabled: Boolean(offer.enabled),
-    badge: String(offer.badge ?? '').trim().slice(0, 40),
-    title: String(offer.title ?? '').trim().slice(0, 90),
-    description: String(offer.description ?? '').trim().slice(0, 180),
-    highlight: String(offer.highlight ?? '').trim().slice(0, 80),
-    ctaLabel: String(offer.ctaLabel ?? 'Shop offer').trim().slice(0, 40),
-    ctaPath: String(offer.ctaPath ?? '/shop').trim().slice(0, 160) || '/shop',
-    theme: ['orchid', 'ink', 'pearl'].includes(offer.theme) ? offer.theme : 'orchid',
+  const { data: beforeRow } = await supabase.from('delivery_settings').select('promo_offer').eq('id', 1).maybeSingle()
+  const beforeOffer = beforeRow?.promo_offer ? normalizePromoOffer(beforeRow.promo_offer) : null
+  const beforePaths = (beforeOffer?.slides ?? []).map((s) => extractOfferUploadPath(s.image)).filter(Boolean)
+
+  const uploadedPaths = []
+  try {
+    const rawSlides = Array.isArray(offer?.slides) ? offer.slides.slice(0, 6) : []
+    const slides = []
+    for (const s of rawSlides) {
+      let image = s.image
+      if (s.imageBlob) {
+        const path = `uploads/offer-${crypto.randomUUID()}.webp`
+        check(await supabase.storage.from(BUCKET).upload(path, s.imageBlob, { contentType: 'image/webp', cacheControl: '31536000' }))
+        uploadedPaths.push(path)
+        image = publicUrl(path)
+      }
+      slides.push({ ...s, image, imageBlob: undefined })
+    }
+
+    const clean = normalizePromoOffer({ ...offer, slides })
+    const saved = check(await supabase.from('delivery_settings').update({ promo_offer: clean }).eq('id', 1).select('id'))
+    if (!saved.length) throw new Error('The settings row is missing, or your account does not have admin access')
+
+    const kept = new Set(clean.slides.map((s) => extractOfferUploadPath(s.image)).filter(Boolean))
+    const stale = beforePaths.filter((p) => !kept.has(p))
+    if (stale.length) await supabase.storage.from(BUCKET).remove(stale)
+
+    invalidateSettingsCache()
+    return clean
+  } catch (err) {
+    if (uploadedPaths.length) await supabase.storage.from(BUCKET).remove(uploadedPaths)
+    throw err
   }
-  const saved = check(await supabase.from('delivery_settings').update({ promo_offer: clean }).eq('id', 1).select('id'))
-  if (!saved.length) throw new Error('The settings row is missing, or your account does not have admin access')
-  invalidateSettingsCache()
-  return clean
 }
 
 export async function cleanupOldRecords(days = 90) {

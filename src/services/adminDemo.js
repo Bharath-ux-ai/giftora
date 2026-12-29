@@ -2,6 +2,7 @@ import { store } from '../config/store.js'
 import { products as sampleProducts } from '../data/products.js'
 import { buildDemoOrders } from '../data/demoOrders.js'
 import { loadDemoProducts, readDemo, writeDemo } from './demoStore.js'
+import { normalizePromoOffer } from './settings.js'
 
 const allOrders = () => {
   const edited = readDemo().orders
@@ -87,5 +88,17 @@ export async function adjustStock(variantId, change) {
 
 export const saveContact = async (contact) => writeDemo({ contact })
 export const saveDeliverySettings = async (deliverySettings) => writeDemo({ deliverySettings })
-export const savePromoOffer = async (promoOffer) => writeDemo({ promoOffer })
+export async function savePromoOffer(promoOffer) {
+  const rawSlides = Array.isArray(promoOffer?.slides) ? promoOffer.slides : []
+  const slides = await Promise.all(
+    rawSlides.map(async (s) => ({
+      ...s,
+      image: s.imageBlob ? await toDataUrl(s.imageBlob) : s.image,
+      imageBlob: undefined,
+    })),
+  )
+  const clean = normalizePromoOffer({ ...promoOffer, slides })
+  writeDemo({ promoOffer: clean })
+  return clean
+}
 export const cleanupOldRecords = async () => ({ contactsRemoved: 0, webhooksRemoved: 0, emptyCartsRemoved: 0 })

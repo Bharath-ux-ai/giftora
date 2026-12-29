@@ -9,15 +9,115 @@ let contactCache = null
 let deliveryCache = null
 let promoCache = null
 
+export const PROMO_PHOTO_PRESETS = [
+  { path: 'products/chocolatier-selection-1', label: 'Chocolatier Selection' },
+  { path: 'products/breakfast-crate-1', label: 'Birthday Breakfast Crate' },
+  { path: 'products/linen-evening-1', label: 'Linen Evening Rituals' },
+  { path: 'products/bloom-box-1', label: 'Morning Bloom Box' },
+  { path: 'products/midnight-truffles-1', label: 'Midnight Truffles' },
+  { path: 'products/blue-ribbon-1', label: 'Signature Keepsake Box' },
+  { path: 'products/boardroom-pair-1', label: 'Corporate Gift Pair' },
+  { path: 'products/bath-salts-trio-1', label: 'Self-Care Bath Trio' },
+]
+
+export const DEFAULT_OFFER_SLIDES = [
+  {
+    id: 'slide-1',
+    badge: 'Limited Edit',
+    title: 'Artisan Truffles & Chocolate Hampers',
+    description: 'Hand-packed luxury boxes wrapped in signature silk ribbon, dispatched fresh from Bellari.',
+    highlight: 'Cash on Delivery open',
+    image: 'products/chocolatier-selection-1',
+    ctaLabel: 'Shop chocolates',
+    ctaPath: '/category/chocolate-treats',
+  },
+  {
+    id: 'slide-2',
+    badge: 'Bestseller',
+    title: 'Birthday Hampers Made Memorable',
+    description: 'Wooden keepsake crates and celebration boxes with your personal gift message inside.',
+    highlight: 'Karnataka & Tamil Nadu delivery',
+    image: 'products/breakfast-crate-1',
+    ctaLabel: 'Explore birthday',
+    ctaPath: '/category/birthday',
+  },
+  {
+    id: 'slide-3',
+    badge: 'Curated With Love',
+    title: 'Self-Care & Linen Keepsake Boxes',
+    description: 'Botanical bath salts, poured candles and calm evening rituals boxed for effortless gifting.',
+    highlight: 'Custom gift note included',
+    image: 'products/linen-evening-1',
+    ctaLabel: 'Shop self-care',
+    ctaPath: '/category/self-care',
+  },
+]
+
 export const DEFAULT_PROMO_OFFER = {
   enabled: true,
-  badge: 'Current offer',
-  title: 'Festive Hamper Savings',
-  description: 'Hand-wrapped chocolate boxes, keepsake candles & corporate hampers curated with love in Bellari.',
-  highlight: 'Cash on Delivery open · Limited edit',
-  ctaLabel: 'Explore offers',
-  ctaPath: '/shop',
   theme: 'orchid',
+  autoPlayMs: 5000,
+  badge: DEFAULT_OFFER_SLIDES[0].badge,
+  title: DEFAULT_OFFER_SLIDES[0].title,
+  description: DEFAULT_OFFER_SLIDES[0].description,
+  highlight: DEFAULT_OFFER_SLIDES[0].highlight,
+  image: DEFAULT_OFFER_SLIDES[0].image,
+  ctaLabel: DEFAULT_OFFER_SLIDES[0].ctaLabel,
+  ctaPath: DEFAULT_OFFER_SLIDES[0].ctaPath,
+  slides: DEFAULT_OFFER_SLIDES,
+}
+
+const normalizeSlide = (slide, index) => {
+  const fallback = DEFAULT_OFFER_SLIDES[index % DEFAULT_OFFER_SLIDES.length]
+  const rawPath = String(slide?.ctaPath ?? '').trim()
+  return {
+    id: String(slide?.id || `slide-${index + 1}`),
+    badge: String(slide?.badge ?? '').trim(),
+    title: String(slide?.title ?? '').trim() || fallback.title,
+    description: String(slide?.description ?? '').trim(),
+    highlight: String(slide?.highlight ?? '').trim(),
+    image: String(slide?.image ?? '').trim() || fallback.image,
+    ctaLabel: String(slide?.ctaLabel ?? '').trim() || 'Explore offers',
+    ctaPath: rawPath.startsWith('/') ? rawPath : fallback.ctaPath,
+  }
+}
+
+export function normalizePromoOffer(raw) {
+  if (!raw || typeof raw !== 'object') return DEFAULT_PROMO_OFFER
+
+  let slides
+  if (Array.isArray(raw.slides) && raw.slides.length) {
+    slides = raw.slides.slice(0, 6).map(normalizeSlide)
+  } else if (raw.title || raw.description || raw.badge) {
+    slides = [normalizeSlide({
+      id: 'slide-1',
+      badge: raw.badge,
+      title: raw.title,
+      description: raw.description,
+      highlight: raw.highlight,
+      image: raw.image || DEFAULT_OFFER_SLIDES[0].image,
+      ctaLabel: raw.ctaLabel,
+      ctaPath: raw.ctaPath,
+    }, 0)]
+  } else {
+    slides = DEFAULT_OFFER_SLIDES
+  }
+
+  const first = slides[0] ?? DEFAULT_OFFER_SLIDES[0]
+  const autoPlayMs = [0, 4000, 5000, 7000].includes(Number(raw.autoPlayMs)) ? Number(raw.autoPlayMs) : 5000
+  return {
+    enabled: raw.enabled === undefined ? true : Boolean(raw.enabled),
+    theme: ['orchid', 'ink', 'pearl'].includes(raw.theme) ? raw.theme : 'orchid',
+    autoPlayMs,
+    badge: first.badge,
+    title: first.title,
+    description: first.description,
+    highlight: first.highlight,
+    image: first.image,
+    ctaLabel: first.ctaLabel,
+    ctaPath: first.ctaPath,
+    slides,
+  }
 }
 
 export function invalidateSettingsCache() {
@@ -39,7 +139,7 @@ export function peekDeliverySettings() {
 export function peekPromoOffer() {
   if (!isSupabaseConfigured) {
     const saved = readDemo().promoOffer
-    return saved ? { ...DEFAULT_PROMO_OFFER, ...saved } : DEFAULT_PROMO_OFFER
+    return saved ? normalizePromoOffer(saved) : DEFAULT_PROMO_OFFER
   }
   if (!promoCache) return undefined
   return Date.now() - promoCache.at < SETTINGS_TTL_MS ? promoCache.data : undefined
@@ -90,7 +190,7 @@ export async function getDeliverySettings() {
 export async function getPromoOffer() {
   const demoSaved = readDemo().promoOffer
   if (!supabase) {
-    return demoSaved ? { ...DEFAULT_PROMO_OFFER, ...demoSaved } : DEFAULT_PROMO_OFFER
+    return demoSaved ? normalizePromoOffer(demoSaved) : DEFAULT_PROMO_OFFER
   }
   if (promoCache && Date.now() - promoCache.at < SETTINGS_TTL_MS) return promoCache.data
   const { data, error } = await supabase
@@ -104,7 +204,7 @@ export async function getPromoOffer() {
     if (/promo_offer/i.test(error.message ?? '')) return DEFAULT_PROMO_OFFER
     throw new Error(error.message)
   }
-  const resolved = data?.promo_offer ? { ...DEFAULT_PROMO_OFFER, ...data.promo_offer } : DEFAULT_PROMO_OFFER
+  const resolved = data?.promo_offer ? normalizePromoOffer(data.promo_offer) : DEFAULT_PROMO_OFFER
   promoCache = { at: Date.now(), data: resolved }
   return resolved
 }

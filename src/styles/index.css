@@ -177,6 +177,9 @@
   .promo-in {
     animation: promo-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  .promo-slide-in {
+    animation: promo-slide-in 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
   .drawer[open] .drawer-item {
     animation: drawer-item-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
@@ -305,6 +308,12 @@
   from {
     opacity: 0;
     transform: translateY(14px);
+  }
+}
+@keyframes promo-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
   }
 }
 

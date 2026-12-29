@@ -99,8 +99,8 @@ export default function AdminOrders() {
       <AdminHeading
         title="Orders"
         action={(
-          <Button variant="secondary" loading={exporting} onClick={exportCsv}>
-            Export CSV
+          <Button variant="outline" disabled={exporting} onClick={exportCsv} className="!min-h-10 !px-5 !py-2 !text-sm">
+            {exporting ? 'Exporting...' : 'Export CSV'}
           </Button>
         )}
       />
