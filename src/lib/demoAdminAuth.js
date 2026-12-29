@@ -1,7 +1,7 @@
 import { readDemo, writeDemo } from '../services/demoStore.js'
 
 const SESSION_KEY = 'gift-store:demo-admin-session'
-export const DEMO_ADMIN_EVENT = 'giftora:demo-admin-auth'
+export const DEMO_ADMIN_EVENT = 'wrapbloom:demo-admin-auth'
 
 function emitChange() {
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(DEMO_ADMIN_EVENT))

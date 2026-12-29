@@ -51,7 +51,7 @@ export default function Catalog({ category: lockedCategory }) {
           </p>
           <label className="flex items-center gap-3">
             <span className="text-[0.9375rem] font-medium text-muted max-sm:sr-only">Sort</span>
-            <select value={filters.sort} onChange={(e) => update({ sort: e.target.value === 'featured' ? '' : e.target.value })} className="min-h-11 max-w-48 rounded-lg border border-[#a9a5c4] bg-paper px-3 text-[0.9375rem]">
+            <select value={filters.sort} onChange={(e) => update({ sort: e.target.value === 'featured' ? '' : e.target.value })} className="min-h-11 max-w-48 rounded-lg border border-[#b9acb2] bg-paper px-3 text-[0.9375rem]">
               {sortOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
             </select>
           </label>

@@ -42,7 +42,7 @@ export default function Login() {
       onSubmit={submit}
       footer={
         <span className="flex flex-wrap items-center justify-between gap-4">
-          <span>New here? <Link to="/register" className="link text-charcoal">Create an account</Link></span>
+          <span>New here? <Link to="/register" state={{ from: destination }} className="link text-charcoal">Create an account</Link></span>
           <Link to="/forgot-password" className="link text-charcoal">Forgot password?</Link>
         </span>
       }

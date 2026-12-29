@@ -12,10 +12,10 @@ export default function DeliverySettingsCard({ initial }) {
   const notify = useToast()
   const [codEnabled, setCodEnabled] = useState(Boolean(initial.codEnabled))
   const [codFee, setCodFee] = useState(String(initial.codFee ?? 0))
-  const [codPrefixes, setCodPrefixes] = useState((initial.codAllowedPinPrefixes ?? ['64']).join(', '))
+  const [codPrefixes, setCodPrefixes] = useState((initial.codAllowedPinPrefixes ?? ['58']).join(', '))
   const [shipping, setShipping] = useState(String(initial.standardShipping ?? 0))
   const [freeThreshold, setFreeThreshold] = useState(initial.freeShippingThreshold == null ? '' : String(initial.freeShippingThreshold))
-  const [allowedPrefixes, setAllowedPrefixes] = useState((initial.allowedPinPrefixes ?? ['60', '61', '62', '63', '64']).join(', '))
+  const [allowedPrefixes, setAllowedPrefixes] = useState((initial.allowedPinPrefixes ?? ['56', '57', '58', '59', '60', '61', '62', '63', '64']).join(', '))
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -25,11 +25,11 @@ export default function DeliverySettingsCard({ initial }) {
     const parsedAllowed = normalizePrefixes(allowedPrefixes)
     const parsedCod = normalizePrefixes(codPrefixes)
     if (!parsedAllowed.length) {
-      setError('Enter at least one 2-digit or 3-digit delivery PIN prefix (e.g. 60, 61, 62, 63, 64).')
+      setError('Enter at least one 2-digit or 3-digit delivery PIN prefix (e.g. 56, 57, 58, 59, 60, 61, 62, 63, 64).')
       return
     }
     if (codEnabled && !parsedCod.length) {
-      setError('Enter at least one PIN prefix where Cash on Delivery is available (e.g. 64).')
+      setError('Enter at least one PIN prefix where Cash on Delivery is available (e.g. 58).')
       return
     }
 
@@ -54,7 +54,7 @@ export default function DeliverySettingsCard({ initial }) {
   return (
     <form noValidate onSubmit={submit} className="panel max-w-2xl p-5 sm:p-7">
       <h2 className="text-heading">Delivery &amp; Cash on Delivery</h2>
-      <p className="mt-1 mb-6 text-muted">Controls delivery charges, Tamil Nadu PIN prefixes, and COD rules at checkout.</p>
+      <p className="mt-1 mb-6 text-muted">Controls delivery charges, PIN prefixes, and COD rules at checkout.</p>
 
       <div className="space-y-5">
         <label className="flex items-center gap-3 text-[0.9375rem] font-medium">
@@ -70,13 +70,13 @@ export default function DeliverySettingsCard({ initial }) {
         <div className="grid gap-5 sm:grid-cols-2">
           <Field
             label="Delivery PIN prefixes"
-            hint="Comma-separated, e.g. 60, 61, 62, 63, 64"
+            hint="Comma-separated, e.g. 56–59 (Karnataka), 60–64 (TN)"
             value={allowedPrefixes}
             onChange={(e) => setAllowedPrefixes(e.target.value)}
           />
           <Field
             label="COD PIN prefixes"
-            hint="64 for Coimbatore; add 60–63 for all Tamil Nadu"
+            hint="58 for Bellari; add 56–59 for Karnataka, 60–64 for TN"
             value={codPrefixes}
             onChange={(e) => setCodPrefixes(e.target.value)}
           />

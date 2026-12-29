@@ -1,4 +1,4 @@
-const MAX_SIDE = 1600
+const MAX_SIDE = 1200
 
 /** Shrinks a chosen photo in the browser, so a 10 MB phone picture does not slow the shop down. */
 export async function preparePhoto(file, maxSide = MAX_SIDE) {
@@ -14,7 +14,7 @@ export async function preparePhoto(file, maxSide = MAX_SIDE) {
   const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(bitmap.width * scale), height: Math.round(bitmap.height * scale) })
   canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height)
   bitmap.close()
-  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.82))
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.78))
   if (!blob) throw new Error(`${file.name} could not be prepared`)
   return blob
 }

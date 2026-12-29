@@ -45,12 +45,13 @@ describe('cart', () => {
 
 describe('checkout validation', () => {
   const schema = { mobile: 'mobile', email: 'email', pin: 'pin' }
-  it('accepts valid Tamil Nadu details', () => {
+  it('accepts valid Karnataka & Tamil Nadu details', () => {
+    expect(validate(schema, { mobile: '+91 98765 43210', email: 'a@b.in', pin: '583101' })).toEqual({})
     expect(validate(schema, { mobile: '+91 98765 43210', email: 'a@b.in', pin: '641001' })).toEqual({})
   })
   it('rejects bad numbers and PIN codes outside the delivery area', () => {
-    const errors = validate(schema, { mobile: '12345', email: 'a@b', pin: '560001' })
+    const errors = validate(schema, { mobile: '12345', email: 'a@b', pin: '110001' })
     expect(Object.keys(errors)).toEqual(['mobile', 'email', 'pin'])
-    expect(errors.pin).toMatch(/outside Tamil Nadu/)
+    expect(errors.pin).toMatch(/outside Karnataka & Tamil Nadu/)
   })
 })

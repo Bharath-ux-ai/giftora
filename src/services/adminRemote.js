@@ -163,3 +163,24 @@ export async function saveDeliverySettings(s) {
   if (!saved.length) throw new Error('The settings row is missing, or your account does not have admin access')
   invalidateSettingsCache()
 }
+
+export async function savePromoOffer(offer) {
+  const clean = {
+    enabled: Boolean(offer.enabled),
+    badge: String(offer.badge ?? '').trim().slice(0, 40),
+    title: String(offer.title ?? '').trim().slice(0, 90),
+    description: String(offer.description ?? '').trim().slice(0, 180),
+    highlight: String(offer.highlight ?? '').trim().slice(0, 80),
+    ctaLabel: String(offer.ctaLabel ?? 'Shop offer').trim().slice(0, 40),
+    ctaPath: String(offer.ctaPath ?? '/shop').trim().slice(0, 160) || '/shop',
+    theme: ['orchid', 'ink', 'pearl'].includes(offer.theme) ? offer.theme : 'orchid',
+  }
+  const saved = check(await supabase.from('delivery_settings').update({ promo_offer: clean }).eq('id', 1).select('id'))
+  if (!saved.length) throw new Error('The settings row is missing, or your account does not have admin access')
+  invalidateSettingsCache()
+  return clean
+}
+
+export async function cleanupOldRecords(days = 90) {
+  return check(await supabase.rpc('cleanup_old_records', { p_days: days }))
+}

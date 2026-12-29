@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import AuthPanel from '../components/layout/AuthPanel.jsx'
 import Button from '../components/ui/Button.jsx'
 import Field from '../components/ui/Field.jsx'
@@ -10,10 +10,12 @@ import { useSeo } from '../hooks/useSeo.js'
 
 const initial = { name: '', email: '', phone: '', password: '', confirmPassword: '' }
 const schema = { name: 'name', email: 'email', phone: 'optionalMobile', password: 'password', confirmPassword: 'requiredPassword' }
+const safeRedirect = (value) => (typeof value === 'string' && value.startsWith('/') && !value.startsWith('//') ? value : '/account')
 
 export default function Register() {
   useSeo({ title: 'Create an account', noindex: true })
   const { user, signUp } = useAuth()
+  const location = useLocation()
   const navigate = useNavigate()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -21,7 +23,8 @@ export default function Register() {
   const [pendingEmail, setPendingEmail] = useState('')
   const { field, formRef, handleSubmit } = useForm(initial, schema)
 
-  if (user) return <Navigate to="/account" replace />
+  const destination = safeRedirect(location.state?.from)
+  if (user) return <Navigate to={destination} replace />
 
   const submit = handleSubmit(async (values) => {
     setError('')
@@ -33,7 +36,7 @@ export default function Register() {
     setBusy(true)
     try {
       const data = await signUp({ fullName: values.name, email: values.email, phone: values.phone, password: values.password })
-      if (data.session) navigate('/account', { replace: true })
+      if (data.session) navigate(destination, { replace: true })
       else setPendingEmail(values.email.trim())
     } catch (e) {
       setError(e.message || 'Could not create account')
@@ -49,7 +52,7 @@ export default function Register() {
       title="Create an account"
       formRef={formRef}
       onSubmit={submit}
-      footer={<>Already have one? <Link to="/login" className="link text-charcoal">Sign in</Link></>}
+      footer={<>Already have one? <Link to="/login" state={{ from: destination }} className="link text-charcoal">Sign in</Link></>}
     >
       {error && <Notice role="alert" title="Could not create account">{error}</Notice>}
       {pendingEmail ? (

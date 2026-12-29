@@ -8,7 +8,7 @@ import { resetDemo } from '../../services/demoStore.js'
 import Button from '../ui/Button.jsx'
 import StateMessage from '../ui/StateMessage.jsx'
 
-const links = [['/admin', 'Overview'], ['/admin/orders', 'Orders'], ['/admin/products', 'Products'], ['/admin/stock', 'Stock'], ['/admin/settings', 'Settings']]
+const links = [['/admin', 'Overview'], ['/admin/orders', 'Orders'], ['/admin/offers', 'Offers'], ['/admin/products', 'Products'], ['/admin/stock', 'Stock'], ['/admin/settings', 'Settings']]
 
 const navLink = ({ isActive }) =>
   `block rounded-xl px-3 py-2.5 whitespace-nowrap transition-colors ${isActive ? 'bg-white/15 font-semibold text-white' : 'text-white/80 hover:bg-white/10 hover:text-white'}`

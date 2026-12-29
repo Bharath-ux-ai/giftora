@@ -10,6 +10,7 @@
   --color-champagne: var(--brand-champagne);
   --color-champagne-deep: var(--brand-champagne-deep);
   --color-pink: var(--brand-pink);
+  --color-peony: var(--brand-peony);
   --color-satin: var(--brand-satin);
   --color-blush: var(--brand-blush);
   --color-blue: var(--brand-blue);
@@ -78,7 +79,7 @@
     color: var(--color-charcoal);
   }
   dialog::backdrop {
-    background: rgb(22 29 63 / 0.55);
+    background: rgb(42 14 49 / 0.55);
   }
 }
 
@@ -93,7 +94,7 @@
     @apply font-medium underline decoration-pink decoration-1 underline-offset-[6px] transition-colors hover:text-pink;
   }
   .field {
-    @apply w-full rounded-lg border border-[#8f93ad] bg-paper px-4 py-3 text-base text-charcoal transition-colors placeholder:text-muted hover:border-charcoal focus:border-blue focus:outline-2 focus:outline-offset-0 focus:outline-blue aria-invalid:border-danger;
+    @apply w-full rounded-lg border border-[#9e8f97] bg-paper px-4 py-3 text-base text-charcoal transition-colors placeholder:text-muted hover:border-charcoal focus:border-blue focus:outline-2 focus:outline-offset-0 focus:outline-blue aria-invalid:border-danger;
   }
   .panel {
     @apply rounded-2xl border border-line bg-paper;
@@ -111,9 +112,10 @@
     margin-left: auto;
     --from: 100%;
   }
-  /* The one page-load moment: the ribbon is drawn along the foot of the hero. */
+  /* The one page-load moment: the signature Orchid-Peony-Gold ribbon along the foot of the hero. */
   .ribbon {
-    @apply h-2.5 bg-satin;
+    @apply h-2.5;
+    background: linear-gradient(90deg, var(--color-blue) 0%, var(--color-peony) 58%, var(--color-champagne) 100%);
     animation: ribbon-across 1s 0.2s cubic-bezier(0.65, 0, 0.35, 1) backwards;
   }
   /* Scroll motion. See Reveal.jsx and useScrollProgress.js. */
@@ -171,6 +173,9 @@
   }
   .search-drop {
     animation: search-drop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .promo-in {
+    animation: promo-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .drawer[open] .drawer-item {
     animation: drawer-item-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
@@ -294,6 +299,12 @@
   from {
     opacity: 0;
     transform: translateX(-10px);
+  }
+}
+@keyframes promo-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 }
 

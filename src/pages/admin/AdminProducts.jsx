@@ -62,7 +62,7 @@ export default function AdminProducts() {
                     <p className={`tabular-nums max-md:hidden ${stock <= 0 ? 'text-danger' : ''}`}>{stock <= 0 ? 'Sold out' : `${stock} left`}</p>
                     <button type="button" role="switch" aria-checked={p.active} aria-label={`Show ${p.name} in the shop`} disabled={busy === p.id} onClick={() => toggle(p)} className="flex min-h-11 items-center justify-end gap-2.5 text-sm">
                       <span className={p.active ? '' : 'text-muted'}>{p.active ? 'In shop' : 'Hidden'}</span>
-                      <span aria-hidden="true" className={`flex h-6 w-10 items-center rounded-full px-0.5 transition-colors ${p.active ? 'justify-end bg-blue' : 'bg-[#8f93ad]'}`}><span className="size-5 rounded-full bg-paper" /></span>
+                      <span aria-hidden="true" className={`flex h-6 w-10 items-center rounded-full px-0.5 transition-colors ${p.active ? 'justify-end bg-blue' : 'bg-[#9e8f97]'}`}><span className="size-5 rounded-full bg-paper" /></span>
                     </button>
                   </li>
                 )

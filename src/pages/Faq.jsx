@@ -5,7 +5,7 @@ import { faqs } from '../data/content.js'
 import { useSeo } from '../hooks/useSeo.js'
 
 export default function Faq() {
-  useSeo({ title: 'FAQ', description: 'Answers about delivery in Tamil Nadu, gift notes, payment and returns.' })
+  useSeo({ title: 'FAQ', description: 'Answers about delivery in Karnataka & Tamil Nadu, gift notes, payment and returns.' })
   return (
     <div className="pb-24">
       <PageHeader title="Questions, answered" />

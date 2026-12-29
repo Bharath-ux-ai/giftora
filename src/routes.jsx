@@ -104,6 +104,7 @@ export const routes = [
       { index: true, lazy: page(() => import('./pages/admin/Overview.jsx')) },
       { path: 'orders', lazy: page(() => import('./pages/admin/AdminOrders.jsx')) },
       { path: 'orders/:id', lazy: page(() => import('./pages/admin/AdminOrder.jsx')) },
+      { path: 'offers', lazy: page(() => import('./pages/admin/AdminOffers.jsx')) },
       { path: 'products', lazy: page(() => import('./pages/admin/AdminProducts.jsx')) },
       { path: 'products/new', lazy: page(() => import('./pages/admin/AdminProduct.jsx')) },
       { path: 'products/:id', lazy: page(() => import('./pages/admin/AdminProduct.jsx')) },

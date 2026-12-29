@@ -5,7 +5,7 @@ export const DEFAULT_DELIVERY_SETTINGS = {
   allowedPinPrefixes: store.pinPrefixes,
   codEnabled: true,
   codFee: 0,
-  codAllowedPinPrefixes: ['64'],
+  codAllowedPinPrefixes: ['58'],
   standardShipping: 0,
   freeShippingThreshold: null,
 }

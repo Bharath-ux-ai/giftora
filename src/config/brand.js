@@ -1,33 +1,39 @@
 /**
- * Brand identity. This is the only file to edit when the name, logo or colours change.
- * vite.config.js also reads it, so page titles and CSS colours update with it.
+ * Brand identity for Wrapbloom — matched to the Wrapbloom Brand Guidelines.
+ * vite.config.js also reads this file for HTML metadata and CSS colour variables.
  */
 export const brand = {
-  name: 'GIFTORA',
-  tagline: 'Make every moment gift-worthy.',
+  name: 'Wrapbloom',
+  tagline: 'Curated With Love',
+  domain: 'www.wrapbloom.in',
   description:
-    'Premium gift hampers for birthdays, anniversaries and corporate gifting, for customers in Coimbatore and across Tamil Nadu.',
+    'Curated gift hampers for birthdays, anniversaries, festivals and corporate gifting — hand-wrapped in Bellari and delivered across Karnataka and Tamil Nadu.',
 
   /**
-   * Final logo not supplied yet. Put the file in /public and set
-   * { src: '/logo.svg', width: 140, height: 36 }. Until then the name is set as plain type.
+   * Wrapbloom monogram (extracted cleanly from supplied WB ribbon artwork).
    */
-  logo: null,
+  logo: {
+    src: '/logo-wb.png',
+    alt: 'Wrapbloom monogram',
+    width: 381,
+    height: 288,
+  },
 
-  /** The two brand colours come from the box itself: sapphire velvet and rose satin ribbon. */
+  /** Palette tokens from the Wrapbloom Brand Guidelines (Pearl, Orchid, Taupe, Peony, Blush Silk, Champagne Gold, Ink Plum). */
   colors: {
-    ivory: '#FFFFFF', // page background
-    paper: '#FFFFFF', // cards and inputs
-    line: '#E3E3EC', // hairlines
-    charcoal: '#161D3F', // navy ink for text and the footer
-    muted: '#5B617F', // secondary text
-    champagne: '#B23363', // accent borders
-    'champagne-deep': '#B23363', // small highlighted text
+    ivory: '#F8F4F2', // Pearl: dominant background (60%)
+    paper: '#FFFFFF', // Crisp white card & input surface
+    line: '#E6DCE1', // Taupe-tinted hairline border
+    charcoal: '#2A0E31', // Ink Plum: high-contrast text & dark bands (15.9:1 on Pearl)
+    muted: '#6C5F66', // Taupe (darkened subtly for WCAG AA legibility on Pearl/White)
+    champagne: '#C9922B', // Champagne Gold: foil accents & subtle borders
+    'champagne-deep': '#8F6213', // Deep gold for readable small highlights on light backgrounds
 
-    pink: '#B23363', // deep rose, readable as text on white
-    satin: '#EFBFCB', // ribbon rose, always under navy text
-    blush: '#FBF0F3', // pale rose section
-    blue: '#1D2F7C', // sapphire, main buttons and hero
-    sky: '#EFF1F9', // pale blue section
+    pink: '#C42E6D', // Readable Peony rose for text links & white badge labels
+    peony: '#EC5B97', // Brand Peony pink for bright accents & underlines
+    satin: '#F7C6DB', // Rose satin ribbon band
+    blush: '#FBE3EE', // Blush Silk: panels, hover washes & cards
+    blue: '#7E1489', // Orchid: primary brand colour for buttons, hero & headings (7.1:1 on Pearl)
+    sky: '#FBE3EE', // Blush Silk soft tint background
   },
 }

@@ -3,6 +3,7 @@ import { Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-rou
 import { ToastProvider } from '../../context/ToastContext.jsx'
 import { prefetchPrimaryRoutes, prefetchRoute } from '../../routes.jsx'
 import WhatsAppButton from '../ui/WhatsAppButton.jsx'
+import SideOfferBanner from '../ui/SideOfferBanner.jsx'
 import Footer from './Footer.jsx'
 import Header from './Header.jsx'
 
@@ -35,6 +36,7 @@ export default function Layout() {
         <Header />
         <main key={pathname} id="main" tabIndex={-1} aria-busy={busy} className="page-enter min-h-[70vh] focus:outline-none"><Outlet /></main>
         <Footer />
+        <SideOfferBanner />
         <WhatsAppButton />
       </div>
       <ScrollRestoration getKey={scrollKey} />

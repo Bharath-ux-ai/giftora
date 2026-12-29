@@ -10,10 +10,10 @@ export const testimonials = [
 
 /** Customer FAQ answers matching live delivery, personalization and payment behaviour. */
 export const faqs = [
-  { q: 'Where do you deliver?', a: 'We deliver in Coimbatore and across Tamil Nadu (PIN codes starting with 60–64). Enter your PIN code on any product page or at checkout to confirm delivery availability.' },
-  { q: 'How long does delivery take?', a: 'Orders within Coimbatore typically arrive in 1–2 working days, and other Tamil Nadu destinations in 2–5 working days after confirmation. Delivery fees are shown at checkout before you order.' },
+  { q: 'Where do you deliver?', a: 'We ship from Bellari across Karnataka and Tamil Nadu (PIN codes starting with 56–64). Enter your PIN code on any product page or at checkout to confirm delivery availability.' },
+  { q: 'How long does delivery take?', a: 'Orders within Bellari typically arrive in 1–2 working days, and other Karnataka & Tamil Nadu destinations in 2–5 working days after confirmation. Delivery fees are shown at checkout before you order.' },
   { q: 'Can I add a gift note or personalize a hamper?', a: 'Yes. Add your handwritten message card on the home page, cart or checkout, and enter custom names or initials directly on personalized products before adding them to your cart.' },
-  { q: 'How can I pay?', a: 'Cash on Delivery is available right now for eligible Tamil Nadu PIN codes. UPI, debit/credit cards and net banking via Razorpay are coming soon.' },
+  { q: 'How can I pay?', a: 'Cash on Delivery is available right now for eligible PIN codes. UPI, debit/credit cards and net banking via Razorpay are coming soon.' },
   { q: 'Can I change what is inside a hamper?', a: 'Several hampers offer size or scent options on the product page. For bespoke corporate or bulk requests, reach us on WhatsApp or the Contact page before ordering.' },
   { q: 'Are the chocolates vegetarian? What about allergens?', a: 'Our chocolate hampers feature vegetarian chocolates and confections prepared in facilities that may handle nuts and dairy. Reach us on WhatsApp at +91 93453 64017 for full ingredient details on any box.' },
   { q: 'Can I return a gift?', a: 'See our shipping and returns policy. Food, fresh flowers and personalized items cannot normally be returned unless they arrive damaged or incorrect.' },
@@ -23,7 +23,7 @@ export const faqs = [
 export const steps = [
   { title: 'Choose the hamper', text: 'Browse by occasion or category, or tell the gift finder your budget and pick from what fits.' },
   { title: 'Write the note', text: 'Add a name and up to 220 characters. The card shows on screen just as it will read.' },
-  { title: 'Check the PIN code', text: 'Every product page tells you whether the address is inside our Tamil Nadu delivery area.' },
+  { title: 'Check the PIN code', text: 'Every product page tells you whether the address is inside our Karnataka & Tamil Nadu delivery area.' },
 ]
 
 /** Gift ideas on the home page. `slug` must match a product; an idea is skipped if its product is not found. */

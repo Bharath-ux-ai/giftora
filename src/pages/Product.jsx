@@ -93,7 +93,7 @@ function ProductDetails({ product }) {
                 <h2 className="subhead mb-3">{hasSpecs ? 'Size and weight' : 'Product code'}</h2>
                 <Specs product={product} />
               </div>
-              <p className="border-t border-line pt-4 text-sm text-muted">Packed fresh to order in Coimbatore; seasonal blooms and ribbons may vary subtly.</p>
+              <p className="border-t border-line pt-4 text-sm text-muted">Packed fresh to order in Bellari; seasonal blooms and ribbons may vary subtly.</p>
             </div>
           </div>
         </div>

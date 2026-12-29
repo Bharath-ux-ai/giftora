@@ -51,8 +51,8 @@ async function sendBrevoEmail({
       'api-key': apiKey,
     },
     body: JSON.stringify({
-      sender: { name: 'GIFTORA', email: fromEmail },
-      to: [{ email: toEmail, name: 'GIFTORA Team' }],
+      sender: { name: 'Wrapbloom', email: fromEmail },
+      to: [{ email: toEmail, name: 'Wrapbloom Team' }],
       ...(replyToEmail ? { replyTo: { email: replyToEmail, name: replyToName || replyToEmail } } : {}),
       subject,
       htmlContent,
@@ -130,6 +130,21 @@ Deno.serve(async (req: Request) => {
       return json({ error: error.message || 'Could not save your email' }, 500)
     }
 
+    const sheetUrl = Deno.env.get('GOOGLE_SHEET_WEBHOOK_URL')?.trim()
+    const sheetSecret = Deno.env.get('GOOGLE_SHEET_SECRET')?.trim()
+    if (sheetUrl) {
+      try {
+        await fetch(sheetUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'newsletter', secret: sheetSecret ?? '', email, createdAt: new Date().toISOString() }),
+          signal: AbortSignal.timeout(3500),
+        })
+      } catch (err) {
+        console.error('Google Sheet newsletter sync error:', err instanceof Error ? err.message : err)
+      }
+    }
+
     return json({ ok: true, alreadySubscribed: false })
   }
 
@@ -191,16 +206,16 @@ Deno.serve(async (req: Request) => {
         toEmail: adminEmail,
         replyToEmail: email,
         replyToName: name,
-        subject: `New Giftora enquiry from ${name}`,
+        subject: `New Wrapbloom enquiry from ${name}`,
         htmlContent: `<!doctype html>
 <html>
-  <body style="margin:0;padding:24px;background:#f7f4fb;font-family:system-ui,sans-serif;color:#121936;">
-    <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e3daee;padding:24px;">
-      <p style="margin:0;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#2b56c9;">GIFTORA · CONTACT MESSAGE</p>
+  <body style="margin:0;padding:24px;background:#f8f4f2;font-family:system-ui,sans-serif;color:#2a0e31;">
+    <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e6dce1;padding:24px;">
+      <p style="margin:0;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#7e1489;">WRAPBLOOM · CONTACT MESSAGE</p>
       <h1 style="margin:10px 0 12px;font-size:20px;font-weight:600;">New message from ${escapeHtml(name)}</h1>
       <p style="margin:0 0 8px;"><strong>Email:</strong> ${escapeHtml(email)}</p>
       <p style="margin:0 0 6px;"><strong>Message:</strong></p>
-      <div style="padding:12px;background:#fbf0f3;border:1px solid #efbfcb;white-space:pre-line;">${escapeHtml(message)}</div>
+      <div style="padding:12px;background:#fbe3ee;border:1px solid #f7c6db;white-space:pre-line;">${escapeHtml(message)}</div>
     </div>
   </body>
 </html>`,
@@ -208,6 +223,28 @@ Deno.serve(async (req: Request) => {
       emailed = true
     } catch (err) {
       console.error('Brevo contact alert error:', err instanceof Error ? err.message : err)
+    }
+  }
+
+  const sheetUrl = Deno.env.get('GOOGLE_SHEET_WEBHOOK_URL')?.trim()
+  const sheetSecret = Deno.env.get('GOOGLE_SHEET_SECRET')?.trim()
+  if (sheetUrl) {
+    try {
+      await fetch(sheetUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'contact',
+          secret: sheetSecret ?? '',
+          name,
+          email,
+          message,
+          createdAt: new Date().toISOString(),
+        }),
+        signal: AbortSignal.timeout(3500),
+      })
+    } catch (err) {
+      console.error('Google Sheet contact sync error:', err instanceof Error ? err.message : err)
     }
   }
 

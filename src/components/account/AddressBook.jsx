@@ -135,7 +135,7 @@ export default function AddressBook({ userId, defaultName, defaultPhone }) {
       <div className="flex flex-wrap items-baseline justify-between gap-4">
         <div>
           <h2 id="addresses-title" className="text-heading">Saved addresses</h2>
-          <p className="mt-1 text-muted">Addresses in Tamil Nadu for quicker checkout.</p>
+          <p className="mt-1 text-muted">Addresses in Karnataka &amp; Tamil Nadu for quicker checkout.</p>
         </div>
         {!editing && (
           <Button variant="outline" onClick={() => setEditing({ ...blank(defaultName, defaultPhone), isDefault: addresses.length === 0 })}>

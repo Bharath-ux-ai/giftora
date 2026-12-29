@@ -25,16 +25,23 @@
     { "source": "/admin/reset-password", "destination": "/index.html" },
     { "source": "/admin/orders", "destination": "/index.html" },
     { "source": "/admin/orders/:id", "destination": "/index.html" },
+    { "source": "/admin/offers", "destination": "/index.html" },
     { "source": "/admin/products", "destination": "/index.html" },
     { "source": "/admin/products/new", "destination": "/index.html" },
     { "source": "/admin/products/:id", "destination": "/index.html" },
     { "source": "/admin/stock", "destination": "/index.html" },
     { "source": "/admin/settings", "destination": "/index.html" }
   ],
+  "crons": [
+    { "path": "/api/keepalive", "schedule": "0 4 * * *" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
-      "headers": [
+      "crons": [
+    { "path": "/api/keepalive", "schedule": "0 4 * * *" }
+  ],
+  "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "DENY" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },

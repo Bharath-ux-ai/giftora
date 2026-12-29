@@ -8,7 +8,7 @@ import Notice from '../../components/ui/Notice.jsx'
 import { useToast } from '../../context/ToastContext.jsx'
 import { useAsync } from '../../hooks/useAsync.js'
 import { rules } from '../../lib/validation.js'
-import { saveContact } from '../../services/admin.js'
+import { cleanupOldRecords, saveContact } from '../../services/admin.js'
 import { getContact, getDeliverySettings } from '../../services/settings.js'
 
 const keys = ['phone', 'whatsapp', 'email', 'address', 'hours']
@@ -58,6 +58,55 @@ function ContactForm({ initial }) {
   )
 }
 
+function MaintenanceCard() {
+  const notify = useToast()
+  const [confirming, setConfirming] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [summary, setSummary] = useState(null)
+  const [error, setError] = useState('')
+
+  const runCleanup = async () => {
+    setBusy(true)
+    setError('')
+    try {
+      const result = await cleanupOldRecords(90)
+      setSummary(result)
+      setConfirming(false)
+      notify('Old logs cleaned up.')
+    } catch (err) {
+      setError(err?.message || 'Could not clean up old records.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className="panel space-y-4 p-6">
+      <div>
+        <h2 className="text-base font-semibold">Storage and database maintenance</h2>
+        <p className="mt-1 text-sm text-muted">Remove contact messages, webhook logs, and empty guest carts older than 90 days to keep database usage light. Orders, customers, and products are never deleted.</p>
+      </div>
+      {error && <Notice tone="error">{error}</Notice>}
+      {summary && (
+        <Notice tone="success">
+          Cleaned up {summary.contactsRemoved ?? 0} old contact messages, {summary.webhooksRemoved ?? 0} webhook logs, and {summary.emptyCartsRemoved ?? 0} empty carts.
+        </Notice>
+      )}
+      {confirming ? (
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-line/80 bg-cream-soft/70 p-3.5 text-sm">
+          <span className="flex-1 text-charcoal">Remove records older than 90 days now?</span>
+          <Button type="button" variant="secondary" disabled={busy} onClick={() => setConfirming(false)}>Cancel</Button>
+          <Button type="button" loading={busy} onClick={runCleanup}>Confirm cleanup</Button>
+        </div>
+      ) : (
+        <Button type="button" variant="secondary" onClick={() => setConfirming(true)}>
+          Clean up old logs (90+ days)
+        </Button>
+      )}
+    </section>
+  )
+}
+
 const loadAllSettings = async () => {
   const [contact, delivery] = await Promise.all([getContact(), getDeliverySettings()])
   return { contact, delivery }
@@ -78,6 +127,7 @@ export default function AdminSettings() {
             </div>
           )}
         </AsyncView>
+        <MaintenanceCard />
       </div>
     </>
   )

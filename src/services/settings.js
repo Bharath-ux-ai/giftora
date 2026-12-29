@@ -7,10 +7,23 @@ const toRupees = (paise) => (paise == null ? null : Math.round(paise / 100))
 const SETTINGS_TTL_MS = 5 * 60_000
 let contactCache = null
 let deliveryCache = null
+let promoCache = null
+
+export const DEFAULT_PROMO_OFFER = {
+  enabled: true,
+  badge: 'Current offer',
+  title: 'Festive Hamper Savings',
+  description: 'Hand-wrapped chocolate boxes, keepsake candles & corporate hampers curated with love in Bellari.',
+  highlight: 'Cash on Delivery open · Limited edit',
+  ctaLabel: 'Explore offers',
+  ctaPath: '/shop',
+  theme: 'orchid',
+}
 
 export function invalidateSettingsCache() {
   contactCache = null
   deliveryCache = null
+  promoCache = null
 }
 
 export function peekContact() {
@@ -21,6 +34,15 @@ export function peekContact() {
 export function peekDeliverySettings() {
   if (!isSupabaseConfigured || !deliveryCache) return undefined
   return Date.now() - deliveryCache.at < SETTINGS_TTL_MS ? deliveryCache.data : undefined
+}
+
+export function peekPromoOffer() {
+  if (!isSupabaseConfigured) {
+    const saved = readDemo().promoOffer
+    return saved ? { ...DEFAULT_PROMO_OFFER, ...saved } : DEFAULT_PROMO_OFFER
+  }
+  if (!promoCache) return undefined
+  return Date.now() - promoCache.at < SETTINGS_TTL_MS ? promoCache.data : undefined
 }
 
 /** Contact details set in the admin portal win over the ones in config/store.js. */
@@ -62,5 +84,27 @@ export async function getDeliverySettings() {
         freeShippingThreshold: toRupees(data.free_shipping_threshold_paise),
       }
   deliveryCache = { at: Date.now(), data: resolved }
+  return resolved
+}
+
+export async function getPromoOffer() {
+  const demoSaved = readDemo().promoOffer
+  if (!supabase) {
+    return demoSaved ? { ...DEFAULT_PROMO_OFFER, ...demoSaved } : DEFAULT_PROMO_OFFER
+  }
+  if (promoCache && Date.now() - promoCache.at < SETTINGS_TTL_MS) return promoCache.data
+  const { data, error } = await supabase
+    .from('delivery_settings')
+    .select('promo_offer')
+    .eq('id', 1)
+    .maybeSingle()
+
+  if (error) {
+    // Gracefully fall back if migration 009 is not yet applied on remote DB.
+    if (/promo_offer/i.test(error.message ?? '')) return DEFAULT_PROMO_OFFER
+    throw new Error(error.message)
+  }
+  const resolved = data?.promo_offer ? { ...DEFAULT_PROMO_OFFER, ...data.promo_offer } : DEFAULT_PROMO_OFFER
+  promoCache = { at: Date.now(), data: resolved }
   return resolved
 }

@@ -1,14 +1,15 @@
-Giftora Storefront Image Sources & Licences
-===========================================
+Wrapbloom Storefront Image Sources & Licences
+=============================================
 
 1. Unbranded Stock Photography (Unsplash License — https://unsplash.com/license)
    Product and site editorial photographs (excluding replaced items below) are sourced from Unsplash under the Unsplash License. Photo IDs are mapped in scripts/image-sources.json.
 
-2. Giftora Studio Unbranded Assets (Generated clean product & hero imagery, zero third-party branding)
+2. Wrapbloom Brand & Unbranded Studio Assets
+   - public/logo-wb.png, public/favicon-wb.png (supplied Wrapbloom WB ribbon monogram artwork)
    - site/hero-luxury-*.webp, site/hero-luxury.jpg, site/share.jpg (1200x630 Open Graph preview)
-   - site/cat-self-care-*.webp (replaces branded bath bottle shot)
-   - products/signature-candle-*.webp (replaces third-party branded candle photo)
-   - products/home-fragrance-*.webp (replaces third-party branded diffuser/bottle photo)
-   - products/patisserie-tray-*.webp (replaces third-party branded patisserie box photo)
-   - products/tea-for-one-*.webp (replaces third-party branded chocolate/stationery photo)
-   - products/linen-evening-*.webp (replaces third-party branded notebook/candle photo)
+   - site/cat-self-care-*.webp (unbranded self-care bath hamper photo)
+   - products/signature-candle-*.webp (unbranded hinged candle gift box photo)
+   - products/home-fragrance-*.webp (unbranded diffuser & candle hamper photo)
+   - products/patisserie-tray-*.webp (unbranded patisserie hamper box photo)
+   - products/tea-for-one-*.webp (unbranded mug, journal & chocolate gift box photo)
+   - products/linen-evening-*.webp (unbranded linen journal & candle woven hamper photo)

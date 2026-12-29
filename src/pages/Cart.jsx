@@ -11,14 +11,16 @@ import { useAuth } from '../context/AuthContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { useCartDetails } from '../hooks/useCartDetails.js'
 import { useSeo } from '../hooks/useSeo.js'
+import { isSupabaseConfigured } from '../lib/supabase.js'
 import { listAddresses } from '../services/auth.js'
 import { getDeliverySettings } from '../services/settings.js'
 
 export default function Cart() {
   useSeo({ title: 'Your cart', noindex: true })
-  const { user } = useAuth()
+  const { loading: authLoading, user } = useAuth()
   const { note, setNote } = useCart()
   const { status, retry, lines, subtotal, hasProblem } = useCartDetails()
+  const mustSignIn = isSupabaseConfigured && !authLoading && !user
 
   useEffect(() => {
     getDeliverySettings().catch(() => {})
@@ -51,7 +53,9 @@ export default function Cart() {
           <CartTotals subtotal={subtotal} />
           {hasProblem
             ? <><Button disabled className="mt-7 w-full">Go to checkout</Button><p className="mt-3 text-[0.9375rem] text-danger">Fix the items marked in your cart first.</p></>
-            : <Button to="/checkout" className="mt-7 w-full">Go to checkout</Button>}
+            : mustSignIn
+              ? <><Button to="/login" state={{ from: '/checkout' }} className="mt-7 w-full">Sign in to checkout</Button><p className="mt-3 text-sm text-muted">Please sign in or create an account to purchase — your cart stays saved.</p></>
+              : <Button to="/checkout" className="mt-7 w-full">Go to checkout</Button>}
         </aside>
       </div>
     </>

@@ -1,15 +1,20 @@
 import { Link } from 'react-router'
 import { brand } from '../../config/brand.js'
 
-/** Shows the logo file once brand.logo is set. Until then, the brand name set in the display face. */
+/** Shows the supplied WB monogram lockup alongside the Wrapbloom brand name. */
 export default function Wordmark({ className = '' }) {
   return (
-    <Link to="/" aria-label={`${brand.name} home`} className={`inline-flex items-center leading-none transition-transform duration-150 active:scale-95 ${className}`}>
-      {brand.logo ? (
-        <img {...brand.logo} alt="" />
-      ) : (
-        <span className="font-display text-xl tracking-[0.12em] text-blue sm:text-[1.75rem]">{brand.name}</span>
+    <Link to="/" aria-label={`${brand.name} home`} className={`inline-flex items-center gap-2 leading-none transition-transform duration-150 active:scale-95 sm:gap-2.5 ${className}`}>
+      {brand.logo && (
+        <img
+          src={brand.logo.src}
+          alt=""
+          width={brand.logo.width}
+          height={brand.logo.height}
+          className="h-7 w-auto shrink-0 sm:h-9"
+        />
       )}
+      <span className="font-display text-lg font-medium tracking-[0.04em] text-blue sm:text-[1.45rem]">{brand.name}</span>
     </Link>
   )
 }

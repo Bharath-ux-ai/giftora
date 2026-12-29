@@ -87,3 +87,5 @@ export async function adjustStock(variantId, change) {
 
 export const saveContact = async (contact) => writeDemo({ contact })
 export const saveDeliverySettings = async (deliverySettings) => writeDemo({ deliverySettings })
+export const savePromoOffer = async (promoOffer) => writeDemo({ promoOffer })
+export const cleanupOldRecords = async () => ({ contactsRemoved: 0, webhooksRemoved: 0, emptyCartsRemoved: 0 })

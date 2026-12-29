@@ -15,7 +15,7 @@ export const rules = {
   state: (v) => (store.deliveryStates.includes(v) ? '' : 'Choose a state we deliver to'),
   pin: (v) => {
     if (!/^[1-9]\d{5}$/.test(v.trim())) return 'Enter a 6-digit PIN code'
-    return store.pinPrefixes.includes(v.trim().slice(0, 2)) ? '' : 'This PIN code is outside Tamil Nadu, where we deliver'
+    return store.pinPrefixes.includes(v.trim().slice(0, 2)) ? '' : 'This PIN code is outside Karnataka & Tamil Nadu, where we deliver'
   },
   message: (v) => (v.trim().length < 10 ? 'Tell us a little more, at least 10 characters' : ''),
   orderNumber: (v) => (v.trim().length < 4 ? 'Enter the order number from your confirmation' : ''),

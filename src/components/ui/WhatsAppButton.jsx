@@ -40,8 +40,8 @@ export default function WhatsAppButton() {
 
   const productName = slugLabel(pathname)
   const message = productName
-    ? `Hi Giftora, I have a question about the "${productName}" gift hamper.`
-    : 'Hi Giftora, I have a question about a gift hamper.'
+    ? `Hi Wrapbloom, I have a question about the "${productName}" gift hamper.`
+    : 'Hi Wrapbloom, I have a question about a gift hamper.'
   const href = buildWhatsAppUrl(phone, message)
   if (!href) return null
 
@@ -51,7 +51,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
-      title="Chat with Giftora on WhatsApp"
+      title="Chat with Wrapbloom on WhatsApp"
       className="fixed right-4 bottom-4 z-40 grid size-13 place-items-center rounded-full bg-[#18864b] text-white shadow-[0_14px_28px_-10px_rgb(22_29_63/0.45)] transition-transform hover:scale-105 hover:bg-[#147240] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue sm:right-6 sm:bottom-6 sm:size-14"
     >
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

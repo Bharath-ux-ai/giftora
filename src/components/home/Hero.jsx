@@ -27,7 +27,7 @@ export default function Hero() {
         <div className="on-dark flex flex-col justify-center px-5 py-14 sm:px-8 lg:min-h-[38rem] lg:py-16 lg:pr-12 lg:pl-14 min-[90rem]:pl-[max(3.5rem,calc((100vw-90rem)/2+3.5rem))]">
           <h1 className="max-w-[9em] text-hero">{brand.tagline.split(' ').map((word, i) => <Fragment key={i}><span className="whitespace-nowrap">{word}</span>{' '}</Fragment>)}</h1>
           <p className="mt-6 max-w-md text-lg text-white/85">
-            Gift hampers for birthdays, anniversaries and teams, sent with a note in your own words.
+            Gift hampers for birthdays, anniversaries and teams, crafted in Bellari and sent with a note in your own words.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Button to="/shop" variant="satin">Shop all gifts</Button>

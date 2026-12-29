@@ -46,7 +46,7 @@ async function sendBrevoEmail({
       'api-key': apiKey,
     },
     body: JSON.stringify({
-      sender: { name: 'GIFTORA', email: fromEmail },
+      sender: { name: 'Wrapbloom', email: fromEmail },
       to: [{ email: toEmail, name: toName || toEmail }],
       subject,
       htmlContent,
@@ -78,8 +78,8 @@ function buildOrderEmailHtml(
     .map(
       (i) =>
         `<tr>
-          <td style="padding:8px 0;border-bottom:1px solid #e6e1ef;">${escapeHtml(i.product_name)}${i.variant_name !== 'Standard' ? ` (${escapeHtml(i.variant_name)})` : ''}${i.personalization ? `<br/><span style="color:#535c7d;font-size:12px;">Personalization: &ldquo;${escapeHtml(i.personalization)}&rdquo;</span>` : ''} &times; ${i.quantity}</td>
-          <td style="padding:8px 0;border-bottom:1px solid #e6e1ef;text-align:right;">${escapeHtml(formatInr(i.line_total_paise))}</td>
+          <td style="padding:8px 0;border-bottom:1px solid #e6dce1;">${escapeHtml(i.product_name)}${i.variant_name !== 'Standard' ? ` (${escapeHtml(i.variant_name)})` : ''}${i.personalization ? `<br/><span style="color:#6c5f66;font-size:12px;">Personalization: &ldquo;${escapeHtml(i.personalization)}&rdquo;</span>` : ''} &times; ${i.quantity}</td>
+          <td style="padding:8px 0;border-bottom:1px solid #e6dce1;text-align:right;">${escapeHtml(formatInr(i.line_total_paise))}</td>
         </tr>`,
     )
     .join('')
@@ -90,23 +90,23 @@ function buildOrderEmailHtml(
 
   return `<!doctype html>
 <html>
-  <body style="margin:0;padding:24px;background:#f7f4fb;font-family:Georgia,serif;color:#121936;">
-    <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e3daee;padding:28px;">
-      <p style="margin:0;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#2b56c9;">GIFTORA · COIMBATORE</p>
+  <body style="margin:0;padding:24px;background:#f8f4f2;font-family:Georgia,serif;color:#2a0e31;">
+    <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e6dce1;padding:28px;">
+      <p style="margin:0;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#7e1489;">WRAPBLOOM · BELLARI</p>
       <h1 style="margin:10px 0 6px;font-size:24px;font-weight:normal;">${isAdmin ? `New COD order ${escapeHtml(order.orderNumber)}` : `Thank you, ${escapeHtml(payload.customer.name)}`}</h1>
-      <p style="margin:0 0 20px;color:#535c7d;font-family:system-ui,sans-serif;font-size:14px;">
+      <p style="margin:0 0 20px;color:#6c5f66;font-family:system-ui,sans-serif;font-size:14px;">
         ${isAdmin ? 'A new Cash on Delivery order has been placed.' : `Your order <strong>${escapeHtml(order.orderNumber)}</strong> is confirmed for Cash on Delivery.`}
       </p>
       <table style="width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:14px;">
         ${itemsHtml}
-        <tr><td style="padding:8px 0;color:#535c7d;">Subtotal</td><td style="padding:8px 0;text-align:right;">${escapeHtml(formatInr(order.subtotalPaise))}</td></tr>
-        <tr><td style="padding:8px 0;color:#535c7d;">Delivery</td><td style="padding:8px 0;text-align:right;">${order.deliveryFeePaise ? escapeHtml(formatInr(order.deliveryFeePaise)) : 'Free'}</td></tr>
-        ${order.codFeePaise ? `<tr><td style="padding:8px 0;color:#535c7d;">Cash on delivery fee</td><td style="padding:8px 0;text-align:right;">${escapeHtml(formatInr(order.codFeePaise))}</td></tr>` : ''}
-        <tr><td style="padding:12px 0 0;border-top:1px solid #121936;font-weight:600;">Amount payable on delivery</td><td style="padding:12px 0 0;border-top:1px solid #121936;text-align:right;font-weight:600;">${escapeHtml(formatInr(order.totalPaise))}</td></tr>
+        <tr><td style="padding:8px 0;color:#6c5f66;">Subtotal</td><td style="padding:8px 0;text-align:right;">${escapeHtml(formatInr(order.subtotalPaise))}</td></tr>
+        <tr><td style="padding:8px 0;color:#6c5f66;">Delivery</td><td style="padding:8px 0;text-align:right;">${order.deliveryFeePaise ? escapeHtml(formatInr(order.deliveryFeePaise)) : 'Free'}</td></tr>
+        ${order.codFeePaise ? `<tr><td style="padding:8px 0;color:#6c5f66;">Cash on delivery fee</td><td style="padding:8px 0;text-align:right;">${escapeHtml(formatInr(order.codFeePaise))}</td></tr>` : ''}
+        <tr><td style="padding:12px 0 0;border-top:1px solid #2a0e31;font-weight:600;">Amount payable on delivery</td><td style="padding:12px 0 0;border-top:1px solid #2a0e31;text-align:right;font-weight:600;">${escapeHtml(formatInr(order.totalPaise))}</td></tr>
       </table>
-      <div style="margin-top:24px;padding-top:16px;border-top:1px solid #e3daee;font-family:system-ui,sans-serif;font-size:14px;">
+      <div style="margin-top:24px;padding-top:16px;border-top:1px solid #e6dce1;font-family:system-ui,sans-serif;font-size:14px;">
         <p style="margin:0 0 6px;font-weight:600;">Delivery address</p>
-        <p style="margin:0;color:#535c7d;">
+        <p style="margin:0;color:#6c5f66;">
           ${escapeHtml(payload.customer.name)}<br/>
           ${escapeHtml(a.line1)}${a.line2 ? `<br/>${escapeHtml(a.line2)}` : ''}<br/>
           ${escapeHtml(a.city)}, ${escapeHtml(a.state)} — ${escapeHtml(a.pinCode)}<br/>
@@ -152,6 +152,10 @@ Deno.serve(async (req: Request) => {
     }
   }
 
+  if (!userId) {
+    return json({ error: 'Please sign in before placing an order.' }, 401)
+  }
+
   const { data: order, error } = await supabaseAdmin.rpc('create_cod_order', {
     p_user_id: userId,
     p_payload: body,
@@ -166,20 +170,24 @@ Deno.serve(async (req: Request) => {
   const emailApiKey = Deno.env.get('EMAIL_API_KEY')?.trim()
   const emailFrom = Deno.env.get('EMAIL_FROM')?.trim()
   const adminEmail = Deno.env.get('ADMIN_NOTIFY_EMAIL')?.trim()
+  const sheetUrl = Deno.env.get('GOOGLE_SHEET_WEBHOOK_URL')?.trim()
+  const sheetSecret = Deno.env.get('GOOGLE_SHEET_SECRET')?.trim()
+
+  const payload = body as {
+    customer: { name: string; mobile: string; email: string }
+    shippingAddress: { line1: string; line2?: string; city: string; state: string; pinCode: string }
+    giftNote?: { to?: string; from?: string; message?: string }
+    instructions?: string
+  }
 
   if (order?.created && emailApiKey && emailFrom) {
     try {
-      const payload = body as {
-        customer: { name: string; mobile: string; email: string }
-        shippingAddress: { line1: string; line2?: string; city: string; state: string; pinCode: string }
-        giftNote?: { to?: string; from?: string; message?: string }
-      }
       await sendBrevoEmail({
         apiKey: emailApiKey,
         fromEmail: emailFrom,
         toEmail: payload.customer.email,
         toName: payload.customer.name,
-        subject: `Order ${order.orderNumber} confirmed (Cash on Delivery) — GIFTORA`,
+        subject: `Order ${order.orderNumber} confirmed (Cash on Delivery) — Wrapbloom`,
         htmlContent: buildOrderEmailHtml(order, payload, false),
       })
       if (adminEmail && adminEmail.toLowerCase() !== payload.customer.email.toLowerCase()) {
@@ -187,7 +195,7 @@ Deno.serve(async (req: Request) => {
           apiKey: emailApiKey,
           fromEmail: emailFrom,
           toEmail: adminEmail,
-          toName: 'GIFTORA Admin',
+          toName: 'Wrapbloom Admin',
           subject: `New COD Order ${order.orderNumber} — ${formatInr(order.totalPaise)}`,
           htmlContent: buildOrderEmailHtml(order, payload, true),
         })
@@ -196,6 +204,47 @@ Deno.serve(async (req: Request) => {
     } catch (err) {
       emailError = err instanceof Error ? err.message : 'Email notification failed'
       console.error('Brevo email error:', emailError)
+    }
+  }
+
+  if (order?.created && sheetUrl) {
+    try {
+      const noteText = [
+        payload.giftNote?.to ? `To: ${payload.giftNote.to}` : '',
+        payload.giftNote?.message ?? '',
+        payload.giftNote?.from ? `From: ${payload.giftNote.from}` : '',
+      ].filter(Boolean).join(' | ')
+      await fetch(sheetUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'order',
+          secret: sheetSecret ?? '',
+          createdAt: order.createdAt,
+          orderNumber: order.orderNumber,
+          customerName: payload.customer.name,
+          customerPhone: payload.customer.mobile,
+          customerEmail: payload.customer.email,
+          addressLine: [payload.shippingAddress.line1, payload.shippingAddress.line2].filter(Boolean).join(', '),
+          city: payload.shippingAddress.city,
+          state: payload.shippingAddress.state,
+          pinCode: payload.shippingAddress.pinCode,
+          items: (order.items ?? []).map((i: { product_name: string; variant_name: string; personalization?: string; quantity: number }) => ({
+            productName: i.product_name,
+            variantName: i.variant_name,
+            personalization: i.personalization ?? '',
+            quantity: i.quantity,
+          })),
+          giftNote: noteText,
+          instructions: payload.instructions ?? '',
+          totalRupees: Math.round((order.totalPaise ?? 0) / 100),
+          paymentLabel: 'Cash on Delivery (Unpaid)',
+          status: order.status ?? 'pending',
+        }),
+        signal: AbortSignal.timeout(3500),
+      })
+    } catch (err) {
+      console.error('Google Sheet sync error:', err instanceof Error ? err.message : err)
     }
   }
 

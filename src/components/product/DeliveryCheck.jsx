@@ -20,7 +20,7 @@ export default function DeliveryCheck() {
           inputMode="numeric"
           autoComplete="postal-code"
           maxLength={6}
-          placeholder="641001"
+          placeholder="583101"
           value={pin}
           aria-describedby="delivery-result"
           onChange={(e) => {

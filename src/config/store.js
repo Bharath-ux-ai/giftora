@@ -11,19 +11,18 @@ export const store = {
   maxPerLine: 10,
   noteMaxLength: 220,
 
-  deliveryStates: ['Tamil Nadu'],
-  // First two digits of PIN codes in the Tamil Nadu postal circle.
-  // The server verifies the full delivery and COD rules at checkout.
-  pinPrefixes: ['60', '61', '62', '63', '64'],
+  deliveryStates: ['Karnataka', 'Tamil Nadu'],
+  // First two digits of PIN codes across Karnataka (56-59) and Tamil Nadu (60-64).
+  pinPrefixes: ['56', '57', '58', '59', '60', '61', '62', '63', '64'],
 
   contact: {
     email: null,
     phone: '9345364017',
     whatsapp: '9345364017',
-    address: 'Coimbatore, Tamil Nadu',
+    address: 'Aishwarya Nilaya, Gandhi Nagar Housing Board,\nKHB Colony, LIG 282, Near Water Boost Moak Road,\nBellari - 583101, Karnataka',
     hours: 'Mon–Sat, 10:00 AM – 7:00 PM IST',
   },
-  legal: { businessName: null, gstin: null },
+  legal: { businessName: 'Wrapbloom', gstin: null },
   social: { instagram: null, facebook: null },
 
   features: {

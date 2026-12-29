@@ -15,9 +15,17 @@ export default function Footer() {
     <footer className="on-dark bg-charcoal text-white">
       <div className="page grid gap-12 py-16 sm:grid-cols-3 lg:grid-cols-[1.7fr_1fr_1fr_1fr] lg:py-20">
         <div className="sm:col-span-3 lg:col-span-1">
-          <p className="font-display text-3xl tracking-[0.12em]">{brand.name}</p>
+          <div className="flex items-center gap-3">
+            {brand.logo && (
+              <img src={brand.logo.src} alt="" width={brand.logo.width} height={brand.logo.height} className="h-9 w-auto shrink-0" />
+            )}
+            <p className="font-display text-3xl tracking-[0.06em]">{brand.name}</p>
+          </div>
           <p className="mt-4 max-w-xs text-white/85">
-            Gift hampers for birthdays, milestones and teams across Coimbatore and Tamil Nadu.
+            {brand.tagline}. Gift hampers wrapped by hand in Bellari and delivered across Karnataka and Tamil Nadu.
+          </p>
+          <p className="mt-3 max-w-xs text-sm whitespace-pre-line text-white/75">
+            {store.contact.address}
           </p>
           {social.length > 0 && (
             <p className="mt-6 flex gap-5">{social.map(([name, url]) => <a key={name} href={url} rel="noreferrer" className="link capitalize">{name}</a>)}</p>
@@ -39,8 +47,15 @@ export default function Footer() {
         ))}
       </div>
       <div className="page flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-white/20 py-6 text-sm text-white/80">
-        <p>© {new Date().getFullYear()} {store.legal.businessName ?? brand.name}, Coimbatore, Tamil Nadu</p>
-        <p>WhatsApp: <a href={`https://wa.me/91${store.contact.whatsapp}`} target="_blank" rel="noreferrer" className="underline decoration-satin/60 underline-offset-4 hover:text-white">+91 93453 64017</a></p>
+        <p>© {new Date().getFullYear()} {store.legal.businessName ?? brand.name}, Bellari, Karnataka</p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+          <a href={`https://wa.me/91${store.contact.whatsapp}`} target="_blank" rel="noreferrer" className="underline decoration-satin/60 underline-offset-4 hover:text-white">
+            WhatsApp: +91 93453 64017
+          </a>
+          <Link to="/admin" className="inline-block py-1 transition-colors hover:text-white hover:underline hover:decoration-satin hover:underline-offset-4">
+            Admin portal
+          </Link>
+        </div>
       </div>
     </footer>
   )

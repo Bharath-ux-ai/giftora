@@ -105,7 +105,7 @@ function CheckoutForm({ initial, savedAddresses, settings, lines, subtotal, note
       return
     }
     if (!totals.deliveryEligible) {
-      setSubmitError('We deliver only in Tamil Nadu for now.')
+      setSubmitError('We deliver only in Karnataka and Tamil Nadu for now.')
       return
     }
     if (payment !== 'cod') {
@@ -224,7 +224,7 @@ function CheckoutForm({ initial, savedAddresses, settings, lines, subtotal, note
           />
           {outOfDeliveryArea && (
             <p role="alert" className="mt-3 text-sm text-danger">
-              We deliver only in Tamil Nadu for now.
+              We deliver only in Karnataka and Tamil Nadu for now.
             </p>
           )}
           {!outOfDeliveryArea && settings.codEnabled && !totals.codEligible && (
@@ -271,7 +271,7 @@ function CheckoutForm({ initial, savedAddresses, settings, lines, subtotal, note
           {!store.features.checkout
             ? 'Check my details'
             : outOfDeliveryArea
-              ? 'Outside Tamil Nadu delivery area'
+              ? 'Outside Karnataka & Tamil Nadu delivery area'
               : payment !== 'cod' && !store.features.onlinePayments
                 ? 'Coming soon · Select COD'
                 : busy
@@ -289,7 +289,7 @@ function CheckoutForm({ initial, savedAddresses, settings, lines, subtotal, note
 
 export default function Checkout() {
   useSeo({ title: 'Checkout', noindex: true })
-  const { user, profile } = useAuth()
+  const { configured, loading: authLoading, user, profile } = useAuth()
   const { note, setNote, clear } = useCart()
   const { status, retry, lines, subtotal, hasProblem } = useCartDetails()
   const settingsState = useAsync(getDeliverySettings, 'checkout-delivery-settings', peekDeliverySettings())
@@ -322,6 +322,26 @@ export default function Checkout() {
 
   if (confirmed) {
     return <OrderConfirmed order={confirmed.order} email={confirmed.email} />
+  }
+
+  if (configured && authLoading) {
+    return <div role="status" className="page animate-pulse py-20"><span className="sr-only">Checking sign in</span><div className="h-96 bg-line" /></div>
+  }
+  if (configured && !user) {
+    return (
+      <StateMessage
+        as="h1"
+        title="Sign in to complete your order"
+        action={
+          <div className="flex flex-wrap justify-center gap-4">
+            <Button to="/login" state={{ from: '/checkout' }}>Sign in</Button>
+            <Button to="/register" state={{ from: '/checkout' }} variant="outline">Create account</Button>
+          </div>
+        }
+      >
+        Please sign in or create a free account before purchasing. Your cart and gift note stay saved.
+      </StateMessage>
+    )
   }
 
   if (status === 'error') return <LoadError onRetry={retry} />

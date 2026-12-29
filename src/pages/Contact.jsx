@@ -15,7 +15,7 @@ const labels = { email: 'Email', phone: 'Phone', whatsapp: 'WhatsApp', address: 
 
 function ContactValue({ name, value }) {
   if (name === 'whatsapp') {
-    const href = buildWhatsAppUrl(value, 'Hi Giftora, I have a question about a gift hamper.')
+    const href = buildWhatsAppUrl(value, 'Hi Wrapbloom, I have a question about a gift hamper.')
     return <a href={href} target="_blank" rel="noreferrer" className="link">+91 {value.replace(/^91/, '')} · Chat on WhatsApp</a>
   }
   if (name === 'phone') {
@@ -46,7 +46,7 @@ function ContactDetails() {
 }
 
 export default function Contact() {
-  useSeo({ title: 'Contact us', description: 'Questions about a gift hamper, a corporate order or a delivery in Tamil Nadu.' })
+  useSeo({ title: 'Contact us', description: 'Questions about a gift hamper, a corporate order or a delivery in Karnataka & Tamil Nadu.' })
   const [busy, setBusy] = useState(false)
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
@@ -85,7 +85,7 @@ export default function Contact() {
           <Button type="submit" disabled={busy} className="sm:justify-self-start">{busy ? 'Sending...' : 'Send message'}</Button>
           <div role="status" className="sm:col-span-2">
             {error && <Notice role="alert" title="Message not sent">{error}</Notice>}
-            {sent && <Notice title="Message received">Thank you — we’ve saved your message and our Coimbatore team will reply shortly.</Notice>}
+            {sent && <Notice title="Message received">Thank you — we’ve saved your message and our Bellari team will reply shortly.</Notice>}
           </div>
         </form>
         <ContactDetails />

@@ -13,12 +13,13 @@ describe('Phase 4 checkout pricing & COD rules', () => {
     expect(normalizePrefixes('64, 60 , 64, bad, 641')).toEqual(['64', '60', '641'])
   })
 
-  it('checks Tamil Nadu delivery PINs and COD eligibility', () => {
-    expect(isValidPinShape('641001')).toBe(true)
+  it('checks Karnataka & Tamil Nadu delivery PINs and COD eligibility', () => {
+    expect(isValidPinShape('583101')).toBe(true)
     expect(isValidPinShape('041001')).toBe(false)
+    expect(isDeliveryPinAllowed('583101', DEFAULT_DELIVERY_SETTINGS)).toBe(true)
     expect(isDeliveryPinAllowed('641001', DEFAULT_DELIVERY_SETTINGS)).toBe(true)
-    expect(isDeliveryPinAllowed('560001', DEFAULT_DELIVERY_SETTINGS)).toBe(false)
-    expect(isCodAllowed('641001', DEFAULT_DELIVERY_SETTINGS)).toBe(true)
+    expect(isDeliveryPinAllowed('110001', DEFAULT_DELIVERY_SETTINGS)).toBe(false)
+    expect(isCodAllowed('583101', DEFAULT_DELIVERY_SETTINGS)).toBe(true)
     expect(isCodAllowed('600001', DEFAULT_DELIVERY_SETTINGS)).toBe(false)
   })
 

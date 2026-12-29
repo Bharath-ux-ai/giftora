@@ -31,7 +31,7 @@ export default function Header() {
     <header className="sticky top-0 z-30 border-b border-line bg-paper lg:bg-paper/95 lg:backdrop-blur-md">
       <div className="on-dark bg-charcoal text-xs text-white sm:text-sm">
         <div className="page flex flex-wrap items-center justify-center gap-x-6 gap-y-1 py-2 md:justify-between">
-          <p className="text-center">Gift hampers for Coimbatore &amp; Tamil Nadu · Cash on Delivery available</p>
+          <p className="text-center">Curated With Love in Bellari · Delivering across Karnataka &amp; Tamil Nadu</p>
           <div className="hidden items-center gap-5 text-white/85 md:flex">
             <Link to="/track-order" className="transition-colors hover:text-white hover:underline hover:decoration-satin hover:underline-offset-4">Track order</Link>
             <Link to="/account/orders" className="transition-colors hover:text-white hover:underline hover:decoration-satin hover:underline-offset-4">My orders</Link>

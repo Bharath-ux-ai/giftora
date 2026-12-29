@@ -7,7 +7,7 @@ import { useSeo } from '../hooks/useSeo.js'
 import NotFound from './NotFound.jsx'
 
 function CategoryPage({ category }) {
-  useSeo({ title: category.name, description: `${category.intro} For customers in Coimbatore and across Tamil Nadu.` })
+  useSeo({ title: category.name, description: `${category.intro} For customers in Bellari, Karnataka and Tamil Nadu.` })
   return (
     <>
       <PageHeader title={category.name} above={<Breadcrumbs trail={[{ label: 'Home', to: '/' }, { label: 'Shop all', to: '/shop' }, { label: category.name }]} />}>

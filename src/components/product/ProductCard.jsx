@@ -54,11 +54,11 @@ export default function ProductCard({ product, as: Heading = 'h3' }) {
       <Price variant={cheapest} prefix={varies ? 'From' : undefined} className="mt-1" />
       <div className="relative z-10 mt-auto pt-3">
         {canAdd ? (
-          <button type="button" onClick={quickAdd} aria-label={`Add ${product.name} to cart`} className="min-h-11 w-full rounded-xl border border-[#c5c7d6] px-4 text-[0.9375rem] font-semibold text-blue transition-colors hover:border-blue hover:bg-blue hover:text-white">
+          <button type="button" onClick={quickAdd} aria-label={`Add ${product.name} to cart`} className="min-h-11 w-full rounded-xl border border-[#d5c8ce] px-4 text-[0.9375rem] font-semibold text-blue transition-colors hover:border-blue hover:bg-blue hover:text-white">
             Add to cart
           </button>
         ) : (
-          <Link to={`/product/${product.slug}`} aria-label={`${choose && available ? (hasPersonalization && product.variants.length === 1 ? 'Personalize' : 'Choose an option for') : 'View'} ${product.name}`} className="flex items-center justify-center text-center min-h-11 w-full rounded-xl border border-[#c5c7d6] px-4 text-[0.9375rem] font-semibold text-blue transition-colors hover:border-blue hover:bg-blue hover:text-white">
+          <Link to={`/product/${product.slug}`} aria-label={`${choose && available ? (hasPersonalization && product.variants.length === 1 ? 'Personalize' : 'Choose an option for') : 'View'} ${product.name}`} className="flex items-center justify-center text-center min-h-11 w-full rounded-xl border border-[#d5c8ce] px-4 text-[0.9375rem] font-semibold text-blue transition-colors hover:border-blue hover:bg-blue hover:text-white">
             {choose && available ? (hasPersonalization && product.variants.length === 1 ? 'Personalize' : 'Choose option') : 'View gift'}
           </Link>
         )}

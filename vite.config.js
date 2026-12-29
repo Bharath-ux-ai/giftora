@@ -144,17 +144,17 @@ function seoFiles(siteUrl, allowIndexing, supabaseUrl, anonKey) {
       }
 
       const pages = [
-        { path: '/shop', title: 'Shop all gift hampers', description: 'Browse birthday, anniversary, chocolate, self-care, corporate and personalized gift hampers for delivery in Tamil Nadu.' },
-        { path: '/contact', title: 'Contact us', description: 'Questions about a gift hamper, a corporate order or a delivery in Tamil Nadu.' },
-        { path: '/faq', title: 'FAQ', description: 'Answers about delivery in Tamil Nadu, gift notes, payment and returns.' },
-        { path: '/privacy', title: 'Privacy policy', description: 'How Giftora collects, uses and protects your personal information.' },
-        { path: '/terms', title: 'Terms and conditions', description: 'The terms that apply when you browse Giftora and place an order.' },
-        { path: '/shipping-returns', title: 'Shipping and returns policy', description: 'Tamil Nadu delivery coverage, timelines, Cash on Delivery, and return guidelines.' },
-        { path: '/track-order', title: 'Track an order', description: 'Check live delivery status for your Giftora gift hamper order.', noindex: true },
+        { path: '/shop', title: 'Shop all gift hampers', description: 'Browse birthday, anniversary, chocolate, self-care, corporate and personalized gift hampers curated in Bellari for Karnataka & Tamil Nadu.' },
+        { path: '/contact', title: 'Contact us', description: 'Questions about a gift hamper, a corporate order or a delivery in Karnataka & Tamil Nadu.' },
+        { path: '/faq', title: 'FAQ', description: 'Answers about delivery in Karnataka & Tamil Nadu, gift notes, payment and returns.' },
+        { path: '/privacy', title: 'Privacy policy', description: 'How Wrapbloom collects, uses and protects your personal information.' },
+        { path: '/terms', title: 'Terms and conditions', description: 'The terms that apply when you browse Wrapbloom and place an order.' },
+        { path: '/shipping-returns', title: 'Shipping and returns policy', description: 'Karnataka & Tamil Nadu delivery coverage, timelines, Cash on Delivery, and return guidelines.' },
+        { path: '/track-order', title: 'Track an order', description: 'Check live delivery status for your Wrapbloom gift hamper order.', noindex: true },
         ...categories.map((c) => ({
           path: `/category/${c.slug}`,
           title: c.name,
-          description: `${c.intro} For customers in Coimbatore and across Tamil Nadu.`,
+          description: `${c.intro} For customers in Bellari, Karnataka and Tamil Nadu.`,
           image: `/images/site/${c.image}-1280.webp`,
         })),
         ...activeProducts.map((p) => ({
@@ -180,17 +180,18 @@ function seoFiles(siteUrl, allowIndexing, supabaseUrl, anonKey) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>Page not found | ${escapeAttr(brand.name)}</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <style>
-      body{margin:0;background:#fff;color:#161D3F;font-family:system-ui,-apple-system,sans-serif;display:grid;min-height:100dvh;place-items:center;padding:24px}
+      body{margin:0;background:#F8F4F2;color:#2A0E31;font-family:system-ui,-apple-system,sans-serif;display:grid;min-height:100dvh;place-items:center;padding:24px}
       main{max-width:34rem;width:100%;text-align:center}
-      .brand{letter-spacing:.14em;color:#1D2F7C;font-size:1.25rem;text-decoration:none;font-weight:600}
+      .brand{letter-spacing:.08em;color:#7E1489;font-size:1.35rem;text-decoration:none;font-weight:600}
       h1{font-family:Georgia,serif;font-weight:400;font-size:2.2rem;margin:20px 0 10px}
-      p{color:#5B617F;line-height:1.6;margin:0 0 24px}
+      p{color:#6C5F66;line-height:1.6;margin:0 0 24px}
       form{display:flex;gap:8px;margin-bottom:20px}
-      input{flex:1;padding:12px 14px;border:1px solid #8f93ad;border-radius:8px;font-size:1rem}
-      button,.btn{background:#1D2F7C;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
-      .btn-out{background:transparent;color:#1D2F7C;border:1px solid #c5c7d6}
+      input{flex:1;padding:12px 14px;border:1px solid #9e8f97;border-radius:8px;font-size:1rem;background:#fff}
+      button,.btn{background:#7E1489;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+      .btn-out{background:transparent;color:#7E1489;border:1px solid #d5c8ce}
     </style>
   </head>
   <body>

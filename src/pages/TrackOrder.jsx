@@ -42,7 +42,7 @@ export default function TrackOrder() {
       <PageHeader title="Track an order">Use the order number and the mobile number given at checkout.</PageHeader>
       <div className="page pt-10">
         <form ref={formRef} noValidate onSubmit={submit} className="panel mx-auto max-w-xl space-y-5 p-6 sm:p-8">
-          <Field label="Order number" placeholder="GFT-1001" autoComplete="off" {...field('order')} />
+          <Field label="Order number" placeholder="WB-1001" autoComplete="off" {...field('order')} />
           <Field label="Mobile number" type="tel" inputMode="tel" autoComplete="tel-national" {...field('mobile')} />
           <Button type="submit" disabled={busy} className="w-full">{busy ? 'Checking...' : 'Track order'}</Button>
 
