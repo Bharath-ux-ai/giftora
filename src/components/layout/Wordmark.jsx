@@ -14,7 +14,7 @@ export default function Wordmark({ className = '' }) {
           className="h-7 w-auto shrink-0 sm:h-9"
         />
       )}
-      <span className="font-display text-lg font-medium tracking-[0.04em] text-blue sm:text-[1.45rem]">{brand.name}</span>
+      <span className="font-display text-lg font-semibold tracking-[-0.01em] text-blue sm:text-[1.45rem]">{brand.name}</span>
     </Link>
   )
 }

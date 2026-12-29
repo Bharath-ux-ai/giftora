@@ -17,18 +17,18 @@
   --color-sky: var(--brand-sky);
   --color-danger: #b3203a;
 
-  /* Marcellus follows letters cut in stone, like an engraved plate on a box. It has one weight. */
-  --font-display: 'Marcellus', 'Hanken Grotesk Variable', serif;
-  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  /* Wrapbloom Brand Guidelines: Poppins across display headlines (Medium–Bold) and body interface (Light–Regular). */
+  --font-display: 'Poppins', Arial, sans-serif;
+  --font-sans: 'Poppins', Arial, sans-serif;
   --font-hand: 'La Belle Aurore', cursive;
-  --font-tamil: 'Arima Variable', 'Nirmala UI', sans-serif;
+  --font-tamil: 'Arima Variable', 'Poppins', 'Nirmala UI', sans-serif;
 
   --text-hero: clamp(2.6rem, 1.7rem + 3.1vw, 4.6rem);
-  --text-hero--line-height: 1.08;
+  --text-hero--line-height: 1.15;
   --text-title: clamp(1.8rem, 1.45rem + 1.3vw, 2.6rem);
-  --text-title--line-height: 1.18;
+  --text-title--line-height: 1.2;
   --text-heading: clamp(1.35rem, 1.25rem + 0.45vw, 1.6rem);
-  --text-heading--line-height: 1.25;
+  --text-heading--line-height: 1.2;
 
   --radius-md: 2px;
   --radius-lg: 3px;
@@ -51,12 +51,12 @@
     touch-action: manipulation;
   }
   body {
-    @apply bg-ivory font-sans text-base leading-relaxed text-charcoal antialiased;
+    @apply bg-ivory font-sans text-base leading-[1.5] text-charcoal antialiased;
   }
   h1,
   h2,
   h3 {
-    @apply font-display font-normal tracking-[-0.01em] text-balance;
+    @apply font-display font-semibold tracking-[-0.01em] text-balance;
   }
   button,
   select,

@@ -177,7 +177,7 @@ export function SideOfferCard({ offer, activeIndex, onIndexChange, onClose, prev
 
       <div className="p-4 sm:p-5">
         <div key={`copy-${slide.id}-${safeIndex}`} className="promo-slide-in">
-          <p className="font-display text-xl leading-snug sm:text-[1.4rem]">{slide.title}</p>
+          <p className="font-display text-xl font-semibold leading-snug sm:text-[1.4rem]">{slide.title}</p>
           {slide.description && <p className={`mt-1.5 line-clamp-2 text-xs leading-relaxed sm:text-sm ${palette.muted}`}>{slide.description}</p>}
         </div>
 
