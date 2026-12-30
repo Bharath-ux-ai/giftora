@@ -58,7 +58,7 @@ export function SideOfferCard({ offer, activeIndex, onIndexChange, onClose, prev
     const nextSlide = slides[(safeIndex + 1) % slides.length]
     if (!nextSlide?.image) return undefined
     const img = new Image()
-    img.src = imageUrl(nextSlide.image, 960)
+    img.src = imageUrl(nextSlide.image, 480)
     return undefined
   }, [preview, safeIndex, slides])
 
@@ -109,10 +109,10 @@ export function SideOfferCard({ offer, activeIndex, onIndexChange, onClose, prev
           <Picture
             name={slide.image}
             alt={slide.title}
-            widths={[480, 960]}
-            sizes="440px"
+            widths={[480]}
+            sizes="(max-width: 640px) 340px, 440px"
             ratio={[16, 10]}
-            priority={!preview}
+            eager
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
           />
         </div>
@@ -223,9 +223,12 @@ export default function SideOfferBanner() {
   const [ready, setReady] = useState(() => peekPromoOffer() !== undefined)
   const [minimized, setMinimized] = useState(() => {
     try {
-      return sessionStorage.getItem(DISMISS_KEY) === '1'
+      const saved = sessionStorage.getItem(DISMISS_KEY)
+      if (saved === '1') return true
+      if (saved === '0') return false
+      return typeof window !== 'undefined' && window.innerWidth < 640
     } catch {
-      return false
+      return typeof window !== 'undefined' && window.innerWidth < 640
     }
   })
 
@@ -263,7 +266,7 @@ export default function SideOfferBanner() {
   const expand = () => {
     setMinimized(false)
     try {
-      sessionStorage.removeItem(DISMISS_KEY)
+      sessionStorage.setItem(DISMISS_KEY, '0')
     } catch {
       /* ignore storage errors */
     }

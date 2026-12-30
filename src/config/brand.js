@@ -16,8 +16,8 @@ export const brand = {
   logo: {
     src: '/logo-wb.webp',
     alt: 'Wrapbloom monogram',
-    width: 256,
-    height: 194,
+    width: 130,
+    height: 98,
   },
 
   /** Palette tokens from the Wrapbloom Brand Guidelines (Pearl, Orchid, Taupe, Peony, Blush Silk, Champagne Gold, Ink Plum). */

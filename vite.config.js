@@ -42,8 +42,8 @@ function brandHtml(siteUrl, supabaseUrl) {
   const tags = [{ tag: 'style', children: `:root{${vars}}`, injectTo: 'head-prepend' }]
   if (supabaseOrigin) {
     tags.push(
-      { tag: 'link', attrs: { rel: 'preconnect', href: supabaseOrigin, crossorigin: '' }, injectTo: 'head' },
-      { tag: 'link', attrs: { rel: 'dns-prefetch', href: supabaseOrigin }, injectTo: 'head' },
+      { tag: 'link', attrs: { rel: 'preconnect', href: supabaseOrigin, crossorigin: 'anonymous' }, injectTo: 'head-prepend' },
+      { tag: 'link', attrs: { rel: 'dns-prefetch', href: supabaseOrigin }, injectTo: 'head-prepend' },
     )
   }
   return {
