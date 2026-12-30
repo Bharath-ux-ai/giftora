@@ -137,6 +137,15 @@ export async function setProductActive(id, active) {
   invalidateCatalogCache()
 }
 
+export async function deleteProduct(id) {
+  const before = await getProduct(id)
+  const deleted = check(await supabase.from('products').delete().eq('id', id).select('id'))
+  if (!deleted.length) throw new Error('This product could not be deleted, or your account does not have admin access')
+  const uploadedPaths = (before?.images ?? []).map((i) => i.path).filter((p) => p.startsWith('uploads/'))
+  if (uploadedPaths.length) await supabase.storage.from(BUCKET).remove(uploadedPaths)
+  invalidateCatalogCache()
+}
+
 export async function adjustStock(variantId, change) {
   const result = check(await supabase.rpc('admin_adjust_stock', { p_variant_id: variantId, p_change: change }))
   invalidateCatalogCache()

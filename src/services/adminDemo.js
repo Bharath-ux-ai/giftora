@@ -78,6 +78,14 @@ export async function setProductActive(id, active) {
   saveOne({ ...product, active })
 }
 
+export async function deleteProduct(id) {
+  const demo = readDemo()
+  const products = { ...demo.products }
+  delete products[id]
+  const deletedProducts = [...new Set([...(demo.deletedProducts ?? []), id])]
+  writeDemo({ products, deletedProducts })
+}
+
 export async function adjustStock(variantId, change) {
   const product = (await loadDemoProducts()).find((p) => p.variants.some((v) => v.id === variantId))
   let stock = 0

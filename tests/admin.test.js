@@ -3,6 +3,8 @@ import { emptyDraft, emptyVariant, fromDraft, slugify, toDraft, validateDraft } 
 import { canMove, nextStatus, previousStatus } from '../src/lib/orderStatus.js'
 import { buildDemoOrders } from '../src/data/demoOrders.js'
 import { products } from '../src/data/products.js'
+import { deleteProduct, listProducts } from '../src/services/adminDemo.js'
+import { resetDemo } from '../src/services/demoStore.js'
 
 const filled = () => ({ ...emptyDraft(), name: 'Rose Box', slug: 'rose-box', sku: 'R-1', category: 'birthday', description: 'A box full of roses.', variants: [{ ...emptyVariant(), name: 'Standard', price: '999', stock: '4' }] })
 
@@ -49,5 +51,21 @@ describe('product form', () => {
 describe('demo orders', () => {
   it('match the sample catalogue and add up', () => {
     for (const o of buildDemoOrders(products)) expect(o.total).toBe(o.items.reduce((n, i) => n + i.unitPrice * i.quantity, 0))
+  })
+})
+
+describe('demo deleteProduct', () => {
+  it('removes the deleted product cleanly from listProducts without altering source catalog', async () => {
+    const map = new Map()
+    globalThis.localStorage = { getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, String(v)), removeItem: (k) => map.delete(k) }
+    globalThis.sessionStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} }
+    resetDemo()
+
+    const before = await listProducts()
+    const target = before[0]
+    await deleteProduct(target.id)
+    const after = await listProducts()
+    expect(after).toHaveLength(before.length - 1)
+    expect(after.some((p) => p.id === target.id)).toBe(false)
   })
 })

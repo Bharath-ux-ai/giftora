@@ -7,7 +7,7 @@ import { readStored } from '../lib/storage.js'
 const KEY = 'gift-store:demo-admin'
 const SESSION_KEY = 'gift-store:demo-admin-session'
 
-export const readDemo = () => ({ products: {}, orders: {}, contact: null, deliverySettings: null, promoOffer: null, adminAuth: null, ...readStored(KEY, {}) })
+export const readDemo = () => ({ products: {}, deletedProducts: [], orders: {}, contact: null, deliverySettings: null, promoOffer: null, adminAuth: null, ...readStored(KEY, {}) })
 
 export function writeDemo(change) {
   try {
@@ -28,7 +28,10 @@ export function resetDemo() {
 
 export async function loadDemoProducts() {
   const { products } = await import('../data/products.js')
-  const edited = readDemo().products
+  const demo = readDemo()
+  const edited = demo.products
+  const deleted = new Set(demo.deletedProducts ?? [])
   const ids = new Set(products.map((p) => p.id))
   return [...products.map((p) => edited[p.id] ?? p), ...Object.values(edited).filter((p) => !ids.has(p.id))]
+    .filter((p) => !deleted.has(p.id))
 }

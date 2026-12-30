@@ -4,13 +4,14 @@ import { AdminHeading, AsyncView } from '../../components/admin/AdminUi.jsx'
 import PhotoEditor from '../../components/admin/PhotoEditor.jsx'
 import Button from '../../components/ui/Button.jsx'
 import Field from '../../components/ui/Field.jsx'
+import Icon from '../../components/ui/Icon.jsx'
 import Notice from '../../components/ui/Notice.jsx'
 import { useToast } from '../../context/ToastContext.jsx'
 import { categories } from '../../data/categories.js'
 import { occasions } from '../../data/occasions.js'
 import { useAsync } from '../../hooks/useAsync.js'
 import { emptyDraft, emptyVariant, fromDraft, slugify, toDraft, validateDraft } from '../../lib/adminProduct.js'
-import { getProduct, saveProduct } from '../../services/admin.js'
+import { deleteProduct, getProduct, saveProduct } from '../../services/admin.js'
 
 const flags = [
   ['active', 'Show in the shop', 'Turn off to hide it without losing anything.'],
@@ -41,6 +42,8 @@ function ProductForm({ initial }) {
   const [draft, setDraft] = useState(initial)
   const [errors, setErrors] = useState({})
   const [busy, setBusy] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const [confirmDelete, setConfirmDelete] = useState(false)
   const [failure, setFailure] = useState('')
   const isNew = !initial.id
   const dirty = draft !== initial
@@ -81,6 +84,20 @@ function ProductForm({ initial }) {
     } catch (err) {
       setFailure(err.message)
       setBusy(false)
+    }
+  }
+
+  const remove = async () => {
+    setDeleting(true)
+    setFailure('')
+    try {
+      await deleteProduct(initial.id)
+      saved.current = true
+      notify(`${draft.name.trim() || 'Product'} deleted`)
+      navigate('/admin/products', { replace: true })
+    } catch (err) {
+      setFailure(err.message || 'Could not delete this product')
+      setDeleting(false)
     }
   }
 
@@ -150,11 +167,33 @@ function ProductForm({ initial }) {
       </Section>
 
       <div className="sticky bottom-0 -mx-5 border-t border-line bg-paper px-5 py-4 sm:-mx-8 sm:px-8">
-        {failure && <Notice role="alert" title="The product was not saved" className="mb-3">{failure}</Notice>}
+        {failure && <Notice role="alert" title="Action failed" className="mb-3">{failure}</Notice>}
         {Object.keys(errors).length > 0 && <p role="alert" className="mb-3 text-danger">Some details need fixing. They are marked in the form.</p>}
-        <div className="flex items-center gap-6">
-          <Button type="submit" disabled={busy}>{busy ? 'Saving...' : 'Save product'}</Button>
-          <Link to="/admin/products" className="link">Cancel</Link>
+        {confirmDelete && !isNew && (
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-danger/25 bg-danger/5 px-4 py-2.5 text-sm">
+            <span className="text-charcoal">Delete <strong>{draft.name || 'this product'}</strong> permanently? Past orders remain safe.</span>
+            <div className="flex items-center gap-2.5">
+              <button type="button" disabled={deleting} onClick={() => setConfirmDelete(false)} className="rounded-lg border border-line bg-paper px-3 py-1.5 font-medium hover:bg-ivory">Cancel</button>
+              <button type="button" disabled={deleting} onClick={remove} className="rounded-lg bg-danger px-3.5 py-1.5 font-semibold text-white hover:opacity-90 disabled:opacity-50">{deleting ? 'Deleting...' : 'Delete permanently'}</button>
+            </div>
+          </div>
+        )}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-6">
+            <Button type="submit" disabled={busy || deleting}>{busy ? 'Saving...' : 'Save product'}</Button>
+            <Link to="/admin/products" className="link">Cancel</Link>
+          </div>
+          {!isNew && (
+            <button
+              type="button"
+              disabled={busy || deleting}
+              onClick={() => setConfirmDelete((v) => !v)}
+              className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-danger/30 px-3.5 py-1.5 text-sm font-medium text-danger transition-colors hover:bg-danger/10 disabled:opacity-50"
+            >
+              <Icon name="trash" size={16} />
+              <span>Delete product</span>
+            </button>
+          )}
         </div>
       </div>
     </form>
