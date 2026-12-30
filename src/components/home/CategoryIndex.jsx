@@ -12,7 +12,7 @@ export default function CategoryIndex() {
           <Reveal as="li" kind="unwrap" key={c.slug} delay={(i % 6) * 80}>
             <Link to={`/category/${c.slug}`} className="group block">
               <span className="block overflow-hidden rounded-xl">
-                <Picture name={`site/${c.image}`} alt="" widths={[640, 1280]} ratio={[5, 6]} sizes="(min-width: 1280px) 16vw, (min-width: 640px) 33vw, 50vw" className="aspect-3/4 w-full transition-transform duration-500 group-hover:scale-[1.03]" />
+                <Picture name={`site/${c.image}`} alt={c.alt} widths={[640]} ratio={[5, 6]} eager sizes="(min-width: 1280px) 15vw, (min-width: 640px) 30vw, 45vw" className="aspect-3/4 w-full transition-transform duration-500 group-hover:scale-[1.03]" />
               </span>
               <span className="mt-4 block font-display text-lg leading-snug decoration-pink decoration-1 underline-offset-4 group-hover:underline">{c.name}</span>
             </Link>

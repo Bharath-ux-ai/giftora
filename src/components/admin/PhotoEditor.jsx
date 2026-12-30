@@ -36,7 +36,7 @@ export default function PhotoEditor({ images, onChange, error }) {
         <ul className="mb-5 grid gap-5 sm:grid-cols-2">
           {images.map((image, i) => (
             <li key={image.key} className="flex gap-4">
-              <Picture name={image.preview} alt="" sizes="96px" className="aspect-4/5 w-24 shrink-0 self-start rounded-lg" />
+              <Picture name={image.preview} alt={image.alt || 'Product preview photo'} widths={[480]} sizes="96px" className="aspect-4/5 w-24 shrink-0 self-start rounded-lg" />
               <div className="min-w-0 flex-1">
                 <label className="block text-sm font-medium">What the photo shows
                   <input className="field mt-1 !px-3 !py-2" maxLength={160} value={image.alt} onChange={(e) => onChange((list) => list.map((x) => (x.key === image.key ? { ...x, alt: e.target.value } : x)))} />

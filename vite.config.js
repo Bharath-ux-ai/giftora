@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { brand } from './src/config/brand.js'
 import { categories } from './src/data/categories.js'
 import { products } from './src/data/products.js'
+import { formatSeoDescription, formatSeoTitle } from './src/lib/seoHelpers.js'
 
 const escapeAttr = (value) =>
   String(value ?? '')
@@ -27,16 +28,11 @@ const imageFileUrl = (name, supabaseUrl, width = 960) => {
   return supabaseUrl ? `${supabaseUrl}/storage/v1/object/public/product-images/${name}` : '/images/site/share.jpg'
 }
 
-/** Writes brand values into index.html, so there is no flash of unbranded colour. */
+/** Writes brand values into index.html, so there is no flash of unbranded colour and SSR SEO tags are present. */
 function brandHtml(siteUrl, supabaseUrl) {
   const vars = Object.entries(brand.colors).map(([k, v]) => `--brand-${k}:${v}`).join(';')
-  const values = {
-    BRAND_NAME: brand.name,
-    BRAND_TAGLINE: brand.tagline,
-    BRAND_DESCRIPTION: brand.description,
-    BRAND_THEME: brand.colors.ivory,
-    SITE_URL: siteUrl,
-  }
+  const seoTitle = brand.seoTitle || `${brand.name} | ${brand.tagline}`
+  const seoDescription = formatSeoDescription(brand.description, { fallback: brand.description })
   let supabaseOrigin = ''
   try {
     supabaseOrigin = supabaseUrl ? new URL(supabaseUrl).origin : ''
@@ -52,10 +48,28 @@ function brandHtml(siteUrl, supabaseUrl) {
   }
   return {
     name: 'brand-html',
-    transformIndexHtml: (html) => ({
-      html: html.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key] ?? ''),
-      tags,
-    }),
+    transformIndexHtml: (html, ctx) => {
+      const devOrigin = ctx?.server?.resolvedUrls?.local?.[0]?.replace(/\/$/, '') || ''
+      const baseOrigin = siteUrl || devOrigin
+      const reqPath = (ctx?.originalUrl || ctx?.path || '/').split('?')[0].replace(/index\.html$/, '') || '/'
+      const canonical = baseOrigin ? `${baseOrigin}${reqPath.startsWith('/') ? reqPath : `/${reqPath}`}` : (reqPath || '/')
+      const ogImage = baseOrigin ? `${baseOrigin}/images/site/share.jpg` : '/images/site/share.jpg'
+      const values = {
+        BRAND_NAME: escapeAttr(brand.name),
+        BRAND_TAGLINE: escapeAttr(brand.tagline),
+        SEO_TITLE: escapeAttr(seoTitle),
+        BRAND_DESCRIPTION: escapeAttr(seoDescription),
+        BRAND_THEME: escapeAttr(brand.colors.ivory),
+        ROBOTS_META: 'index,follow',
+        CANONICAL_URL: escapeAttr(canonical),
+        OG_IMAGE: escapeAttr(ogImage),
+        SITE_URL: escapeAttr(baseOrigin),
+      }
+      return {
+        html: html.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key] ?? ''),
+        tags,
+      }
+    },
   }
 }
 
@@ -125,22 +139,28 @@ function seoFiles(siteUrl, allowIndexing, supabaseUrl, anonKey) {
       const activeProducts = cachedProducts ?? (await loadBuildProducts(supabaseUrl, anonKey))
 
       const renderMetaHtml = ({ title, description, path, image = '/images/site/share.jpg', noindex = false }) => {
-        const fullTitle = title ? `${title} | ${brand.name}` : `${brand.name} | ${brand.tagline}`
+        const fullTitle = formatSeoTitle(title, {
+          brandName: brand.name,
+          fallback: brand.seoTitle || `${brand.name} | ${brand.tagline}`,
+          noindex,
+        })
+        const resolvedDescription = formatSeoDescription(description, { fallback: brand.description, noindex })
         const canonical = toAbs(siteUrl, path)
         const absImage = toAbs(siteUrl, image)
-        const extraTags = [
-          `<link rel="canonical" href="${escapeAttr(canonical)}" />`,
-          `<meta property="og:url" content="${escapeAttr(canonical)}" />`,
-          ...(noindex ? ['<meta name="robots" content="noindex" />'] : []),
-        ].join('\n    ')
+        const robots = noindex ? 'noindex' : 'index,follow'
 
         return template
           .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(fullTitle)}</title>`)
-          .replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${escapeAttr(description)}" />`)
+          .replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${escapeAttr(resolvedDescription)}" />`)
+          .replace(/<meta name="robots" content="[^"]*"\s*\/?>/, `<meta name="robots" content="${robots}" />`)
+          .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${escapeAttr(canonical)}" />`)
+          .replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${escapeAttr(canonical)}" />`)
           .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${escapeAttr(fullTitle)}" />`)
-          .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${escapeAttr(description)}" />`)
+          .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${escapeAttr(resolvedDescription)}" />`)
           .replace(/<meta property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${escapeAttr(absImage)}" />`)
-          .replace('</head>', `    ${extraTags}\n  </head>`)
+          .replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${escapeAttr(fullTitle)}" />`)
+          .replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${escapeAttr(resolvedDescription)}" />`)
+          .replace(/<meta name="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${escapeAttr(absImage)}" />`)
       }
 
       const pages = [
@@ -183,15 +203,15 @@ function seoFiles(siteUrl, allowIndexing, supabaseUrl, anonKey) {
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <style>
-      body{margin:0;background:#F8F4F2;color:#2A0E31;font-family:system-ui,-apple-system,sans-serif;display:grid;min-height:100dvh;place-items:center;padding:24px}
+      body{margin:0;background:#F8F4F2;color:#2A0E31;font-family:'Poppins',Arial,sans-serif;display:grid;min-height:100dvh;place-items:center;padding:24px}
       main{max-width:34rem;width:100%;text-align:center}
-      .brand{letter-spacing:.08em;color:#7E1489;font-size:1.35rem;text-decoration:none;font-weight:600}
-      h1{font-family:Georgia,serif;font-weight:400;font-size:2.2rem;margin:20px 0 10px}
+      .brand{letter-spacing:.04em;color:#4A1259;font-size:1.35rem;text-decoration:none;font-weight:600}
+      h1{font-weight:600;font-size:2.2rem;margin:20px 0 10px}
       p{color:#6C5F66;line-height:1.6;margin:0 0 24px}
       form{display:flex;gap:8px;margin-bottom:20px}
       input{flex:1;padding:12px 14px;border:1px solid #9e8f97;border-radius:8px;font-size:1rem;background:#fff}
-      button,.btn{background:#7E1489;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
-      .btn-out{background:transparent;color:#7E1489;border:1px solid #d5c8ce}
+      button,.btn{background:#4A1259;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+      .btn-out{background:transparent;color:#4A1259;border:1px solid #d5c8ce}
     </style>
   </head>
   <body>

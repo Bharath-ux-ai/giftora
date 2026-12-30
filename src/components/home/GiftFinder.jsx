@@ -56,7 +56,7 @@ export default function GiftFinder() {
               {data?.items.map((p) => (
                 <li key={p.id} className="photo-in">
                   <Link to={`/product/${p.slug}`} className="group block">
-                    <Picture name={p.images[0]?.name} alt="" sizes="(min-width: 1024px) 18vw, 33vw" className="aspect-3/4 w-full rounded-xl" />
+                    <Picture name={p.images[0]?.name} alt={p.images[0]?.alt || p.name} widths={[480]} sizes="(min-width: 1024px) 18vw, 33vw" className="aspect-3/4 w-full rounded-xl" />
                     <span className="mt-3 block leading-snug font-medium decoration-pink decoration-1 underline-offset-4 group-hover:underline max-sm:text-sm">{p.name}</span>
                     <Price variant={cheapest(p)} prefix={p.variants.length > 1 ? 'From' : undefined} className="text-[0.9375rem] max-sm:hidden" />
                   </Link>

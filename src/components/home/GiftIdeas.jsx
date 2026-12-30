@@ -29,7 +29,7 @@ function Showcase({ ideas }) {
         <div className="sticky top-28 h-[calc(100vh-9rem)] max-h-[44rem] overflow-hidden rounded-xl">
           {ideas.map(({ slug, product }, i) => (
             i <= active + 1 ? (
-              <Picture key={slug} name={product.images[0]?.name} alt="" sizes="45vw" placeholder={false} className={`idea-photo absolute inset-0 size-full ${i <= active ? '' : 'idea-waiting'}`} />
+              <Picture key={slug} name={product.images[0]?.name} alt={product.images[0]?.alt || product.name} sizes="45vw" placeholder={false} className={`idea-photo absolute inset-0 size-full ${i <= active ? '' : 'idea-waiting'}`} />
             ) : null
           ))}
         </div>
@@ -37,7 +37,7 @@ function Showcase({ ideas }) {
       <ul ref={list} className="max-lg:space-y-14">
         {ideas.map(({ slug, title, text, product }, i) => (
           <li key={slug} data-index={i} className="flex flex-col justify-center lg:min-h-[68vh]">
-            <Picture name={product.images[0]?.name} alt="" sizes="100vw" className="mb-6 aspect-4/3 w-full rounded-xl lg:hidden" />
+            <Picture name={product.images[0]?.name} alt={product.images[0]?.alt || product.name} sizes="100vw" className="mb-6 aspect-4/3 w-full rounded-xl lg:hidden" />
             <h3 className={`max-w-md text-title transition-colors duration-500 ${i === active ? '' : 'lg:text-muted'}`}>{title}</h3>
             <p className="mt-4 max-w-md text-lg text-muted">{text}</p>
             <Link to={`/product/${slug}`} className="link mt-6 self-start">See the {product.name.replace(/^The /, '')}</Link>

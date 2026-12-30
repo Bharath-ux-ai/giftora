@@ -23,8 +23,9 @@ export default function Hero() {
   const name = note.to.trim()
   return (
     <section>
-      <div className="grid bg-blue text-white lg:grid-cols-[5fr_6fr]">
+      <div className="grid bg-charcoal bg-[radial-gradient(circle_at_15%_20%,#3c1247_0%,#2A0E31_58%,#19061e_100%)] text-white lg:grid-cols-[5fr_6fr]">
         <div className="on-dark flex flex-col justify-center px-5 py-14 sm:px-8 lg:min-h-[38rem] lg:py-16 lg:pr-12 lg:pl-14 min-[90rem]:pl-[max(3.5rem,calc((100vw-90rem)/2+3.5rem))]">
+          <span aria-hidden="true" className="mb-5 block h-[3px] w-11 bg-champagne" />
           <h1 className="max-w-[9em] font-bold text-hero">{brand.tagline.split(' ').map((word, i) => <Fragment key={i}><span className="whitespace-nowrap">{word}</span>{' '}</Fragment>)}</h1>
           <p className="mt-6 max-w-md text-lg text-white/85">
             Gift hampers for birthdays, anniversaries and teams, crafted in Bellari and sent with a note in your own words.

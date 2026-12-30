@@ -181,8 +181,8 @@ function OffersForm({ initial }) {
             value={form.theme}
             onChange={(e) => setForm((prev) => ({ ...prev, theme: e.target.value }))}
           >
-            <option value="orchid">Orchid (Signature Purple)</option>
             <option value="ink">Ink Plum (Dark Luxury)</option>
+            <option value="orchid">Deep Plum</option>
             <option value="pearl">Pearl &amp; Peony (Light)</option>
           </Field>
 

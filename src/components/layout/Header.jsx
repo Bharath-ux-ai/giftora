@@ -45,7 +45,7 @@ export default function Header() {
           <Wordmark />
         </div>
 
-        <nav aria-label="Main" className="hidden items-center gap-4 lg:flex xl:gap-6">
+        <nav aria-label="Main" className="hidden items-center gap-5 lg:flex xl:gap-7">
           <NavLink to="/shop" className={navLink}>Shop all</NavLink>
           {categories.map((c) => <NavLink key={c.slug} to={`/category/${c.slug}`} className={navLink}>{shortName(c.name)}</NavLink>)}
         </nav>

@@ -40,7 +40,7 @@ describe('Storefront offer slider normalization', () => {
       slides: many,
     })
     expect(normalized.enabled).toBe(false)
-    expect(normalized.theme).toBe('orchid')
+    expect(normalized.theme).toBe('ink')
     expect(normalized.autoPlayMs).toBe(5000)
     expect(normalized.slides).toHaveLength(6)
     expect(normalized.slides[0].ctaPath.startsWith('/')).toBe(true)

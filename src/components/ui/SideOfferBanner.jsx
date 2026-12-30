@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
+import { imageUrl } from '../../lib/image.js'
 import { DEFAULT_OFFER_SLIDES, DEFAULT_PROMO_OFFER, getPromoOffer, normalizePromoOffer, peekPromoOffer } from '../../services/settings.js'
 import Icon from './Icon.jsx'
 import Picture from './Picture.jsx'
@@ -51,6 +52,15 @@ export function SideOfferCard({ offer, activeIndex, onIndexChange, onClose, prev
     if (onIndexChange) onIndexChange(wrapped)
     if (!controlled) setInternalIndex(wrapped)
   }
+
+  useEffect(() => {
+    if (preview || slides.length <= 1 || typeof Image === 'undefined') return undefined
+    const nextSlide = slides[(safeIndex + 1) % slides.length]
+    if (!nextSlide?.image) return undefined
+    const img = new Image()
+    img.src = imageUrl(nextSlide.image, 960)
+    return undefined
+  }, [preview, safeIndex, slides])
 
   useEffect(() => {
     if (controlled || preview || paused || slides.length <= 1 || !normalized.autoPlayMs) return undefined
@@ -267,7 +277,7 @@ export default function SideOfferBanner() {
         className="fixed bottom-4 left-3 z-30 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-satin bg-paper pr-4 pl-1.5 py-1 text-xs font-semibold text-blue shadow-[0_14px_32px_-10px_rgb(42_14_49/0.38)] transition-transform hover:scale-105 hover:bg-blush sm:bottom-6 sm:left-6 sm:text-sm"
       >
         <span className="size-8 shrink-0 overflow-hidden rounded-full border border-satin">
-          <Picture name={slides[0].image} alt="" widths={[480]} sizes="32px" ratio={[1, 1]} className="h-full w-full object-cover" />
+          <Picture name={slides[0].image} alt={slides[0].title} widths={[480]} sizes="32px" ratio={[1, 1]} className="h-full w-full object-cover" />
         </span>
         <span aria-hidden="true" className="size-2 rounded-full bg-peony" />
         <span>{slides.length > 1 ? `${slides.length} Offers` : 'Offers'}</span>

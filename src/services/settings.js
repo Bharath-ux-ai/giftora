@@ -55,7 +55,7 @@ export const DEFAULT_OFFER_SLIDES = [
 
 export const DEFAULT_PROMO_OFFER = {
   enabled: true,
-  theme: 'orchid',
+  theme: 'ink',
   autoPlayMs: 5000,
   badge: DEFAULT_OFFER_SLIDES[0].badge,
   title: DEFAULT_OFFER_SLIDES[0].title,
@@ -107,7 +107,7 @@ export function normalizePromoOffer(raw) {
   const autoPlayMs = [0, 4000, 5000, 7000].includes(Number(raw.autoPlayMs)) ? Number(raw.autoPlayMs) : 5000
   return {
     enabled: raw.enabled === undefined ? true : Boolean(raw.enabled),
-    theme: ['orchid', 'ink', 'pearl'].includes(raw.theme) ? raw.theme : 'orchid',
+    theme: ['orchid', 'ink', 'pearl'].includes(raw.theme) ? raw.theme : 'ink',
     autoPlayMs,
     badge: first.badge,
     title: first.title,

@@ -31,16 +31,22 @@ export default function ProductCard({ product, as: Heading = 'h3' }) {
     notify(`${product.name} added to your cart`, { to: '/cart', label: 'View cart' })
   }
 
+  const enableHoverPreview = () => {
+    if (typeof window === 'undefined' || !window.matchMedia || window.matchMedia('(hover: hover)').matches) {
+      setShowSecondary(true)
+    }
+  }
+
   return (
     <article
       className="group relative flex h-full flex-col"
-      onMouseEnter={() => setShowSecondary(true)}
+      onMouseEnter={enableHoverPreview}
       onFocus={() => setShowSecondary(true)}
     >
       <div className="relative overflow-hidden rounded-xl bg-line">
         <Picture {...photo} name={primary?.name} alt={primary?.alt ?? product.name} className={`aspect-4/5 w-full ${available ? '' : 'opacity-60'}`} />
         {showSecondary && secondary?.name && available && (
-          <Picture {...photo} name={secondary.name} alt="" placeholder={false} className="pointer-events-none absolute inset-0 aspect-4/5 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          <Picture {...photo} name={secondary.name} alt={`${product.name} alternate view`} ariaHidden placeholder={false} className="pointer-events-none absolute inset-0 aspect-4/5 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         )}
         {badge && <span className={`pointer-events-none absolute top-3 left-3 rounded-md px-2.5 py-1 text-sm leading-tight font-medium ${badge === 'Sale' ? 'bg-pink text-white' : 'bg-paper text-charcoal'}`}>{badge}</span>}
         <WishlistButton product={product} className="absolute top-2 right-2 z-10 rounded-full bg-paper text-charcoal hover:bg-blush" />

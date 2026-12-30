@@ -6,7 +6,7 @@ import Reveal from '../ui/Reveal.jsx'
 export default function Story() {
   const ref = useScrollProgress(1, -0.8)
   return (
-    <section aria-labelledby="story-title" className="on-dark bg-blue text-white">
+    <section aria-labelledby="story-title" className="on-dark bg-charcoal bg-[linear-gradient(135deg,#2A0E31_0%,#19061e_100%)] text-white">
       <div className="grid lg:grid-cols-2">
         <div ref={ref} className="overflow-hidden max-lg:aspect-4/3 lg:h-[40rem]">
           <Picture

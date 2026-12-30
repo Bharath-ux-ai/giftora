@@ -5,18 +5,19 @@
 export const brand = {
   name: 'Wrapbloom',
   tagline: 'Curated With Love',
+  seoTitle: 'Wrapbloom | Luxury Gift Hampers — Curated With Love',
   domain: 'www.wrapbloom.in',
   description:
-    'Curated gift hampers for birthdays, anniversaries, festivals and corporate gifting — hand-wrapped in Bellari and delivered across Karnataka and Tamil Nadu.',
+    'Luxury gift hampers for birthdays, anniversaries & corporate gifting — hand-wrapped in Bellari, delivered across Karnataka & Tamil Nadu.',
 
   /**
-   * Wrapbloom monogram (extracted cleanly from supplied WB ribbon artwork).
+   * Wrapbloom monogram (compressed WebP for fast initial paint).
    */
   logo: {
-    src: '/logo-wb.png',
+    src: '/logo-wb.webp',
     alt: 'Wrapbloom monogram',
-    width: 381,
-    height: 288,
+    width: 256,
+    height: 194,
   },
 
   /** Palette tokens from the Wrapbloom Brand Guidelines (Pearl, Orchid, Taupe, Peony, Blush Silk, Champagne Gold, Ink Plum). */
@@ -33,7 +34,7 @@ export const brand = {
     peony: '#EC5B97', // Brand Peony pink for bright accents & underlines
     satin: '#F7C6DB', // Rose satin ribbon band
     blush: '#FBE3EE', // Blush Silk: panels, hover washes & cards
-    blue: '#7E1489', // Orchid: primary brand colour for buttons, hero & headings (7.1:1 on Pearl)
+    blue: '#4A1259', // Deep Plum: rich dark orchid tone for buttons, active pills & headings
     sky: '#FBE3EE', // Blush Silk soft tint background
   },
 }

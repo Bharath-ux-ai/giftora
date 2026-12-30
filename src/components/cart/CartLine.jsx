@@ -10,7 +10,7 @@ export default function CartLine({ line }) {
   const { product, variant, lineKey, personalization, qty, limit, soldOut, tooMany, total } = line
   return (
     <li className="grid grid-cols-[6rem_1fr] gap-x-5 py-7 sm:grid-cols-[8rem_1fr_auto] sm:gap-x-7">
-      <Picture name={product.images[0]?.name} alt="" sizes="128px" className={`aspect-4/5 w-full rounded-lg ${soldOut ? 'opacity-50' : ''}`} />
+      <Picture name={product.images[0]?.name} alt={product.images[0]?.alt || product.name} widths={[480]} sizes="128px" className={`aspect-4/5 w-full rounded-lg ${soldOut ? 'opacity-50' : ''}`} />
       <div>
         <h2 className="text-xl leading-snug"><Link to={`/product/${product.slug}`} className="hover:underline hover:decoration-pink hover:underline-offset-4">{product.name}</Link></h2>
         {product.variants.length > 1 && <p className="text-muted">{variant.name}</p>}

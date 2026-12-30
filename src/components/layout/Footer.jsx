@@ -17,7 +17,7 @@ export default function Footer() {
         <div className="sm:col-span-3 lg:col-span-1">
           <div className="flex items-center gap-3">
             {brand.logo && (
-              <img src={brand.logo.src} alt="" width={brand.logo.width} height={brand.logo.height} className="h-9 w-auto shrink-0" />
+              <img src={brand.logo.src} alt={brand.logo.alt} title={brand.logo.alt} width={brand.logo.width} height={brand.logo.height} className="h-9 w-auto shrink-0" />
             )}
             <p className="font-display text-3xl tracking-[0.06em]">{brand.name}</p>
           </div>

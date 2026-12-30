@@ -53,7 +53,7 @@ export default function AdminProducts() {
                 const stock = p.variants.reduce((n, v) => n + v.stock - v.reserved, 0)
                 return (
                   <li key={p.id} className="grid grid-cols-[3.5rem_1fr_auto] items-center gap-x-4 gap-y-1 px-5 py-3.5 md:grid-cols-[3.5rem_1.7fr_1fr_6rem_9.5rem]">
-                    <Picture name={p.images[0]?.name} alt="" sizes="56px" className="aspect-square w-14 rounded-lg" />
+                    <Picture name={p.images[0]?.name} alt={p.name} widths={[480]} sizes="56px" className="aspect-square w-14 rounded-lg" />
                     <div className="min-w-0">
                       <Link to={`/admin/products/${p.id}`} className="font-semibold text-blue hover:underline">{p.name}</Link>
                       <p className="text-sm text-muted">{categoryName(p.category)}<span className="md:hidden">, {formatMoney(fromPrice(p))}</span></p>

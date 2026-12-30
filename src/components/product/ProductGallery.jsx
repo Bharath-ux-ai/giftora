@@ -38,7 +38,7 @@ export default function ProductGallery({ images }) {
               aria-label={`Show photo ${i + 1} of ${images.length}`}
               className={`block w-full rounded-lg border p-0.5 transition-colors ${i === index ? 'border-blue' : 'border-transparent hover:border-satin'}`}
             >
-              <Picture name={image.name} alt="" sizes="88px" className="aspect-4/5 w-full rounded-md" />
+              <Picture name={image.name} alt={`${image.alt || 'Gift hamper'} thumbnail ${i + 1}`} widths={[480]} sizes="88px" className="aspect-4/5 w-full rounded-md" />
             </button>
           </li>
         ))}

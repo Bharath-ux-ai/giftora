@@ -8,7 +8,8 @@ export default function Wordmark({ className = '' }) {
       {brand.logo && (
         <img
           src={brand.logo.src}
-          alt=""
+          alt={brand.logo.alt}
+          title={brand.logo.alt}
           width={brand.logo.width}
           height={brand.logo.height}
           className="h-7 w-auto shrink-0 sm:h-9"
