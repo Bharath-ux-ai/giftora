@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import Icon from './Icon.jsx'
 
 /** Labelled input, textarea or select, with its hint, password toggle and error linked for screen readers. */
-export default function Field({ label, error, hint, as: Control = 'input', optional = false, className = '', children, type, ...props }) {
+export default function Field({ label, error, hint, as: Control = 'input', optional = false, hideOptionalText = false, className = '', children, type, ...props }) {
   const id = useId()
   const [showPassword, setShowPassword] = useState(false)
   const isPassword = Control === 'input' && type === 'password'
@@ -25,7 +25,7 @@ export default function Field({ label, error, hint, as: Control = 'input', optio
   return (
     <div className={className}>
       <label htmlFor={id} className="mb-1.5 block text-[0.9375rem] font-medium">
-        {label} {optional && <span className="font-normal text-muted">(optional)</span>}
+        {label} {optional && !hideOptionalText && <span className="font-normal text-muted">(optional)</span>}
       </label>
       {isPassword ? (
         <div className="relative">

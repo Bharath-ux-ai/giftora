@@ -38,10 +38,10 @@ export default function FilterPanel({ idPrefix, filters, onChange, lockedCategor
         </fieldset>
       )}
       <form onSubmit={applyPrice} noValidate className="pb-6">
-        <p className={sectionTitle}>Price range</p>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="From ₹" optional inputMode="numeric" value={min} onChange={digits(setMin)} />
-          <Field label="To ₹" optional inputMode="numeric" value={max} onChange={digits(setMax)} />
+        <p className={sectionTitle}>Price range <span className="font-normal text-muted">(optional)</span></p>
+        <div className="grid grid-cols-2 items-end gap-3">
+          <Field label="From ₹" optional hideOptionalText inputMode="numeric" placeholder="Min" value={min} onChange={digits(setMin)} />
+          <Field label="To ₹" optional hideOptionalText inputMode="numeric" placeholder="Max" value={max} onChange={digits(setMax)} />
         </div>
         <Button type="submit" variant="outline" className="mt-3 w-full">Apply price</Button>
       </form>
