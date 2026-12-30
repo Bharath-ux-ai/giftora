@@ -213,7 +213,16 @@ function SupabaseAdminGate({ destination }) {
         </div>
       }
     >
-      {error && <Notice role="alert" title="Could not sign in" className="mb-5">{error}</Notice>}
+      {error && (
+        <Notice role="alert" title="Could not sign in" className="mb-5">
+          {error}
+          {/invalid login credentials/i.test(error) && (
+            <span className="mt-1.5 block text-sm">
+              Check your Supabase admin email and password, or use <strong>Forgot password?</strong> below to set a new password.
+            </span>
+          )}
+        </Notice>
+      )}
       <form ref={loginForm.formRef} noValidate onSubmit={submitSignIn} className="space-y-5">
         <Field label="Admin email" type="email" autoComplete="email" {...loginForm.field('email')} />
         <Field label="Password" type="password" autoComplete="current-password" {...loginForm.field('password')} />

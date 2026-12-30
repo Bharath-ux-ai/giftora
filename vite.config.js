@@ -54,6 +54,9 @@ function brandHtml(siteUrl, supabaseUrl) {
       const reqPath = (ctx?.originalUrl || ctx?.path || '/').split('?')[0].replace(/index\.html$/, '') || '/'
       const canonical = baseOrigin ? `${baseOrigin}${reqPath.startsWith('/') ? reqPath : `/${reqPath}`}` : (reqPath || '/')
       const ogImage = baseOrigin ? `${baseOrigin}/images/site/share.jpg` : '/images/site/share.jpg'
+      const heroPreload = reqPath === '/'
+        ? '<link rel="preload" as="image" type="image/webp" imagesrcset="/images/site/hero-luxury-640.webp 640w, /images/site/hero-luxury-1024.webp 1024w" imagesizes="(min-width: 1024px) 55vw, 100vw" fetchpriority="high" />'
+        : ''
       const values = {
         BRAND_NAME: escapeAttr(brand.name),
         BRAND_TAGLINE: escapeAttr(brand.tagline),
@@ -63,6 +66,7 @@ function brandHtml(siteUrl, supabaseUrl) {
         ROBOTS_META: 'index,follow',
         CANONICAL_URL: escapeAttr(canonical),
         OG_IMAGE: escapeAttr(ogImage),
+        HERO_PRELOAD: heroPreload,
         SITE_URL: escapeAttr(baseOrigin),
       }
       return {
@@ -150,6 +154,7 @@ function seoFiles(siteUrl, allowIndexing, supabaseUrl, anonKey) {
         const robots = noindex ? 'noindex' : 'index,follow'
 
         return template
+          .replace(/<link rel="preload"[^>]*hero-luxury[^>]*>\s*/i, '')
           .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(fullTitle)}</title>`)
           .replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${escapeAttr(resolvedDescription)}" />`)
           .replace(/<meta name="robots" content="[^"]*"\s*\/?>/, `<meta name="robots" content="${robots}" />`)
