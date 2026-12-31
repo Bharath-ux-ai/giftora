@@ -4,9 +4,9 @@ import Picture from '../ui/Picture.jsx'
 import Reveal from '../ui/Reveal.jsx'
 
 const gifts = [
-  ['/product/welcome-bag', 'New joiner welcome bag', 'Ready on the desk before they arrive. Order one, or a set of ten.'],
-  ['/product/blue-ribbon', 'Blue ribbon client gift', 'Navy wrap and a silver bow, with dry fruit and coffee inside.'],
-  ['/product/boardroom-pair', 'The Boardroom Pair', 'One marble box and one charcoal, to give together or to two people.'],
+  ['/product/exquisite-gift-box', 'Exquisite Gift Box', 'Rigid luxury gift presentation box with blush ribbon detail for client & festive gifting.'],
+  ['/product/pichwai-tray-tin-combo', 'Pichwai Tray & Tin Combo', 'Traditional lotus motif decorative tray paired with matching airtight tins for return gifts.'],
+  ['/product/premium-fridge-magnets', 'Premium Fridge Magnets', 'Artistic ceramic and acrylic keepsake magnets — custom event stalls also available.'],
 ]
 
 export default function Corporate() {
@@ -14,8 +14,8 @@ export default function Corporate() {
     <section aria-labelledby="corporate-title" className="page grid items-center gap-10 py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:py-24">
       <div>
         <Reveal kind="fade">
-          <h2 id="corporate-title" className="text-title">Gifts for clients, new joiners and teams</h2>
-          <p className="mt-4 max-w-lg text-lg text-muted">For the client who stayed, the person starting on Monday, and the team that got it finished.</p>
+          <h2 id="corporate-title" className="text-title">Favours, return gifts and bulk hampers</h2>
+          <p className="mt-4 max-w-lg text-lg text-muted">For weddings, festive hosting, milestone celebrations and teams across Karnataka and Tamil Nadu.</p>
         </Reveal>
         <ul className="mt-8 divide-y divide-line border-y border-line">
           {gifts.map(([to, name, text], i) => (
@@ -28,12 +28,12 @@ export default function Corporate() {
           ))}
         </ul>
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <Button to="/category/corporate">See corporate gifts</Button>
-          <Link to="/contact" className="link py-2">Ask about a larger order</Link>
+          <Button to="/category/gift-hampers">See gift hampers</Button>
+          <Link to="/contact" className="link py-2">Ask about a bulk MOQ quote</Link>
         </div>
       </div>
       <Reveal kind="unwrap" className="max-lg:order-first">
-        <Picture name="products/boardroom-pair-1" alt="A marble gift box and a charcoal gift box, both tied with rose gold ribbon" sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-4/3 w-full rounded-xl lg:aspect-4/5 lg:max-h-[42rem]" />
+        <Picture name="products/pichwai-tray-tin-combo-1" alt="Ornate Pichwai painted tray with matching round gift tins" sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-4/3 w-full rounded-xl lg:aspect-4/5 lg:max-h-[42rem]" />
       </Reveal>
     </section>
   )

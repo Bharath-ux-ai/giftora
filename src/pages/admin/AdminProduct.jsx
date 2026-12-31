@@ -128,7 +128,7 @@ function ProductForm({ initial }) {
             <li key={v.key} className="grid grid-cols-2 gap-4 border-b border-line pb-6 lg:grid-cols-[1.5fr_1.4fr_1fr_1fr_0.8fr]">
               <Field label="Option" maxLength={60} className="max-lg:col-span-2" {...variantField(v, i, 'name')} />
               <Field label="Option code" optional maxLength={40} className="max-lg:col-span-2" {...variantField(v, i, 'sku')} />
-              <Field label="Price ₹" inputMode="numeric" {...variantField(v, i, 'price')} />
+              <Field label="Price ₹" inputMode="numeric" hint="0 for DM / Enquiry" {...variantField(v, i, 'price')} />
               <Field label="Sale price ₹" optional inputMode="numeric" {...variantField(v, i, 'salePrice')} />
               <Field label="In stock" inputMode="numeric" {...variantField(v, i, 'stock')} />
               {draft.variants.length > 1 && <button type="button" className="col-span-full justify-self-start text-sm font-medium text-danger underline underline-offset-4" onClick={() => set({ variants: draft.variants.filter((x) => x.key !== v.key) })}>Remove {v.name || 'this option'}</button>}

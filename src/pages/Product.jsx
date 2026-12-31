@@ -11,12 +11,13 @@ import { categories } from '../data/categories.js'
 import { useAsync } from '../hooks/useAsync.js'
 import { useSeo } from '../hooks/useSeo.js'
 import { imageUrl } from '../lib/image.js'
-import { inStock, unitPrice } from '../lib/money.js'
+import { hasPrice, inStock, unitPrice } from '../lib/money.js'
 import { getProduct, listRelated, peekProduct, peekRelated } from '../services/catalog.js'
 import NotFound from './NotFound.jsx'
 
 function structuredData(product) {
-  const prices = product.variants.map(unitPrice)
+  const prices = product.variants.filter(hasPrice).map(unitPrice)
+  const availability = `https://schema.org/${inStock(product) ? 'InStock' : 'OutOfStock'}`
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -25,14 +26,20 @@ function structuredData(product) {
     description: product.description,
     image: product.images.map((i) => new URL(imageUrl(i.name), window.location.origin).href),
     brand: { '@type': 'Brand', name: brand.name },
-    offers: {
-      '@type': 'AggregateOffer',
-      priceCurrency: 'INR',
-      lowPrice: Math.min(...prices),
-      highPrice: Math.max(...prices),
-      offerCount: prices.length,
-      availability: `https://schema.org/${inStock(product) ? 'InStock' : 'OutOfStock'}`,
-    },
+    offers: prices.length
+      ? {
+          '@type': 'AggregateOffer',
+          priceCurrency: 'INR',
+          lowPrice: Math.min(...prices),
+          highPrice: Math.max(...prices),
+          offerCount: prices.length,
+          availability,
+        }
+      : {
+          '@type': 'Offer',
+          priceCurrency: 'INR',
+          availability,
+        },
   }
 }
 

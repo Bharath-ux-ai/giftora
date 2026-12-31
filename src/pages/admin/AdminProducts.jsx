@@ -7,7 +7,7 @@ import Picture from '../../components/ui/Picture.jsx'
 import { useToast } from '../../context/ToastContext.jsx'
 import { categories } from '../../data/categories.js'
 import { useAsync } from '../../hooks/useAsync.js'
-import { formatMoney, fromPrice } from '../../lib/money.js'
+import { formatMoney, fromPrice, hasProductPrice } from '../../lib/money.js'
 import { deleteProduct, listProducts, setProductActive } from '../../services/admin.js'
 
 const categoryName = (slug) => categories.find((c) => c.slug === slug)?.name ?? slug
@@ -74,7 +74,7 @@ export default function AdminProducts() {
                       <Link to={`/admin/products/${p.id}`} className="font-semibold text-blue hover:underline">{p.name}</Link>
                       <p className="text-sm text-muted">{categoryName(p.category)}<span className="md:hidden">, {formatMoney(fromPrice(p))}</span></p>
                     </div>
-                    <p className="tabular-nums max-md:hidden">{p.variants.length > 1 && <span className="text-muted">From </span>}{formatMoney(fromPrice(p))}</p>
+                    <p className="tabular-nums max-md:hidden">{hasProductPrice(p) ? <>{p.variants.length > 1 && <span className="text-muted">From </span>}{formatMoney(fromPrice(p))}</> : <span className="text-muted">Price on request</span>}</p>
                     <p className={`tabular-nums max-md:hidden ${stock <= 0 ? 'text-danger' : ''}`}>{stock <= 0 ? 'Sold out' : `${stock} left`}</p>
                     <div className="flex items-center justify-end gap-2">
                       <button type="button" role="switch" aria-checked={p.active} aria-label={`Show ${p.name} in the shop`} disabled={busy === p.id} onClick={() => toggle(p)} className="flex min-h-11 items-center gap-2.5 text-sm">

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { budgets, occasions } from '../../data/occasions.js'
 import { useAsync } from '../../hooks/useAsync.js'
-import { unitPrice } from '../../lib/money.js'
+import { hasPrice, unitPrice } from '../../lib/money.js'
 import { listProducts, peekProducts } from '../../services/catalog.js'
 import Button from '../ui/Button.jsx'
 import Picture from '../ui/Picture.jsx'
@@ -17,7 +17,11 @@ function InlineSelect({ label, value, onChange, options }) {
   )
 }
 
-const cheapest = (product) => product.variants.reduce((best, v) => (unitPrice(v) < unitPrice(best) ? v : best))
+const cheapest = (product) => {
+  const priced = product.variants.filter(hasPrice)
+  const pool = priced.length ? priced : product.variants
+  return pool.reduce((best, v) => (unitPrice(v) < unitPrice(best) ? v : best))
+}
 
 /** Finish the sentence and the matching gifts change beside it. */
 export default function GiftFinder() {

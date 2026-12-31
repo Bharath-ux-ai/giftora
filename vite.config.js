@@ -169,7 +169,7 @@ function seoFiles(siteUrl, allowIndexing, supabaseUrl, anonKey) {
       }
 
       const pages = [
-        { path: '/shop', title: 'Shop all gift hampers', description: 'Browse birthday, anniversary, chocolate, self-care, corporate and personalized gift hampers curated in Bellari for Karnataka & Tamil Nadu.' },
+        { path: '/shop', title: 'Shop all gift hampers', description: 'Browse Pichwai trays, tin boxes, return favours, MDF jar hampers and customized gifts crafted in Bellari for Karnataka & Tamil Nadu.' },
         { path: '/contact', title: 'Contact us', description: 'Questions about a gift hamper, a corporate order or a delivery in Karnataka & Tamil Nadu.' },
         { path: '/faq', title: 'FAQ', description: 'Answers about delivery in Karnataka & Tamil Nadu, gift notes, payment and returns.' },
         { path: '/privacy', title: 'Privacy policy', description: 'How Wrapbloom collects, uses and protects your personal information.' },
@@ -208,15 +208,15 @@ function seoFiles(siteUrl, allowIndexing, supabaseUrl, anonKey) {
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <style>
-      body{margin:0;background:#F8F4F2;color:#2A0E31;font-family:'Poppins',Arial,sans-serif;display:grid;min-height:100dvh;place-items:center;padding:24px}
+      body{margin:0;background:#FFF9FB;color:#2D1722;font-family:'Poppins',Arial,sans-serif;display:grid;min-height:100dvh;place-items:center;padding:24px}
       main{max-width:34rem;width:100%;text-align:center}
-      .brand{letter-spacing:.04em;color:#4A1259;font-size:1.35rem;text-decoration:none;font-weight:600}
+      .brand{letter-spacing:.04em;color:#B83D6F;font-size:1.35rem;text-decoration:none;font-weight:600}
       h1{font-weight:600;font-size:2.2rem;margin:20px 0 10px}
-      p{color:#6C5F66;line-height:1.6;margin:0 0 24px}
+      p{color:#6E5360;line-height:1.6;margin:0 0 24px}
       form{display:flex;gap:8px;margin-bottom:20px}
-      input{flex:1;padding:12px 14px;border:1px solid #9e8f97;border-radius:8px;font-size:1rem;background:#fff}
-      button,.btn{background:#4A1259;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
-      .btn-out{background:transparent;color:#4A1259;border:1px solid #d5c8ce}
+      input{flex:1;padding:12px 14px;border:1px solid #d5c0ca;border-radius:8px;font-size:1rem;background:#fff}
+      button,.btn{background:#B83D6F;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+      .btn-out{background:transparent;color:#B83D6F;border:1px solid #f1d9e3}
     </style>
   </head>
   <body>

@@ -1,4 +1,4 @@
-import { fromPrice, inStock } from '../lib/money.js'
+import { fromPrice, hasProductPrice, inStock } from '../lib/money.js'
 
 export const sortOptions = [
   { value: 'featured', label: 'Featured' },
@@ -11,8 +11,8 @@ export const sortOptions = [
 const comparators = {
   featured: (a, b) => b.featured - a.featured || b.bestseller - a.bestseller,
   newest: (a, b) => b.isNew - a.isNew,
-  'price-asc': (a, b) => fromPrice(a) - fromPrice(b),
-  'price-desc': (a, b) => fromPrice(b) - fromPrice(a),
+  'price-asc': (a, b) => (hasProductPrice(a) ? fromPrice(a) : Number.POSITIVE_INFINITY) - (hasProductPrice(b) ? fromPrice(b) : Number.POSITIVE_INFINITY),
+  'price-desc': (a, b) => (hasProductPrice(b) ? fromPrice(b) : -1) - (hasProductPrice(a) ? fromPrice(a) : -1),
   name: (a, b) => a.name.localeCompare(b.name),
 }
 
@@ -27,8 +27,8 @@ export function filterProducts(all, { category, occasion, q, min, max, available
     .filter((p) => !category || p.category === category)
     .filter((p) => !occasion || p.occasions.includes(occasion))
     .filter((p) => !q || matches(p, q))
-    .filter((p) => min == null || fromPrice(p) >= min)
-    .filter((p) => max == null || fromPrice(p) <= max)
+    .filter((p) => min == null || (hasProductPrice(p) && fromPrice(p) >= min))
+    .filter((p) => max == null || (hasProductPrice(p) && fromPrice(p) <= max))
     .filter((p) => !available || inStock(p))
     .sort(comparators[sort] ?? comparators.featured)
 }

@@ -1,18 +1,17 @@
 /** Options for the gift finder. `value` matches the `occasions` list on each product. */
 export const occasions = [
+  { value: 'wedding', label: 'a wedding or return gift' },
   { value: 'birthday', label: 'a birthday' },
-  { value: 'anniversary', label: 'an anniversary' },
-  { value: 'wedding', label: 'a wedding' },
   { value: 'housewarming', label: 'a housewarming' },
+  { value: 'anniversary', label: 'an anniversary' },
   { value: 'thank-you', label: 'a thank you' },
-  { value: 'get-well', label: 'a get well soon' },
   { value: 'work', label: 'someone at work' },
 ]
 
 export const budgets = [
-  { value: '1500', label: 'under ₹1,500' },
-  { value: '2500', label: 'under ₹2,500' },
-  { value: '4000', label: 'under ₹4,000' },
+  { value: '100', label: 'under ₹100' },
+  { value: '200', label: 'under ₹200' },
+  { value: '500', label: 'under ₹500' },
   { value: '', label: 'any budget' },
 ]
 

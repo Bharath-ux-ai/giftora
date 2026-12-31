@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { useCart } from '../../context/CartContext.jsx'
 import { useToast } from '../../context/ToastContext.jsx'
 import { lineLimit } from '../../lib/cart.js'
-import { inStock, unitPrice } from '../../lib/money.js'
+import { inStock, hasProductPrice, unitPrice } from '../../lib/money.js'
 import Picture from '../ui/Picture.jsx'
 import Price from '../ui/Price.jsx'
 import WishlistButton from './WishlistButton.jsx'
@@ -13,17 +13,18 @@ export default function ProductCard({ product, as: Heading = 'h3' }) {
   const notify = useToast()
   const [showSecondary, setShowSecondary] = useState(false)
   const cheapest = product.variants.reduce((best, v) => (unitPrice(v) < unitPrice(best) ? v : best))
+  const priced = hasProductPrice(product)
   const prices = product.variants.map(unitPrice)
-  const varies = Math.max(...prices) > Math.min(...prices)
+  const varies = priced && Math.max(...prices) > Math.min(...prices)
   const available = inStock(product)
-  const badge = !available ? 'Sold out' : cheapest.salePrice != null ? 'Sale' : product.isNew ? 'New' : null
+  const badge = !available ? 'Sold out' : priced && cheapest.salePrice != null ? 'Sale' : product.isNew ? 'New' : null
   const primary = product.images[0]
   const secondary = product.images[1]
 
   const hasPersonalization = Boolean(product.personalizationLabel)
   const choose = product.variants.length > 1 || hasPersonalization
   const inCart = items.filter((i) => i.variantId === cheapest.id).reduce((sum, i) => sum + i.qty, 0)
-  const canAdd = available && !choose && inCart < lineLimit(cheapest)
+  const canAdd = priced && available && !choose && inCart < lineLimit(cheapest)
   const photo = { sizes: '(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw' }
 
   const quickAdd = () => {
@@ -64,8 +65,8 @@ export default function ProductCard({ product, as: Heading = 'h3' }) {
             Add to cart
           </button>
         ) : (
-          <Link to={`/product/${product.slug}`} aria-label={`${choose && available ? (hasPersonalization && product.variants.length === 1 ? 'Personalize' : 'Choose an option for') : 'View'} ${product.name}`} className="flex items-center justify-center text-center min-h-11 w-full rounded-xl border border-[#d5c8ce] px-4 text-[0.9375rem] font-semibold text-blue transition-colors hover:border-blue hover:bg-blue hover:text-white">
-            {choose && available ? (hasPersonalization && product.variants.length === 1 ? 'Personalize' : 'Choose option') : 'View gift'}
+          <Link to={`/product/${product.slug}`} aria-label={`${!priced ? 'Enquire price for' : choose && available ? (hasPersonalization && product.variants.length === 1 ? 'Personalize' : 'Choose an option for') : 'View'} ${product.name}`} className="flex items-center justify-center text-center min-h-11 w-full rounded-xl border border-[#d5c8ce] px-4 text-[0.9375rem] font-semibold text-blue transition-colors hover:border-blue hover:bg-blue hover:text-white">
+            {!priced ? 'Enquire price' : choose && available ? (hasPersonalization && product.variants.length === 1 ? 'Personalize' : 'Choose option') : 'View gift'}
           </Link>
         )}
       </div>

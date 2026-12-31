@@ -34,7 +34,7 @@ describe('SEO title, meta description & alt audit', () => {
     }
   })
 
-  it('keeps all 24 catalog product titles <= 61 chars, descriptions in 120-151 chars, and ensures every product & category has alt text', () => {
+  it('keeps all 30 catalog product titles <= 61 chars, descriptions in 120-151 chars, and ensures every product & category has alt text', () => {
     for (const c of categories) {
       expect(c.alt?.trim().length).toBeGreaterThan(5)
     }

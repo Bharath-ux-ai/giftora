@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { products } from '../src/data/products.js'
 import { cartReducer, emptyCart, resolveCart, sanitizeCart } from '../src/lib/cart.js'
+import { hasProductPrice, unitPrice } from '../src/lib/money.js'
 import { validate } from '../src/lib/validation.js'
 
-const [product] = products
+const pricedProducts = products.filter(hasProductPrice)
+const [product, secondProduct] = pricedProducts
 const [variant] = product.variants
+const enquiryProduct = products.find((p) => !hasProductPrice(p))
 const add = (state, qty, limit = 5) => cartReducer(state, { type: 'add', productId: product.id, variantId: variant.id, qty, limit })
 
 describe('cart', () => {
@@ -19,26 +22,34 @@ describe('cart', () => {
     expect(cart.items).toEqual([{ productId: product.id, variantId: variant.id, qty: 2 }])
     expect(cart.note.message).toBe('')
   })
-  it('totals from catalogue prices and flags stock problems', () => {
-    const soldOut = products.find((p) => p.variants[0].stock === 0)
+  it('totals from catalogue prices and flags unpriced or sold-out lines as unavailable', () => {
+    const paid = unitPrice(variant)
+    const soldOutSecond = { ...secondProduct, variants: [{ ...secondProduct.variants[0], stock: 0 }] }
+    const catalog = products.map((p) => (p.id === secondProduct.id ? soldOutSecond : p))
     const cart = resolveCart(
-      [{ productId: product.id, variantId: variant.id, qty: 2 }, { productId: soldOut.id, variantId: soldOut.variants[0].id, qty: 1 }, { productId: 'gone', variantId: 'gone', qty: 1 }],
-      products,
+      [
+        { productId: product.id, variantId: variant.id, qty: 2 },
+        { productId: secondProduct.id, variantId: secondProduct.variants[0].id, qty: 1 },
+        { productId: enquiryProduct.id, variantId: enquiryProduct.variants[0].id, qty: 1 },
+        { productId: 'gone', variantId: 'gone', qty: 1 },
+      ],
+      catalog,
     )
-    expect(cart.lines).toHaveLength(2)
-    expect(cart.subtotal).toBe(1899 * 2)
+    expect(cart.lines).toHaveLength(3)
+    expect(cart.subtotal).toBe(paid * 2)
     expect(cart.hasProblem).toBe(true)
   })
   it('keeps different personalizations as separate cart lines and enforces combined variant stock', () => {
-    const candle = products.find((p) => p.slug === 'signature-candle')
-    const jasmine = candle.variants[1] // stock: 2
-    let state = cartReducer(emptyCart, { type: 'add', productId: candle.id, variantId: jasmine.id, qty: 1, limit: jasmine.stock, personalization: 'Priya' })
-    state = cartReducer(state, { type: 'add', productId: candle.id, variantId: jasmine.id, qty: 1, limit: jasmine.stock, personalization: 'Ananya' })
-    state = cartReducer(state, { type: 'add', productId: candle.id, variantId: jasmine.id, qty: 1, limit: jasmine.stock, personalization: 'Meera' })
+    const customItem = products.find((p) => p.personalizationLabel && hasProductPrice(p))
+    const limited = { ...customItem.variants[0], stock: 2 }
+    const catalog = products.map((p) => (p.id === customItem.id ? { ...p, variants: [limited] } : p))
+    let state = cartReducer(emptyCart, { type: 'add', productId: customItem.id, variantId: limited.id, qty: 1, limit: limited.stock, personalization: 'Priya' })
+    state = cartReducer(state, { type: 'add', productId: customItem.id, variantId: limited.id, qty: 1, limit: limited.stock, personalization: 'Ananya' })
+    state = cartReducer(state, { type: 'add', productId: customItem.id, variantId: limited.id, qty: 1, limit: limited.stock, personalization: 'Meera' })
     expect(state.items).toHaveLength(2)
     expect(state.items.map((i) => i.personalization)).toEqual(['Priya', 'Ananya'])
-    const resolved = resolveCart(state.items, products)
-    expect(resolved.lines.map((l) => l.lineKey)).toEqual([`${jasmine.id}::Priya`, `${jasmine.id}::Ananya`])
+    const resolved = resolveCart(state.items, catalog)
+    expect(resolved.lines.map((l) => l.lineKey)).toEqual([`${limited.id}::Priya`, `${limited.id}::Ananya`])
     expect(resolved.hasProblem).toBe(false)
   })
 })

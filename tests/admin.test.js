@@ -32,8 +32,10 @@ describe('product form', () => {
     expect(Object.keys(validateDraft(d)).sort()).toEqual(['images', 'variants.0.salePrice', 'variants.1.sku'])
   })
   it('sends stock as a change from what was loaded', () => {
-    const d = toDraft({ ...products[1], images: [] })
-    d.variants[0].stock = String(products[1].variants[0].stock + 3)
+    const v0 = products[0].variants[0]
+    const sample = { ...products[0], variants: [{ ...v0, id: 'v1', stock: 5 }, { ...v0, id: 'v2', name: 'Large', sku: `${v0.sku}-L`, stock: 8 }], images: [] }
+    const d = toDraft(sample)
+    d.variants[0].stock = '8'
     expect(fromDraft(d).variants.map((v) => v.stockChange)).toEqual([3, 0])
   })
   it('fills in empty option codes without clashes', () => {

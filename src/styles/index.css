@@ -79,7 +79,7 @@
     color: var(--color-charcoal);
   }
   dialog::backdrop {
-    background: rgb(42 14 49 / 0.55);
+    background: rgb(46 23 34 / 0.55);
   }
 }
 
@@ -112,10 +112,10 @@
     margin-left: auto;
     --from: 100%;
   }
-  /* The one page-load moment: the signature Orchid-Peony-Gold ribbon along the foot of the hero. */
+  /* Signature soft baby-pink, rose and champagne ribbon along the foot of the hero. */
   .ribbon {
     @apply h-2.5;
-    background: linear-gradient(90deg, var(--color-blue) 0%, var(--color-peony) 58%, var(--color-champagne) 100%);
+    background: linear-gradient(90deg, var(--color-satin) 0%, var(--color-pink) 58%, var(--color-champagne) 100%);
     animation: ribbon-across 1s 0.2s cubic-bezier(0.65, 0, 0.35, 1) backwards;
   }
   /* Scroll motion. See Reveal.jsx and useScrollProgress.js. */

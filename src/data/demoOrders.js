@@ -1,13 +1,13 @@
 /** Invented orders for the admin demo. Never shown once Supabase is connected. */
 const rows = [
-  ['GF-1008', 0.1, 'pending', 'upi', 'paid', 'Bellari', 'Karnataka', '583101', [['bloom-box', 0, 1]], 'Happy birthday, Amma. Save me a flower.'],
-  ['GF-1007', 0.4, 'pending', 'cod', 'unpaid', 'Ballari', 'Karnataka', '583102', [['chocolatier-selection', 1, 1], ['tea-for-one', 0, 1]], ''],
-  ['GF-1006', 1.2, 'confirmed', 'card', 'paid', 'Bengaluru', 'Karnataka', '560001', [['rose-garden', 0, 1]], 'Ten years. Still my favourite person.'],
-  ['GF-1005', 2.1, 'packed', 'upi', 'paid', 'Bellari', 'Karnataka', '583104', [['welcome-bag', 1, 1]], 'Welcome to the team.'],
-  ['GF-1004', 4.5, 'shipped', 'netbanking', 'paid', 'Mysuru', 'Karnataka', '570001', [['home-fragrance', 1, 1]], 'For the new house.'],
-  ['GF-1003', 8.3, 'delivered', 'cod', 'paid', 'Hubballi', 'Karnataka', '580001', [['midnight-truffles', 0, 2]], ''],
-  ['GF-1002', 13.6, 'cancelled', 'upi', 'refunded', 'Coimbatore', 'Tamil Nadu', '641004', [['confetti-box', 0, 1]], ''],
-  ['GF-1001', 19.2, 'delivered', 'card', 'paid', 'Bellari', 'Karnataka', '583101', [['blue-ribbon', 0, 3]], 'Thank you for a good year of work together.'],
+  ['WB-1008', 0.1, 'pending', 'upi', 'paid', 'Bellari', 'Karnataka', '583101', [['pichwai-oval-tray-with-2-jars-set', 0, 1]], 'Happy birthday, Amma.'],
+  ['WB-1007', 0.4, 'pending', 'cod', 'unpaid', 'Ballari', 'Karnataka', '583102', [['two-jar-mdf-box', 0, 1], ['potli-bags', 0, 2]], ''],
+  ['WB-1006', 1.2, 'confirmed', 'card', 'paid', 'Bengaluru', 'Karnataka', '560001', [['pichwai-art-wooden-tray', 0, 1]], 'Warmest wishes for your new home.'],
+  ['WB-1005', 2.1, 'packed', 'upi', 'paid', 'Bellari', 'Karnataka', '583104', [['two-jar-gift-hamper', 0, 1]], 'Welcome to the team.'],
+  ['WB-1004', 4.5, 'shipped', 'netbanking', 'paid', 'Mysuru', 'Karnataka', '570001', [['designed-tin', 0, 2]], 'For the festive table.'],
+  ['WB-1003', 8.3, 'delivered', 'cod', 'paid', 'Hubballi', 'Karnataka', '580001', [['hamper-boxes', 0, 2]], ''],
+  ['WB-1002', 13.6, 'cancelled', 'upi', 'refunded', 'Coimbatore', 'Tamil Nadu', '641004', [['bangle-box', 0, 2]], ''],
+  ['WB-1001', 19.2, 'delivered', 'card', 'paid', 'Bellari', 'Karnataka', '583101', [['exquisite-gift-box', 0, 2]], 'Thank you for celebrating with us.'],
 ]
 
 export function buildDemoOrders(products, now = Date.now()) {

@@ -1,7 +1,7 @@
 {
   "rewrites": [
     { "source": "/shop", "destination": "/index.html" },
-    { "source": "/category/:slug(birthday|anniversary|chocolate-treats|self-care|corporate|personalized)", "destination": "/index.html" },
+    { "source": "/category/:slug(pichwai-festive|tin-boxes|gift-hampers|personalized|wedding-favors|kids-gifts)", "destination": "/index.html" },
     { "source": "/search", "destination": "/index.html" },
     { "source": "/product/:slug", "destination": "/index.html" },
     { "source": "/wishlist", "destination": "/index.html" },

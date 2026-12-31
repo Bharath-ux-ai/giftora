@@ -1,8 +1,8 @@
 export const categories = [
-  { slug: 'birthday', name: 'Birthday Hampers', image: 'cat-birthday', alt: 'Open white hamper with a pink protea and jars on shredded paper', intro: 'Breakfast crates, flower boxes and bright parcels for the person whose day it is.' },
-  { slug: 'anniversary', name: 'Anniversary Hampers', image: 'cat-anniversary', alt: 'Copper gift box tied with an orange ribbon', intro: 'For one year or forty. Quiet, romantic boxes to open together.' },
-  { slug: 'chocolate-treats', name: 'Chocolate & Treats', image: 'cat-chocolate', alt: 'Rows of moulded milk chocolates on brown paper', intro: 'Filled chocolates, truffles and small bakes, boxed to share or to hide.' },
-  { slug: 'self-care', name: 'Self-care Hampers', image: 'cat-self-care', alt: 'Bath products beside a vase of pink gerberas', intro: 'Candles, salts and soft towels for someone who needs an evening off.' },
-  { slug: 'corporate', name: 'Corporate Gifts', image: 'cat-corporate', alt: 'Book-shaped box of chocolates on a dark wooden table', intro: 'Considered gifts for clients, new joiners and teams.' },
-  { slug: 'personalized', name: 'Personalized Gifts', image: 'cat-personalized', alt: 'White card box tied with a dark green ribbon', intro: 'Names, initials and dates, added to the gift itself.' },
+  { slug: 'pichwai-festive', name: 'Pichwai & Festive', image: 'cat-pichwai-festive', alt: 'Pichwai lotus painted decorative tray and matching round gift tin boxes', intro: 'Pichwai trays, storage jars, pooja stands and glazed diyas crafted for festive hosting and return gifts.' },
+  { slug: 'tin-boxes', name: 'Tin Boxes & Jars', image: 'cat-tin-boxes', alt: 'Botanical printed cylindrical gift tin with matte gold lid', intro: 'Airtight floral tins, round keepsake boxes and printed metal caddies for dry fruits, sweets and favours.' },
+  { slug: 'gift-hampers', name: 'Gift Boxes & Hampers', image: 'cat-gift-hampers', alt: 'Handcrafted two-jar wooden MDF gift box with brass lids filled with dry fruits', intro: 'Ready-to-gift MDF jar hampers, Zerman silver trays and rigid keepsake boxes for celebrations.' },
+  { slug: 'personalized', name: 'Customized Gifts', image: 'cat-personalized', alt: 'Assorted pastel pink and gold personalized return gift boxes with organza bows', intro: 'Bespoke gifts, custom chocolate wrappers and artistic fridge magnets tailored to your occasion.' },
+  { slug: 'wedding-favors', name: 'Potli & Return Favors', image: 'cat-wedding-favors', alt: 'Stacked blush pink and champagne gold ribboned keepsake boxes', intro: 'Festive potli bags, velvet bangle boxes and celebratory return favours for weddings and showers.' },
+  { slug: 'kids-gifts', name: 'Kids & Wooden Toys', image: 'cat-kids-gifts', alt: 'Colorful lacquered Channapatna wooden stacking rings, dolls and tops', intro: 'Handcrafted Channapatna wooden toys and cheerful kids bags for birthdays and school favours.' },
 ]

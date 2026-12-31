@@ -6,16 +6,16 @@ import Button from '../ui/Button.jsx'
 import Picture from '../ui/Picture.jsx'
 
 const occasions = [
-  ['/shop?occasion=birthday', 'Birthday'],
-  ['/shop?occasion=anniversary', 'Anniversary'],
-  ['/shop?occasion=wedding', 'Wedding'],
-  ['/shop?occasion=thank-you', 'Thank you'],
-  ['/shop?occasion=housewarming', 'Housewarming'],
-  ['/category/corporate', 'Corporate'],
+  ['/category/pichwai-festive', 'Pichwai & Festive'],
+  ['/category/tin-boxes', 'Tin Boxes'],
+  ['/category/gift-hampers', 'Gift Boxes'],
+  ['/category/personalized', 'Customized Gifts'],
+  ['/category/wedding-favors', 'Return Favors'],
+  ['/category/kids-gifts', 'Kids & Wooden Toys'],
 ]
 
 /**
- * Sapphire panel beside the open hamper, finished with a satin ribbon along the foot.
+ * Baby pink velvet panel beside the blue ribbon box, finished with a satin ribbon along the foot.
  * The name typed here appears on the enclosure card and is saved as the "To" line of the gift note.
  */
 export default function Hero() {
@@ -23,15 +23,15 @@ export default function Hero() {
   const name = note.to.trim()
   return (
     <section>
-      <div className="grid bg-charcoal bg-[radial-gradient(circle_at_15%_20%,#3c1247_0%,#2A0E31_58%,#19061e_100%)] text-white lg:grid-cols-[5fr_6fr]">
-        <div className="on-dark flex flex-col justify-center px-5 py-14 sm:px-8 lg:min-h-[38rem] lg:py-16 lg:pr-12 lg:pl-14 min-[90rem]:pl-[max(3.5rem,calc((100vw-90rem)/2+3.5rem))]">
+      <div className="grid bg-blush bg-[radial-gradient(circle_at_15%_20%,#FFF7FA_0%,#FCE5EE_58%,#F7CEE0_100%)] text-charcoal lg:grid-cols-[5fr_6fr]">
+        <div className="flex flex-col justify-center px-5 py-14 sm:px-8 lg:min-h-[38rem] lg:py-16 lg:pr-12 lg:pl-14 min-[90rem]:pl-[max(3.5rem,calc((100vw-90rem)/2+3.5rem))]">
           <span aria-hidden="true" className="mb-5 block h-[3px] w-11 bg-champagne" />
-          <h1 className="max-w-[9em] font-bold text-hero">{brand.tagline.split(' ').map((word, i) => <Fragment key={i}><span className="whitespace-nowrap">{word}</span>{' '}</Fragment>)}</h1>
-          <p className="mt-6 max-w-md text-lg text-white/85">
-            Gift hampers for birthdays, anniversaries and teams, crafted in Bellari and sent with a note in your own words.
+          <h1 className="max-w-[9em] font-bold text-hero text-charcoal">{brand.tagline.split(' ').map((word, i) => <Fragment key={i}><span className="whitespace-nowrap">{word}</span>{' '}</Fragment>)}</h1>
+          <p className="mt-6 max-w-md text-lg text-charcoal/80">
+            Gift hampers, Pichwai trays, tin boxes &amp; return favours crafted in Bellari and wrapped with a personal note.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Button to="/shop" variant="satin">Shop all gifts</Button>
+            <Button to="/shop">Shop all gifts</Button>
             <a
               href="#gift-finder"
               onClick={(e) => {
@@ -43,20 +43,20 @@ export default function Hero() {
                 void el.offsetWidth
                 el.classList.add('section-flash')
               }}
-              className="py-2 font-medium underline decoration-satin decoration-1 underline-offset-[6px] hover:text-satin"
+              className="py-2 font-semibold text-blue underline decoration-pink/70 decoration-1 underline-offset-[6px] hover:text-charcoal"
             >
               Help me choose
             </a>
           </div>
-          <label className="mt-12 block max-w-md border-t border-white/20 pt-6">
-            <span className="block text-[0.9375rem] text-white/85">Who is the gift for? We’ll start the card for you.</span>
+          <label className="mt-12 block max-w-md border-t border-charcoal/15 pt-6">
+            <span className="block text-[0.9375rem] font-medium text-charcoal/85">Who is the gift for? We’ll start the card for you.</span>
             <input
               value={note.to}
               onChange={(e) => setNote({ to: e.target.value })}
               maxLength={40}
               autoComplete="off"
               placeholder="Type a name"
-              className="mt-3 w-full rounded-xl border border-white/45 bg-white/5 px-4 py-3 text-white placeholder:text-white/70 hover:border-white focus:border-satin focus:outline-2 focus:outline-offset-0 focus:outline-satin"
+              className="mt-3 w-full rounded-xl border border-charcoal/20 bg-white/80 px-4 py-3 text-charcoal placeholder:text-muted hover:border-charcoal/45 focus:border-blue focus:bg-white focus:outline-2 focus:outline-offset-0 focus:outline-blue"
             />
           </label>
         </div>

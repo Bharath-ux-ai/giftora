@@ -6,7 +6,7 @@ import Reveal from '../ui/Reveal.jsx'
 export default function Story() {
   const ref = useScrollProgress(1, -0.8)
   return (
-    <section aria-labelledby="story-title" className="on-dark bg-charcoal bg-[linear-gradient(135deg,#2A0E31_0%,#19061e_100%)] text-white">
+    <section aria-labelledby="story-title" className="bg-blush bg-[linear-gradient(135deg,#FCEBF2_0%,#F8D2E2_100%)] text-charcoal">
       <div className="grid lg:grid-cols-2">
         <div ref={ref} className="overflow-hidden max-lg:aspect-4/3 lg:h-[40rem]">
           <Picture
@@ -20,12 +20,12 @@ export default function Story() {
         </div>
         <Reveal delay={80} className="flex flex-col justify-center px-5 py-16 sm:px-8 lg:px-20">
           <h2 id="story-title" className="max-w-lg text-title">A good gift says you were paying attention</h2>
-          <div className="mt-6 max-w-lg space-y-4 text-lg text-white/90">
-            <p>The tea she always orders. The date nobody else remembers. The colour he pretends not to have a favourite of.</p>
-            <p>We build each hamper around one clear idea, keep the packaging worth holding on to, and leave room for your own words.</p>
+          <div className="mt-6 max-w-lg space-y-4 text-lg text-charcoal/80">
+            <p>A Pichwai tray for her morning puja, potli bags tied for a wedding guest, or wooden toys that last for years.</p>
+            <p>We pack every box and tin by hand in Bellari with room for your own message, so even a small favour feels special.</p>
           </div>
-          <Link to="/category/personalized" className="mt-8 self-start py-1 font-semibold underline decoration-satin decoration-1 underline-offset-[6px] hover:text-satin">
-            See personalized gifts
+          <Link to="/category/personalized" className="mt-8 self-start py-1 font-semibold text-blue underline decoration-pink decoration-1 underline-offset-[6px] hover:text-charcoal">
+            See customized gifts
           </Link>
         </Reveal>
       </div>

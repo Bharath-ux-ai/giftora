@@ -90,9 +90,9 @@ function buildOrderEmailHtml(
 
   return `<!doctype html>
 <html>
-  <body style="margin:0;padding:24px;background:#f8f4f2;font-family:Georgia,serif;color:#2a0e31;">
-    <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e6dce1;padding:28px;">
-      <p style="margin:0;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#7e1489;">WRAPBLOOM · BELLARI</p>
+  <body style="margin:0;padding:24px;background:#fff9fb;font-family:Georgia,serif;color:#2d1722;">
+    <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #f1d9e3;padding:28px;">
+      <p style="margin:0;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#b83d6f;">WRAPBLOOM · BELLARI</p>
       <h1 style="margin:10px 0 6px;font-size:24px;font-weight:normal;">${isAdmin ? `New COD order ${escapeHtml(order.orderNumber)}` : `Thank you, ${escapeHtml(payload.customer.name)}`}</h1>
       <p style="margin:0 0 20px;color:#6c5f66;font-family:system-ui,sans-serif;font-size:14px;">
         ${isAdmin ? 'A new Cash on Delivery order has been placed.' : `Your order <strong>${escapeHtml(order.orderNumber)}</strong> is confirmed for Cash on Delivery.`}

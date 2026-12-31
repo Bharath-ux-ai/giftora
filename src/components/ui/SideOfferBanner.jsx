@@ -26,10 +26,10 @@ const themes = {
     counter: 'text-white/75',
   },
   pearl: {
-    box: 'border-satin bg-paper text-charcoal',
-    badge: 'bg-blush text-blue',
+    box: 'border-satin bg-blush text-charcoal',
+    badge: 'bg-white text-blue',
     muted: 'text-muted',
-    highlight: 'border-satin bg-blush/70 text-charcoal',
+    highlight: 'border-satin bg-white/80 text-charcoal',
     cta: 'bg-blue text-white hover:bg-charcoal',
     counter: 'text-muted',
   },

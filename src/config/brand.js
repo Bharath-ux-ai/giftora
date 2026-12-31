@@ -20,21 +20,21 @@ export const brand = {
     height: 98,
   },
 
-  /** Palette tokens from the Wrapbloom Brand Guidelines (Pearl, Orchid, Taupe, Peony, Blush Silk, Champagne Gold, Ink Plum). */
+  /** Baby Pink, Porcelain Cream, Soft Rose & Champagne Gold palette (replacing purple). */
   colors: {
-    ivory: '#F8F4F2', // Pearl: dominant background (60%)
+    ivory: '#FFF9FB', // Porcelain Blush: calm soft background
     paper: '#FFFFFF', // Crisp white card & input surface
-    line: '#E6DCE1', // Taupe-tinted hairline border
-    charcoal: '#2A0E31', // Ink Plum: high-contrast text & dark bands (15.9:1 on Pearl)
-    muted: '#6C5F66', // Taupe (darkened subtly for WCAG AA legibility on Pearl/White)
-    champagne: '#C9922B', // Champagne Gold: foil accents & subtle borders
-    'champagne-deep': '#8F6213', // Deep gold for readable small highlights on light backgrounds
+    line: '#F1D9E3', // Soft baby-pink tinted border
+    charcoal: '#2D1722', // Deep Rosewood Espresso: sharp dark text & footer anchor
+    muted: '#6E5360', // Soft Dusty Rosewood for secondary text
+    champagne: '#C9922B', // Champagne Gold foil accents & borders
+    'champagne-deep': '#8F6213', // Deep gold for readable accents on light surfaces
 
-    pink: '#C42E6D', // Readable Peony rose for text links & white badge labels
-    peony: '#EC5B97', // Brand Peony pink for bright accents & underlines
-    satin: '#F7C6DB', // Rose satin ribbon band
-    blush: '#FBE3EE', // Blush Silk: panels, hover washes & cards
-    blue: '#4A1259', // Deep Plum: rich dark orchid tone for buttons, active pills & headings
-    sky: '#FBE3EE', // Blush Silk soft tint background
+    pink: '#C44579', // Rose Pink for text links & sale badges
+    peony: '#F497BE', // Soft Baby Pink bright ribbon & highlight dots
+    satin: '#FAD9E6', // Baby Pink signature band & satin accents
+    blush: '#FCEBF2', // Luminous Baby Pink panel & hover wash
+    blue: '#B83D6F', // Rich Rose Pink for primary buttons & active tabs
+    sky: '#FCEBF2', // Soft Baby Pink alert & card tint
   },
 }

@@ -3,7 +3,7 @@
  * prices are read from the catalogue for display and recalculated by the server at checkout.
  */
 import { store } from '../config/store.js'
-import { unitPrice } from './money.js'
+import { hasPrice, unitPrice } from './money.js'
 
 export const emptyCart = { items: [], note: { to: '', from: '', message: '' } }
 export const isUuid = (value) => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)
@@ -125,6 +125,7 @@ export function resolveCart(items, products) {
     if (!variant) return []
     const limit = lineLimit(variant)
     const variantQty = variantTotals.get(item.variantId) ?? item.qty
+    const unavailable = !hasPrice(variant) || limit === 0
     return [{
       ...item,
       lineKey: cartLineKey(item),
@@ -132,8 +133,8 @@ export function resolveCart(items, products) {
       product,
       variant,
       limit,
-      soldOut: limit === 0,
-      tooMany: limit > 0 && (item.qty > limit || variantQty > limit),
+      soldOut: unavailable,
+      tooMany: !unavailable && (item.qty > limit || variantQty > limit),
       total: unitPrice(variant) * item.qty,
     }]
   })

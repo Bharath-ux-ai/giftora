@@ -48,8 +48,8 @@ export function validateDraft(d) {
   if (size.some((v) => v.trim()) && !size.every(positive)) e.size = 'Enter all three sizes in whole centimetres, or leave all three empty'
   d.variants.forEach((v, i) => {
     if (!v.name.trim()) e[`variants.${i}.name`] = 'Enter a name'
-    if (!positive(v.price)) e[`variants.${i}.price`] = 'Enter whole rupees'
-    if (v.salePrice.trim() && (!positive(v.salePrice) || Number(v.salePrice) >= Number(v.price))) e[`variants.${i}.salePrice`] = 'Must be lower than the price'
+    if (!whole(v.price)) e[`variants.${i}.price`] = 'Enter whole rupees (or 0 for Price on request)'
+    if (v.salePrice.trim() && (Number(v.price) <= 0 || !positive(v.salePrice) || Number(v.salePrice) >= Number(v.price))) e[`variants.${i}.salePrice`] = 'Must be lower than the price'
     if (!whole(v.stock)) e[`variants.${i}.stock`] = 'Enter a whole number'
   })
   const codes = d.variants.map((v) => v.sku.trim().toLowerCase())

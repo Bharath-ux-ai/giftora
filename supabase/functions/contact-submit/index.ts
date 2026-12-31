@@ -209,13 +209,13 @@ Deno.serve(async (req: Request) => {
         subject: `New Wrapbloom enquiry from ${name}`,
         htmlContent: `<!doctype html>
 <html>
-  <body style="margin:0;padding:24px;background:#f8f4f2;font-family:system-ui,sans-serif;color:#2a0e31;">
-    <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e6dce1;padding:24px;">
-      <p style="margin:0;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#7e1489;">WRAPBLOOM · CONTACT MESSAGE</p>
+  <body style="margin:0;padding:24px;background:#fff9fb;font-family:system-ui,sans-serif;color:#2d1722;">
+    <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #f1d9e3;padding:24px;">
+      <p style="margin:0;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#b83d6f;">WRAPBLOOM · CONTACT MESSAGE</p>
       <h1 style="margin:10px 0 12px;font-size:20px;font-weight:600;">New message from ${escapeHtml(name)}</h1>
       <p style="margin:0 0 8px;"><strong>Email:</strong> ${escapeHtml(email)}</p>
       <p style="margin:0 0 6px;"><strong>Message:</strong></p>
-      <div style="padding:12px;background:#fbe3ee;border:1px solid #f7c6db;white-space:pre-line;">${escapeHtml(message)}</div>
+      <div style="padding:12px;background:#fcebf2;border:1px solid #fad9e6;white-space:pre-line;">${escapeHtml(message)}</div>
     </div>
   </body>
 </html>`,
