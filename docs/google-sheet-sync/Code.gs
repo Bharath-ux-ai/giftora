@@ -54,6 +54,33 @@ function istTime_(iso) {
   return Utilities.formatDate(date, 'Asia/Kolkata', 'dd-MMM-yyyy hh:mm a');
 }
 
+function buildOrderRow_(payload) {
+  const itemsText = (payload.items || [])
+    .map((i) => {
+      const v = i.variantName && i.variantName !== 'Standard' ? ' (' + i.variantName + ')' : '';
+      const p = i.personalization ? ' [' + i.personalization + ']' : '';
+      return i.quantity + 'x ' + i.productName + v + p;
+    })
+    .join(', ');
+  return [
+    istTime_(payload.createdAt),
+    payload.orderNumber || '',
+    payload.customerName || '',
+    payload.customerPhone || '',
+    payload.customerEmail || '',
+    payload.addressLine || '',
+    payload.city || '',
+    payload.state || '',
+    payload.pinCode || '',
+    itemsText,
+    payload.giftNote || '',
+    payload.instructions || '',
+    payload.totalRupees || 0,
+    payload.paymentLabel || 'Cash on Delivery (Unpaid)',
+    payload.status || 'pending'
+  ];
+}
+
 /** Select "testSetup" in the Apps Script toolbar and click Run once to grant access & create tabs. */
 function testSetup() {
   const ss = getSpreadsheet_();
@@ -89,30 +116,24 @@ function doPost(e) {
 
     if (type === 'order') {
       const sheet = getOrCreateSheet_(ss, 'Orders', HEADERS.Orders);
-      const itemsText = (payload.items || [])
-        .map((i) => {
-          const v = i.variantName && i.variantName !== 'Standard' ? ' (' + i.variantName + ')' : '';
-          const p = i.personalization ? ' [' + i.personalization + ']' : '';
-          return i.quantity + 'x ' + i.productName + v + p;
-        })
-        .join(', ');
-      sheet.appendRow([
-        istTime_(payload.createdAt),
-        payload.orderNumber || '',
-        payload.customerName || '',
-        payload.customerPhone || '',
-        payload.customerEmail || '',
-        payload.addressLine || '',
-        payload.city || '',
-        payload.state || '',
-        payload.pinCode || '',
-        itemsText,
-        payload.giftNote || '',
-        payload.instructions || '',
-        payload.totalRupees || 0,
-        payload.paymentLabel || 'COD (Unpaid)',
-        payload.status || 'pending'
-      ]);
+      sheet.appendRow(buildOrderRow_(payload));
+    } else if (type === 'order_update') {
+      const sheet = getOrCreateSheet_(ss, 'Orders', HEADERS.Orders);
+      const orderNo = String(payload.orderNumber || '').trim();
+      const values = sheet.getDataRange().getValues();
+      let foundRow = -1;
+      for (let r = values.length - 1; r >= 1; r--) {
+        if (String(values[r][1]).trim() === orderNo) {
+          foundRow = r + 1;
+          break;
+        }
+      }
+      if (foundRow > 0) {
+        if (payload.paymentLabel) sheet.getRange(foundRow, 14).setValue(payload.paymentLabel);
+        if (payload.status) sheet.getRange(foundRow, 15).setValue(payload.status);
+      } else if (orderNo) {
+        sheet.appendRow(buildOrderRow_(payload));
+      }
     } else if (type === 'contact') {
       const sheet = getOrCreateSheet_(ss, 'Enquiries', HEADERS.Enquiries);
       sheet.appendRow([istTime_(payload.createdAt), payload.name || '', payload.email || '', payload.message || '']);

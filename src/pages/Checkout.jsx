@@ -28,7 +28,7 @@ const schema = { name: 'name', mobile: 'mobile', email: 'email', address: 'addre
 function OrderConfirmed({ order, email }) {
   return (
     <div className="page py-16 lg:py-24">
-      <div className="panel mx-auto max-w-xl p-7 sm:p-10">
+      <div className="panel mx-auto max-w-2xl p-7 sm:p-10">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue">Order confirmed</p>
         <h1 className="mt-2 text-title">Thank you for your order</h1>
         <p className="mt-3 text-muted">
@@ -56,10 +56,10 @@ function OrderConfirmed({ order, email }) {
             : `Your order is saved under ${order.orderNumber}. Keep this number for tracking.`}
         </p>
 
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button to="/track-order">Track order</Button>
-          <Button to="/account/orders" variant="outline">My orders</Button>
-          <Button to="/shop" variant="outline">Continue shopping</Button>
+        <div className="mt-8 grid gap-3 sm:grid-cols-3">
+          <Button to="/track-order" className="w-full whitespace-nowrap !px-4 text-sm sm:text-[0.9375rem]">Track order</Button>
+          <Button to="/account/orders" variant="outline" className="w-full whitespace-nowrap !px-4 text-sm sm:text-[0.9375rem]">My orders</Button>
+          <Button to="/shop" variant="outline" className="w-full whitespace-nowrap !px-4 text-sm sm:text-[0.9375rem]">Continue shopping</Button>
         </div>
       </div>
     </div>

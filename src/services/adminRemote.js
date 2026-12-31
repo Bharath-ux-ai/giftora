@@ -60,6 +60,11 @@ export async function updateOrder(order, change) {
   const row = Object.fromEntries(Object.entries(change).map(([k, v]) => [orderColumns[k], v === '' ? null : v]))
   const saved = check(await supabase.from('orders').update(row).eq('id', order.id).eq('status', order.status).eq('payment_status', order.paymentStatus).select('id'))
   if (!saved.length) throw new Error('Someone else changed this order. Reload the page to see the latest.')
+  try {
+    await supabase.functions.invoke('sync-order-sheet', { body: { orderId: order.id } })
+  } catch {
+    /* Optional Google Sheet sync failure must not block order status updates. */
+  }
 }
 
 const PRODUCT_SELECT = `
